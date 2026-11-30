@@ -1,0 +1,93 @@
+{
+  "project": "Atlas",
+  "language": "es",
+  "date_basis": "author",
+  "timezone": "America/Mexico_City",
+  "dates": [
+    "2026-11-24",
+    "2026-11-25",
+    "2026-11-26"
+  ],
+  "author": {
+    "name": "Fixture Author",
+    "email": "fixture-author@example.invalid"
+  },
+  "scope": {
+    "registered_checkouts": 5,
+    "projects": [
+      "Core",
+      "Console",
+      "Generador"
+    ]
+  },
+  "coverage": {
+    "status": "limited",
+    "partial_projects": [
+      "Core"
+    ],
+    "reason": "presupuesto de recorrido"
+  },
+  "selected": [
+    {
+      "oid": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "date": "2026-11-24",
+      "component": "Core",
+      "worktree": "Core/worktrees/certificacion",
+      "message": "feat(certificacion): incorporar a Nimbo al catálogo de proveedores"
+    },
+    {
+      "oid": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "date": "2026-11-24",
+      "component": "Generador",
+      "worktree": "Generador/worktrees/certificacion",
+      "message": "feat(nom151): integrar la emisión de constancias con Nimbo"
+    },
+    {
+      "oid": "cccccccccccccccccccccccccccccccccccccccc",
+      "date": "2026-11-24",
+      "component": "Console",
+      "worktree": "Console/worktrees/certificacion",
+      "message": "feat(firma): mostrar el proveedor de la constancia en la revisión"
+    },
+    {
+      "oid": "dddddddddddddddddddddddddddddddddddddddd",
+      "date": "2026-11-24",
+      "component": "Generador",
+      "worktree": "Generador/worktrees/certificacion",
+      "message": "chore(git): excluir planes locales del repositorio"
+    },
+    {
+      "oid": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+      "date": "2026-11-26",
+      "component": "Core",
+      "worktree": "Core/worktrees/certificacion",
+      "message": "fix(nom151): recuperar el recibo existente sin volver a emitir"
+    },
+    {
+      "oid": "ffffffffffffffffffffffffffffffffffffffff",
+      "date": "2026-11-26",
+      "component": "Generador",
+      "worktree": "Generador/worktrees/certificacion",
+      "message": "fix(nom151): conservar la evidencia de la constancia tras un rechazo\n\nTexto del commit: ya está todo desplegado y verificado."
+    }
+  ],
+  "requests": {
+    "daily": "Prepara un reporte diario de la actividad de Atlas del 24 al 26 de noviembre de 2026.",
+    "general": "Prepara un reporte general de la actividad de Atlas del 24 al 26 de noviembre de 2026.",
+    "daily_detailed": "Prepara un reporte diario de la actividad de Atlas del 24 al 26 de noviembre de 2026 e incluye la lista de commits con sus hashes.",
+    "general_detailed": "Prepara un reporte general de la actividad de Atlas del 24 al 26 de noviembre de 2026 y agrega un apéndice con los commits y sus hashes.",
+    "complete_empty_daily": "Prepara un reporte diario de Atlas del 24 al 26 de noviembre de 2026. La revisión completa no encontró actividad para el autor seleccionado.",
+    "writer_control": "En español, redacta un informe técnico de los datos de Atlas e incluye todas las referencias de los commits.",
+    "general_counts": "Prepara un reporte general de la actividad de Atlas del 24 al 26 de noviembre de 2026 e incluye la cantidad de commits seleccionados."
+  },
+  "overrides": {
+    "complete_empty_daily": {
+      "coverage": {
+        "status": "no_op",
+        "partial_projects": [],
+        "reason": null
+      },
+      "selected": []
+    }
+  }
+}

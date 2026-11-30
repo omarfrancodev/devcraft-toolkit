@@ -1,15 +1,18 @@
 """Real Git controls for history selection; these do not invoke a skill loader."""
 import os
+import shutil
 import stat
 import subprocess
 import tempfile
 import unittest
+from unittest.mock import patch
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 from io import BytesIO
 
 from tests.support.git_fixtures import _git, git_fixture, snapshot_repository
+from tests.skills.git_activity_report.integration import history_harness
 from tests.skills.git_activity_report.integration.history_harness import history, query
 
 EMAIL = "dev+team@example.invalid"
@@ -108,7 +111,10 @@ class HistoryRecipeTests(unittest.TestCase):
             object_path.chmod(stat.S_IWRITE | stat.S_IREAD)
             object_path.unlink()  # Corrupt only this owned disposable fixture.
             before = snapshot_repository(repo)
-            self.assertEqual("limited", self.collect(repo)["status"])
+            result = self.collect(repo)
+            self.assertIn("walk_error", result["limits"])
+            expected = "limited" if result["records"] else "blocked"
+            self.assertEqual(expected, result["status"])
             self.assertEqual(before, snapshot_repository(repo))
 
     def test_unborn_invalid_and_detached_revisions(self):
@@ -141,6 +147,277 @@ class HistoryRecipeTests(unittest.TestCase):
             self.assertEqual(pinned, result["oid"])
             self.assertEqual(1, len(result["selected"]))
             self.assertNotEqual(new, result["oid"])
+
+    def test_registered_worktrees_default_scope(self):
+        with git_fixture("unborn", self.root) as repo:
+            base = self.commit(repo, "base", authored="2026-10-20T00:00:00Z")
+            branch = self.root / "revision con espacios ñ"
+            detached = self.root / "detached"
+            duplicate = self.root / "locked"
+            _git(["worktree", "add", "-b", "feature", str(branch), base], cwd=repo)
+            branch_oid = self.commit(branch, "branch work")
+            _git(["worktree", "add", "--detach", str(detached), base], cwd=repo)
+            detached_oid = self.commit(detached, "detached work")
+            _git(["worktree", "add", "--detach", str(duplicate), branch_oid], cwd=repo)
+            _git(["worktree", "lock", "--reason", "fixture lock", str(duplicate)], cwd=repo)
+            _git(["switch", "-c", "unchecked"], cwd=repo)
+            unchecked = self.commit(repo, "unselected branch work")
+            _git(["switch", "main"], cwd=repo)
+
+            paths = (repo, branch, detached, duplicate)
+            before = {path: snapshot_repository(path) for path in paths}
+            for anchor in (repo, branch):
+                result = self.collect(anchor)
+                self.assertEqual("reported", result["status"])
+                self.assertEqual({branch_oid, detached_oid}, {c["oid"] for c in result["selected"]})
+                self.assertEqual({base, branch_oid, detached_oid}, set(result["tips"]))
+                self.assertEqual(4, len(result["worktrees"]))
+                self.assertEqual(3, result["examined"])
+                self.assertEqual(3, len(result["records"]))
+            self.assertEqual("no_op", self.collect(repo, revision="HEAD")["status"])
+            self.assertEqual([unchecked], [c["oid"] for c in self.collect(repo, revision="unchecked")["selected"]])
+            self.assertEqual(before, {path: snapshot_repository(path) for path in paths})
+
+    def test_unreachable_registered_worktree_limits_empty_result(self):
+        with git_fixture("unborn", self.root) as repo:
+            self.commit(repo, "old", authored="2026-10-20T00:00:00Z")
+            checkout = self.root / "missing"
+            _git(["worktree", "add", "--detach", str(checkout)], cwd=repo)
+            _git(["worktree", "lock", str(checkout)], cwd=repo)
+            checkout.rename(self.root / "fixture-moved")
+            result = self.collect(repo)
+            self.assertEqual("limited", result["status"])
+            self.assertEqual([], result["selected"])
+            self.assertIn("unavailable", {w["state"] for w in result["worktrees"]})
+
+    def test_registered_tip_is_pinned_and_movement_disclosed(self):
+        with git_fixture("unborn", self.root) as repo:
+            base = self.commit(repo, "old", authored="2026-10-20T00:00:00Z")
+            checkout = self.root / "moving"
+            _git(["worktree", "add", "--detach", str(checkout)], cwd=repo)
+            initial = self.commit(checkout, "initial matching tip")
+            for move_during in ("worktree", "rev-list"):
+                with self.subTest(move_during=move_during):
+                    _git(["reset", "--hard", initial], cwd=checkout)
+                    moved = False
+                    def moving_query(anchor, *args, **kwargs):
+                        nonlocal moved
+                        response = query(anchor, *args, **kwargs)
+                        if args[0] == move_during and not moved:
+                            moved = True
+                            _git(["reset", "--hard", base], cwd=checkout)
+                        return response
+
+                    with patch.object(history_harness, "query", side_effect=moving_query):
+                        result = self.collect(repo)
+                    self.assertTrue(moved)
+                    if move_during == "worktree":
+                        self.assertEqual("limited", result["status"])
+                        self.assertEqual([], result["selected"])
+                        self.assertIn("moved_before_pin", {w["state"] for w in result["worktrees"]})
+                    else:
+                        self.assertEqual("reported", result["status"])
+                        self.assertEqual([initial], [c["oid"] for c in result["selected"]])
+                        self.assertEqual("changed", result["freshness"])
+
+    def test_graph_budget_reserves_distinct_tips(self):
+        with git_fixture("unborn", self.root) as repo:
+            base = self.commit(repo, "older", authored="2026-10-20T00:00:00Z")
+            main = self.commit(repo, "main tip")
+            checkout = self.root / "old-tip"
+            _git(["worktree", "add", "--detach", str(checkout), base], cwd=repo)
+            detached = self.commit(checkout, "old committer date", committed="2026-10-19T00:00:00Z")
+
+            result = self.collect(repo, budget=2)
+            self.assertEqual("limited", result["status"])
+            self.assertEqual({"budget"}, set(result["limits"]))
+            self.assertEqual(2, result["examined"])
+            self.assertEqual({main, detached}, {c["oid"] for c in result["selected"]})
+            self.assertEqual("reported", self.collect(repo, budget=3)["status"])
+            self.assertEqual("needs_decision", self.collect(repo, budget=1)["status"])
+
+    def test_selected_repository_aggregation(self):
+        with git_fixture("unborn", self.root) as primary:
+            shared = self.commit(primary, "shared work")
+            clone = self.root / "independent clone"
+            linked = self.root / "linked alias"
+            with git_fixture("unborn", self.root, dirname=clone.name):
+                shutil.copytree(primary / ".git" / "objects", clone / ".git" / "objects", dirs_exist_ok=True)
+                _git(["update-ref", "refs/heads/main", shared], cwd=clone)
+            for repo in (primary, clone):
+                _git(["config", "--local", "remote.origin.url", "https://example.invalid/project"], cwd=repo)
+            _git(["worktree", "add", "-b", "feature", str(linked)], cwd=primary)
+            linked_only = self.commit(linked, "linked work")
+            with git_fixture("unborn", self.root, dirname="unselected") as unselected:
+                self.commit(unselected, "unselected work")
+                result = history_harness.histories(
+                    [(primary, None), (clone, None), (linked, None)], start=START, end=END, emails={EMAIL})
+            self.assertEqual("reported", result["status"])
+            self.assertEqual(2, len(result["repositories"]))
+            primary_id = Path(query(primary, "rev-parse", "--absolute-git-dir").stdout.strip()).resolve()
+            clone_id = Path(query(clone, "rev-parse", "--absolute-git-dir").stdout.strip()).resolve()
+            self.assertCountEqual(
+                [(primary_id, shared), (primary_id, linked_only), (clone_id, shared)],
+                [(commit["repository"], commit["oid"]) for commit in result["selected"]],
+            )
+            partial = history_harness.histories(
+                [(clone, None), (self.root / "unavailable", None)], start=START, end=END, emails={EMAIL})
+            self.assertEqual("limited", partial["status"])
+            self.assertEqual([shared], [entry["oid"] for entry in partial["selected"]])
+            self.assertEqual(2, len(partial["repositories"]))
+
+    def test_selected_repository_author_policy(self):
+        with git_fixture("unborn", self.root) as first:
+            own = self.commit(first, "configured author")
+            self.commit(first, "different case", email=EMAIL.upper())
+            _git(["config", "--local", "user.email", EMAIL], cwd=first)
+            with git_fixture("unborn", self.root, dirname="other") as second:
+                other_email = "second@example.invalid"
+                other = self.commit(second, "other author", email=other_email)
+                _git(["config", "--local", "user.email", other_email], cwd=second)
+                selected = [(first, None), (second, None)]
+                conflict = history_harness.histories(selected, start=START, end=END)
+                self.assertEqual("needs_decision", conflict["status"])
+                self.assertEqual([], conflict["selected"])
+                explicit = history_harness.histories(selected, start=START, end=END, emails={EMAIL, other_email})
+                self.assertEqual({own, other}, {entry["oid"] for entry in explicit["selected"]})
+
+            alias = self.root / "worktree identity"
+            _git(["worktree", "add", "--detach", str(alias)], cwd=first)
+            _git(["config", "--local", "extensions.worktreeConfig", "true"], cwd=first)
+            _git(["config", "--worktree", "user.email", other_email], cwd=alias)
+            scopes = [(first, None), (alias, None)]
+            self.assertEqual("needs_decision", history_harness.histories(scopes, start=START, end=END)["status"])
+            explicit = history_harness.histories(scopes, start=START, end=END, emails={EMAIL})
+            self.assertEqual([own], [entry["oid"] for entry in explicit["selected"]])
+            self.assertEqual("reported", history_harness.histories([(first, None)], start=START, end=END)["status"])
+            mixed = history_harness.histories(
+                [(first, None), (alias, "HEAD")], start=START, end=END, emails={EMAIL})
+            self.assertEqual("needs_decision", mixed["status"])
+
+            self.commit(alias, "different checked out tip")
+            conflict = history_harness.histories(
+                [(first, "HEAD"), (alias, "HEAD")], start=START, end=END, emails={EMAIL})
+            self.assertEqual("needs_decision", conflict["status"])
+            conflict = history_harness.histories(
+                [(first, "@"), (alias, "@")], start=START, end=END, emails={EMAIL})
+            self.assertEqual("needs_decision", conflict["status"])
+
+    def test_agreed_alias_pin_survives_movement_in_either_checkout(self):
+        with git_fixture("unborn", self.root) as repo:
+            original = self.commit(repo, "original selection")
+            newer = self.commit(repo, "newer change")
+            _git(["update-ref", "HEAD", original], cwd=repo)
+            alias = self.root / "explicit head alias"
+            _git(["worktree", "add", "--detach", str(alias), original], cwd=repo)
+
+            for moved_checkout in (repo, alias):
+                with self.subTest(moved_checkout=moved_checkout.name):
+                    _git(["update-ref", "HEAD", original], cwd=repo)
+                    _git(["update-ref", "HEAD", original], cwd=alias)
+                    moved = False
+
+                    def move_after_pin(anchor, *args, **kwargs):
+                        nonlocal moved
+                        response = query(anchor, *args, **kwargs)
+                        if (anchor == alias and args[:3] == ("rev-parse", "--verify", "--end-of-options")
+                                and not moved):
+                            moved = True
+                            _git(["update-ref", "HEAD", newer], cwd=moved_checkout)
+                        return response
+
+                    with patch.object(history_harness, "query", side_effect=move_after_pin):
+                        result = history_harness.histories(
+                            [(repo, "HEAD"), (alias, "HEAD")], start=START, end=END, emails={EMAIL})
+                    self.assertTrue(moved)
+                    self.assertEqual("reported", result["status"])
+                    self.assertEqual([original], [record["oid"] for record in result["selected"]])
+                    self.assertEqual("changed", result["repositories"][0]["freshness"])
+
+    def test_agreed_alias_pin_survives_unavailable_anchor(self):
+        with git_fixture("unborn", self.root) as repo:
+            original = self.commit(repo, "agreed history")
+            alias = self.root / "first alias"
+            _git(["worktree", "add", "--detach", str(alias), original], cwd=repo)
+            unavailable = False
+
+            def lose_first_alias_after_both_pins(anchor, *args, **kwargs):
+                nonlocal unavailable
+                if anchor == alias and unavailable:
+                    raise FileNotFoundError("First checkout no longer available")
+                response = query(anchor, *args, **kwargs)
+                if anchor == repo and args[:3] == ("rev-parse", "--verify", "--end-of-options"):
+                    unavailable = True
+                return response
+
+            with patch.object(history_harness, "query", side_effect=lose_first_alias_after_both_pins):
+                result = history_harness.histories([(alias, "HEAD"), (repo, "HEAD")],
+                                                   start=START, end=END, emails={EMAIL})
+            self.assertTrue(unavailable)
+            self.assertEqual("reported", result["status"])
+            self.assertEqual([original], [record["oid"] for record in result["selected"]])
+            self.assertEqual("unverified", result["repositories"][0]["freshness"])
+
+    def test_changed_repository_anchor_is_not_attributed_to_original_scope(self):
+        with git_fixture("unborn", self.root) as repo:
+            self.commit(repo, "old", authored="2026-10-20T00:00:00Z")
+            with git_fixture("unborn", self.root, dirname="replaced") as replacement:
+                self.commit(replacement, "belongs to the replacement only")
+                changed = False
+
+                def retargeted_anchor(anchor, *args, **kwargs):
+                    nonlocal changed
+                    if anchor != repo:
+                        return query(anchor, *args, **kwargs)
+                    if changed:
+                        return query(replacement, *args, **kwargs)
+                    result = query(repo, *args, **kwargs)
+                    changed = True
+                    return result
+
+                with patch.object(history_harness, "query", side_effect=retargeted_anchor):
+                    result = history_harness.histories([(repo, None)], start=START, end=END, emails={EMAIL})
+                self.assertEqual("blocked", result["status"])
+                self.assertEqual([], result["selected"])
+                self.assertIn("source_changed", result["repositories"][0]["limits"])
+
+    def test_no_usable_metadata_is_blocked(self):
+        with git_fixture("unborn", self.root) as repo:
+            self.commit(repo, "matching tip")
+            def unreadable_metadata(anchor, *args, **kwargs):
+                response = query(anchor, *args, **kwargs)
+                if args[0] == "show":
+                    response.returncode = 128
+                return response
+
+            with patch.object(history_harness, "query", side_effect=unreadable_metadata):
+                result = self.collect(repo)
+            self.assertEqual("blocked", result["status"])
+            self.assertEqual([], result["selected"])
+            self.assertEqual(["record_error"], result["limits"])
+
+    def test_foreign_registered_path_never_contributes_history(self):
+        with git_fixture("unborn", self.root) as repo:
+            self.commit(repo, "old", authored="2026-10-20T00:00:00Z")
+            linked = self.root / "real-linked"
+            _git(["worktree", "add", "--detach", str(linked)], cwd=repo)
+            self.commit(linked, "matching work")
+            with git_fixture("unborn", self.root, dirname="foreign") as foreign:
+                self.commit(foreign, "foreign work")
+                def substituted_inventory(anchor, *args, **kwargs):
+                    response = query(anchor, *args, **kwargs)
+                    if args[:2] == ("worktree", "list"):
+                        expected = b"worktree " + linked.as_posix().encode("utf-8") + bytes(1)
+                        replacement = b"worktree " + foreign.as_posix().encode("utf-8") + bytes(1)
+                        self.assertIn(expected, response.stdout)
+                        response.stdout = response.stdout.replace(expected, replacement)
+                    return response
+
+                with patch.object(history_harness, "query", side_effect=substituted_inventory):
+                    result = self.collect(repo)
+                self.assertEqual("limited", result["status"])
+                self.assertEqual([], result["selected"])
+                self.assertIn("mismatched", {entry["state"] for entry in result["worktrees"]})
 
     def test_calendar_boundaries_include_dst_days(self):
         # Standard-library POSIX TZif footer fixture; no system tzdata dependency.

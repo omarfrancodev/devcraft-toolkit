@@ -11,7 +11,9 @@ from pathlib import Path
 from typing import Iterator
 
 
-def _git(args: list[str], *, cwd: Path, env: dict[str, str] | None = None, check: bool = True) -> subprocess.CompletedProcess[str]:
+def _git(
+    args: list[str], *, cwd: Path, env: dict[str, str] | None = None, check: bool = True, binary: bool = False,
+) -> subprocess.CompletedProcess[str] | subprocess.CompletedProcess[bytes]:
     child_env = os.environ.copy()
     for key in tuple(child_env):
         if key.upper().startswith("GIT_"):
@@ -22,7 +24,10 @@ def _git(args: list[str], *, cwd: Path, env: dict[str, str] | None = None, check
     for key in tuple(child_env):
         if key.upper().startswith("GIT_") and key.upper() not in {"GIT_CONFIG_GLOBAL", "GIT_CONFIG_NOSYSTEM"}:
             child_env.pop(key, None)
-    return subprocess.run(["git", *args], cwd=cwd, env=child_env, check=check, capture_output=True, text=True, encoding="utf-8")
+    return subprocess.run(
+        ["git", *args], cwd=cwd, env=child_env, check=check, capture_output=True,
+        encoding=None if binary else "utf-8",
+    )
 
 
 def _init_repository(path: Path, root: Path, env: dict[str, str]) -> None:
