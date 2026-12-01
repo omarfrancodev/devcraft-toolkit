@@ -4,6 +4,21 @@ Release dates use the GitHub publication date in America/Mexico_City. Pre-releas
 
 ## unreleased
 
+## 0.1.0-preview.14 — 2026-12-01
+
+### Changed
+
+#### Git operations
+
+- Include registered primary and linked worktrees by default in `git-activity-report`. Deduplicate shared commits per repository, support explicitly selected repositories and report partial coverage by repository.
+- Make general and daily activity reports executive by default. Include commit lists, hashes and other technical details when requested.
+
+### Fixed
+
+#### Git operations
+
+- Stream verified worktree tips to Git over standard input to avoid the Windows command-line length limit and preserve coverage within the traversal budget.
+
 ## 0.1.0-preview.13 — 2026-11-07
 
 ### Added

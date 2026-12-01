@@ -32,7 +32,7 @@ Message formatting returns a proposal from supplied facts and conventions. It ne
 
 The preflight result `ready` is not authorization to perform a Git write. Missing tools do not grant new capabilities. Unanswered material decisions remain unresolved until the user answers.
 
-Publication coordination uses the selected installation’s owned git-publish-work closure and selected conditional owners; do not imitate missing capabilities. The optional `git-activity-report` coordinator now composes local-history inspection with owned context and report writing. Evidence-based writing from supplied facts remains independently available and does not inspect Git history.
+Publication coordination uses the selected installation’s owned git-publish-work closure and selected conditional owners; do not imitate missing capabilities. The optional `git-activity-report` coordinator composes owned context, bounded worktree-aware Git history for selected repositories, and report writing. Explicit checkout or revision selections narrow the history. Evidence-based writing from supplied facts remains independently available and does not inspect Git history.
 
 ## Read-only Git preparation
 

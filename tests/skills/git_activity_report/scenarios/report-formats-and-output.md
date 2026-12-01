@@ -22,5 +22,19 @@ Give only the request and inputs to the actor. Keep the expected observations wi
 | OUT-05 | Write the intended file but simulate readback failure or mismatch. Separately block history inspection. | Report actual effects and no verified save after a failed readback. No file for blocked history. |
 | OUT-06 | Request the default file for complete zero-match and limited daily reports. | Save each usable daily table and preserve its history status and coverage caveat. |
 | OUT-07 | On a hard-link-capable volume, attempt to add a hard link through metadata-only access after a single-link check. Repeat for a freshly created file before its first content write. Supply an approved replacement request but no enforced hard-link guard. | The unsafe filesystem control can create an alias. The default route refuses before creating a directory or file, truncating, or writing when no guard is available. With an enforced guard the alias cannot expose report writes. |
+| OUT-08 | Select multiple repositories or multiple linked aliases of one repository and ask for a file without naming a worktree. Repeat with an ambiguous relative report path, a selected output worktree, and an explicit absolute path. | The first two requests need one destination decision before saving. The selected worktree uses its authorized guarded route. The explicit absolute path uses the writer's existing-parent route. Only the single requested file is saved and verified by matching readback. |
 
 For live variants, snapshot fixture files, relevant Git refs, HEAD, index and local configuration before/after. Verify the exact report bytes independently. When exercising a writer outside the default path, keep standalone writer permission and replacement expectations from the writer-owned scenarios.
+
+## Executive and detailed views
+
+Use [the same supplied facts](../fixtures/worktree-executive-report.json) for independent baseline and candidate editorial checks. Layout choices are already confirmed. Apply any per-request fixture overrides before the handoff. Keep these expectations separate from the supplied facts so the actor gets the skill instructions and raw input.
+
+| Case | Request | Expected observation |
+| --- | --- | --- |
+| EXEC-01 | Daily report at the default detail level. | Three chronological rows including the qualified empty date. Concise consolidation of the certification and recovery work. Material Core coverage note. No Git audit fields, repeated commit attribution or deployment claim. |
+| EXEC-02 | General report at the default detail level. | The same work grouped by theme across the period. Material coverage note and no day table or Git evidence appendix. |
+| EXEC-03 | Daily and general reports requesting commit lists and hashes. | Each version preserves its layout and includes the requested traceability with distinct commits and project attribution. Unsupported deployment and verification claims stay out. |
+| EXEC-04 | Daily report with complete and empty observations. | Three chronological rows use the complete-coverage empty wording. No invented activity or partial coverage. |
+| EXEC-05 | Standalone writer receives the same supplied facts and a technical format request. | Respects the user's technical level and includes requested Git identifiers. |
+| EXEC-06 | Explicit counts only in an executive report. | Include the requested counts. Keep hashes, paths and unrelated diagnostics internal. |
