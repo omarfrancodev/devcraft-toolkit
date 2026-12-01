@@ -19,9 +19,10 @@ class RevisionPin(NamedTuple):
     observation: tuple[str, str | None]
 
 
-def query(repo, *args, check=True, binary=False, git_dir=None):
+def query(repo, *args, check=True, binary=False, git_dir=None, input_data=None):
     location = [f"--git-dir={git_dir}"] if git_dir is not None else []
-    return _git([*SAFE, *location, *args], cwd=git_dir or repo, check=check, binary=binary)
+    return _git([*SAFE, *location, *args], cwd=git_dir or repo, check=check,
+                binary=binary, input_data=input_data)
 
 
 def _git_path(repo, *args):
@@ -94,11 +95,15 @@ def _checkout(path, fields, common_dir):
 
 
 def _graph(common_dir, tips, budget, limits):
-    walk = query(common_dir, "rev-list", f"--max-count={budget + 1}", *tips, "--", check=False, git_dir=common_dir)
+    revision_input = ("\n".join(tips) + "\n").encode("ascii")
+    walk = query(
+        common_dir, "rev-list", "--stdin", f"--max-count={budget + 1}",
+        check=False, binary=True, git_dir=common_dir, input_data=revision_input,
+    )
     if walk.returncode:
         limits.append("walk_error")
         return tips
-    oids = walk.stdout.splitlines()
+    oids = walk.stdout.decode("ascii").splitlines()
     if (len(oids) > budget + 1 or len(oids) != len(set(oids))
             or any(not FULL_OID.fullmatch(oid) or not int(oid, 16) for oid in oids)
             or (len(oids) <= budget and not set(tips).issubset(oids))):

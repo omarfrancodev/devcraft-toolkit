@@ -220,6 +220,38 @@ class HistoryRecipeTests(unittest.TestCase):
                         self.assertEqual([initial], [c["oid"] for c in result["selected"]])
                         self.assertEqual("changed", result["freshness"])
 
+    def test_large_tip_union_preserves_ancestors_and_truncation(self):
+        with git_fixture("unborn", self.root) as repo:
+            ancestor = self.commit(repo, "shared history")
+            records = []
+            for number in range(900):
+                message = f"worktree tip {number}\n".encode("ascii")
+                records.append(
+                    f"commit refs/heads/wide/{number:03d}\n"
+                    f"committer Fixture Author <fixture@example.invalid> {START} +0000\n"
+                    f"data {len(message)}\n".encode("ascii")
+                    + message + f"from {ancestor}\n\n".encode("ascii")
+                )
+            imported = _git(
+                ["fast-import", "--quiet"], cwd=repo, binary=True, check=False,
+                env={"GIT_CONFIG_GLOBAL": str(self.root / ".fixture-global-config")},
+                input_data=b"".join(records),
+            )
+            self.assertEqual(0, imported.returncode, imported.stderr.decode("utf-8", "replace"))
+            tips = sorted(_git(["for-each-ref", "--format=%(objectname)", "refs/heads/wide"],
+                               cwd=repo).stdout.splitlines())
+            self.assertEqual(900, len(set(tips)))
+            common_dir = Path(query(repo, "rev-parse", "--absolute-git-dir").stdout.strip())
+
+            limits = []
+            walked = history_harness._graph(common_dir, tips, 1000, limits)
+            self.assertEqual([*tips, ancestor], walked)
+            self.assertEqual([], limits)
+
+            limited = []
+            self.assertEqual(tips, history_harness._graph(common_dir, tips, 900, limited))
+            self.assertEqual(["budget"], limited)
+
     def test_graph_budget_reserves_distinct_tips(self):
         with git_fixture("unborn", self.root) as repo:
             base = self.commit(repo, "older", authored="2026-10-20T00:00:00Z")
