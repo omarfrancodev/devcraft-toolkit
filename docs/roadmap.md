@@ -154,3 +154,10 @@ PR #16 makes intent grouping and single-group rationale explicit and preserves
 partitions through verified publication. The [release notes](releases/v0.1.0-preview.13.md)
 retain PW-06 coverage and the Windows refusal-status correction. The skill
 inventory remains twenty, with existing native activation and save limits.
+
+## Preview.14 worktree activity reports
+
+PR #18 includes registered worktree history, multi-repository selection and
+executive reporting with optional commit detail. The
+[release notes](releases/v0.1.0-preview.14.md) link to the application and
+Windows traversal evidence. The skill inventory remains twenty.
