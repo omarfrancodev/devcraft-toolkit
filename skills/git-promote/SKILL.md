@@ -25,6 +25,14 @@ Read [promotion.md](references/promotion.md) before assessment or execution. Use
 
 ## Return
 
-Report outcome, mode/authorization, exact owned identifiers, canonical scope, observed source/target versions, method and scoped gates, actual attempt/results, immutable merge provenance separately from mutable target tip, containment, preserved/partial effects and limits. Outcomes: planned, ready, merged, no_op, needs_decision, limited, blocked, stopped, partial, pending, uncertain.
+Report outcome, mode/authorization, exact owners and request scope, source/target versions, method and scoped gates. Separate:
+
+| Evidence | Report |
+| --- | --- |
+| Attempt | Selected operation, actual provider response, or reason it was unattempted. |
+| Observed effect | Actual request lifecycle and any confirmed effects. Record accepted or pending separately from merged. |
+| Verification | Merge provenance tied to the pinned source, current target tip and containment, and anything still pending or unknown. |
+
+Outcomes: planned, ready, merged, no_op, needs_decision, limited, blocked, stopped, partial, pending, uncertain.
 
 Supplied facts remain reported evidence. A historical merge is not proof of current target containment or deployment. Do not create auxiliary files, publish comments, rerun checks, change credentials or infer release permission.

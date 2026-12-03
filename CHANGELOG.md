@@ -12,6 +12,11 @@ Release dates use the GitHub publication date in America/Mexico_City. Pre-releas
 - Make builder and standalone validation routes explicit in coordinated publication and report check scope or the reason for skipping.
 - Standardize authored PR/MR titles and descriptions using applicable project conventions, template precedence and submitted-field verification.
 
+#### Skill composition
+
+- Select direct or coordinated operations from an intent table. Carry checkout and exact index evidence through planning and staging.
+- Report remote attempts, observed effects and verification independently. Make draft and report destinations explicit and preserve compatible exact commit subjects.
+
 ## 0.1.0-preview.14 — 2026-12-01
 
 ### Changed

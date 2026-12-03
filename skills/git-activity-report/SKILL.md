@@ -7,6 +7,17 @@ description: Use when a user requests an activity report derived from local Git 
 
 Coordinate a report from a verified local history snapshot. Commit records are evidence of recorded work, not proof of correct behavior, tests, deployment or impact.
 
+## Choose the output
+
+| Request | Output after the report format and scope are resolved |
+| --- | --- |
+| Report content or chat only | Return the report in the conversation. Output is `not_requested`. |
+| Explicit file request without a path | Use the default period-named Markdown path under `activities-report/` in the selected worktree, after the path and hard-link guards. |
+| Explicit file request with a path | Resolve the exact destination and delegate writing and readback to the writer. |
+| Ambiguous output worktree or existing target without replacement permission | Keep output `pending_decision` and ask for the missing choice before writing. |
+
+Use [report-output.md](references/report-output.md) for path selection, permissions and verification.
+
 ## Resolve the installed capabilities
 
 Use the selected installation's discovered identifiers for `git-working-directory-policy` and `natural-language-report-writer`. Preserve namespaces and actual ownership. A missing/foreign dependency makes this coordinator unavailable; materially ambiguous ownership needs a choice. Do not imitate, install or read a root catalog to fill gaps. Supplied-facts writing alone belongs directly to the writer.
@@ -33,4 +44,4 @@ Keep `scope`, `coverage` and per-OID evidence with both timestamps and raw autho
 
 Use writer-produced prose with the selected detail and history status `reported`, `no_op`, `needs_decision`, `limited` or `blocked`. Complete zero matches, including verified unborn history, permit `no_op`. A missing checkout, shallow history or a truncated traversal keeps coverage partial. If a checkout or ref moved after pinning, identify the earlier snapshot and disclose its freshness.
 
-Follow [report-output.md](references/report-output.md). Return content in chat by default. Resolve an unambiguous output worktree before any default or relative save. For an explicit file request without a path, the coordinator may create the direct child `activities-report/` of the selected worktree and save one period-named Markdown report only after verifying the path and hard-link guards. Delegate a user-selected exact path to the writer. Require matching readback, preserve partial effects and report output status separately from history status.
+Before a default or relative save, resolve the output worktree. For a guarded default save, the coordinator may create the direct child `activities-report/` of that worktree and save one period-named Markdown report. Require matching readback. Preserve partial effects and report output status separately from history status.

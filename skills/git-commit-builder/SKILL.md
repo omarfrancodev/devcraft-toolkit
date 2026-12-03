@@ -20,7 +20,7 @@ Read [commit flow](references/commit-flow.md) before execution. Its protected de
 ## Coordinate the flow
 
 1. Track steps/gates with the progress controller's native or inline mode. Obtain current analysis/context and intent-specific preflight.
-2. Use the planner's evidenced ordered groups/messages. Narrow paths, retain staged-first and exclusions. Do not silently repartition the index.
+2. Use the planner's ordered groups and verified `analysis_snapshot`. Carry the selected checkout, Git directory, HEAD and effective index to staging, along with each evidence ID, literal path, layer, exact hunk selection and exclusions. Reconcile expected changes against fresh evidence between groups.
 3. Use `validation-discovery` in the selected checkout: discover in plan mode; execute only selected, authorized checks. Return the actual result and tested scope for each check before dependent writes. A required exact-index check needs matching evidence. Pass the result and scope back to the calling workflow.
 4. Before each authorized group's staging, inspect index/commit effects and refresh facts; delegate the exact index transformation. Account for every index entry before committing. Unrelated staged entries require an approved deferral/restore decision, not a path/alternate-index bypass.
 5. Refresh commit preflight, identity, target and configured effects. Honor inspected hooks/signing; unknown or additional effects block the affected operation. Never force success by bypassing them.
@@ -34,7 +34,7 @@ Stop on failure, unexpected mutations or stale evidence. Preserve earlier commit
 | --- | --- |
 | `outcome` | `planned`, `committed`, `no_op`, `needs_decision`, `limited`, `blocked`, `stopped`, `partial` |
 | `mode`, `authorization` | Requested mode and exact permitted effects |
-| `groups` | Selection, messages, order and decisions |
+| `groups` | Scoped analysis snapshot, exact selections, messages, order and decisions |
 | `validations` | Commands/source, observed working_directory (unknown if unsupplied), scope, exits/results and artifacts |
 | `commits` | Actual verified SHAs/parents/trees/messages/identity |
 | `remaining`, `state` | Unfinished groups, index/worktree and blockers |

@@ -29,6 +29,14 @@ Read [synchronization.md](references/synchronization.md) before inspection/execu
 
 ## Return
 
-Report `outcome`, mode/authorization, scope/redacted endpoint, before/fetched/after OIDs, relation, preflight/effect evidence, command results, changed refs, remaining decisions and limitations. Outcomes are `planned`, `observed`, `synced`, `no_op`, `needs_decision`, `limited`, `blocked`, `stopped`, `partial` or `uncertain`.
+Report `outcome`, mode/authorization, checkout, selected ref and redacted endpoint, before/fetched/after OIDs, ancestry and preflight limits. Separate these facts for fetch and branch advance:
+
+| Evidence | Report |
+| --- | --- |
+| Attempt | Command, actual exit/output, or reason it was unattempted. |
+| Observed effect | Tracking ref/object or local branch/index/worktree transitions. |
+| Verification | What was confirmed and what remains pending or unknown. |
+
+Outcomes are `planned`, `observed`, `synced`, `no_op`, `needs_decision`, `limited`, `blocked`, `stopped`, `partial` or `uncertain`.
 
 `no_op` means no local branch advance; disclose fetch writes separately. `synced` requires verified fast-forward. A snapshot is not perpetual remote freshness. Supplied transcripts are reported evidence, never claimed live execution. Create no auxiliary files or external posts.

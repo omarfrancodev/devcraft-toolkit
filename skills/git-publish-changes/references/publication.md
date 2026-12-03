@@ -78,6 +78,6 @@ If one key fails after the other or source changes after push, preserve the succ
 
 ## Receipt and limits
 
-Return outcome, requested mode/exact authorization, root/current branch/pinned source, selected remote/ref/redacted endpoint, remote-before/after OIDs, relation/effect checks, actual push exit and sanitized output, post-query/protected-state results, optional upstream results and remaining decisions/limits.
+Return outcome, requested mode/exact authorization, root/current branch/pinned source, selected remote/ref/redacted endpoint, remote-before/after OIDs, relation/effect checks, and separate push/upstream results. For each selected step include the actual attempt/exit, observed effects, and what post-query or readback verified or left unknown. Keep verified equality and partial configuration distinct.
 
 `planned` is offline; `observed` advertisement-only. `published` requires verified remote/local postconditions. `no_op` is an already equal branch and does not hide separately authorized config effects. `needs_decision` resolves ambiguity/strategy; `limited` means insufficient evidence; `blocked` unavailable safe operation; `stopped` stopped attempt; `partial` known effects with unfinished work; `uncertain` an unestablished outcome. Failed output is not proof of no mutation. Supplied transcripts remain reported, never claimed personal/live execution. Create no cache, receipt file or external post by default.

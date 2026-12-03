@@ -23,6 +23,6 @@ A blocked branch does not prevent authorized, independent work. Represent concur
 
 ## Resume and report
 
-At a handoff, compare the latest evidence with tracker labels. Preserve completed evidence, active work, blockers, unrun required checks, and unanswered decisions. A tracker checkbox or overall label cannot override contradictory step evidence.
+At a handoff, compare tracker labels with the owner's actual attempt, observed effects, and verification still pending or unknown. Keep the owner's outcome alongside the tracker status. A remote fetch can be complete with a local branch `no_op`. Split a verified push from partial upstream setup when both matter. Mark an accepted merge `in_progress` only when processing is observed, and keep dependent work pending or blocked until required postconditions are verified. Preserve completed evidence, active work, blockers, unrun required checks, and unanswered decisions. A tracker checkbox or overall label cannot override contradictory step evidence.
 
 Report what is complete, what remains, what is blocked, and which user decision or evidence is needed next. Match the user's requested language, otherwise use the language of the latest request and default to English when indeterminate. Translate prose while preserving skill names, identifiers, commands, and technical status values.

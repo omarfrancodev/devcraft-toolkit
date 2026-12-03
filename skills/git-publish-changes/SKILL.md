@@ -28,6 +28,14 @@ Read [publication.md](references/publication.md) before inspection/execution. It
 
 ## Return
 
-Report outcome/mode/authorization, scope/redacted endpoint, pinned source and observed remote OIDs, relation/effect checks, required local-check evidence or limitation, actual command/verification results, optional upstream result, remaining state and limits. Outcomes: `planned`, `observed`, `published`, `no_op`, `needs_decision`, `limited`, `blocked`, `stopped`, `partial`, `uncertain`.
+Report outcome/mode/authorization, scope and redacted endpoint, pinned source and observed remote OIDs, relation/effect checks and required local-check evidence. Separate the push and any requested upstream setup:
 
-`published` requires verified postconditions. `no_op` describes an equal branch, not absence of requested configuration effects. Keep supplied transcripts identified as reported evidence. Create no auxiliary files or external posts.
+| Evidence | Report |
+| --- | --- |
+| Attempt | Actual operation and exit/output, or why it was unattempted. |
+| Observed effect | Remote ref/related local ref changes, or the exact local keys changed by upstream setup. |
+| Verification | Confirmed branch state or upstream resolution, plus remaining decisions and unknowns. |
+
+Outcomes: `planned`, `observed`, `published`, `no_op`, `needs_decision`, `limited`, `blocked`, `stopped`, `partial`, `uncertain`.
+
+`published` requires verified postconditions. `no_op` describes an equal branch. If requested upstream setup changes one key and cannot finish, return `partial` overall. Retain the verified branch result (`published` after a verified push, `no_op` after verified equality) and the actual key effect. Keep supplied transcripts identified as reported evidence. Create no auxiliary files or external posts.

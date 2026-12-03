@@ -8,6 +8,10 @@ description: Use when a user requests a ready-to-copy issue for a bug, improveme
 Turn supplied requirements into a clear work item or requested subtasks. The
 artifact expresses the user's intended work; authoring it does not perform it.
 
+## Choose the output
+
+Return the issue, requested children or revision as copyable conversation text. If missing source material or a material choice prevents a useful draft, ask a focused question. A request to save or publish needs a separately authorized operation.
+
 ## Select the source and artifact
 
 Use supplied text and available context. The latest user-selected revision or

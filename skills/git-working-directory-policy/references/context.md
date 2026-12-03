@@ -1,6 +1,6 @@
 # Repository context reference
 
-Use Git's output as the source of truth. A compact result can follow this shape:
+Use Git's output as the source of truth. Bind the context to the resolved checkout and its Git directory. Include the effective index path when needed and observed, but leave index content and freshness to the caller's scoped observation. A compact result can follow this shape:
 
 ```text
 root: <physical worktree root>
@@ -8,6 +8,8 @@ git_dir: <Git directory>
 common_dir: <shared Git directory>
 kind: normal checkout | linked worktree | submodule | not identified
 branch_state: branch <name> | detached at <commit> | unborn branch <name>
+head_oid: <full observed HEAD OID, unborn or unknown>
+index_path: <resolved effective path when relevant and observed>
 identity: user.name=<value or unknown> (from <origin or unknown>); user.email=<value or unknown> (from <origin or unknown>)
 working_tree: <observed summary or not inspected>
 execution_directory: <explicit directory or git -C path>
