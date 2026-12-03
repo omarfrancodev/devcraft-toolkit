@@ -14,8 +14,14 @@ def branch_snapshot(repo: Path) -> dict:
     }
 
 
+def create_linked_branch(repo: Path, name: str, destination: Path, source_oid: str):
+    # Caller binds the destination and checks authorization, effects and fresh guards.
+    return git(repo, "worktree", "add", "--no-track", "-b", name,
+               str(destination), source_oid, check=False)
+
+
 def create_branch(repo: Path, name: str, source_oid: str):
-    # Caller owns name validation, authorization, hook/effect review and fresh guards.
+    # Explicit in-place mode. Caller owns name validation and preflight.
     # This deliberately exposes Git's actual partial effects, not a policy simulator.
     return git(repo,"switch","--no-guess","--no-track","--no-recurse-submodules",
                "--no-overwrite-ignore","-c",name,source_oid,check=False)

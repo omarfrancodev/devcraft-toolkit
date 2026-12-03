@@ -6,8 +6,8 @@ import subprocess
 import sys
 import json
 import unittest
-from tests.support.remote_git_fixtures import remote_fixture, git, refs, head, commit, push_pinned, advertise
-from tests.support.work_branch_fixtures import create_branch, branch_snapshot
+from tests.support.remote_git_fixtures import PUSH, remote_fixture, git, refs, head, commit, push_pinned, advertise
+from tests.support.work_branch_fixtures import create_branch, create_linked_branch, branch_snapshot
 from tests.support.hosted_provider_fixtures import provider_fixture, ProviderFailure
 from tests.support.hosted_graphs import hosted_graph
 
@@ -84,6 +84,38 @@ class PublicationControls(unittest.TestCase):
             published = git(f.remote, "rev-list", "--reverse", f"{original}..{target}")
             self.assertEqual([first, tip], published.stdout.decode("ascii").splitlines())
             self.assertEqual(original, head(f.local, "refs/heads/main"))
+
+    def test_required_local_check_and_pinned_push_use_the_linked_checkout(self):
+        fixture = (Path(__file__).resolve().parents[2] / "validation_discovery"
+                   / "fixtures" / "local-project" / "check.py")
+        with remote_fixture(self.root) as f:
+            (f.local / ".gitignore").write_text(".worktrees/\n", encoding="utf-8")
+            (f.local / "check.py").write_bytes(fixture.read_bytes())
+            git(f.local, "add", ".gitignore", "check.py")
+            git(f.local, "commit", "-m", "fixture: declare checked content")
+            oid = head(f.local)
+            linked = f.local / ".worktrees" / "fix-parser"
+            result = create_linked_branch(f.local, "fix/parser", linked, oid)
+            self.assertEqual(0, result.returncode, result.stderr)
+            (f.local / "notes.txt").write_text("source-only work", encoding="utf-8")
+
+            remote_before = refs(f.remote)
+            failure = subprocess.run([sys.executable, "check.py", "fail"], cwd=linked,
+                                     capture_output=True, check=False)
+            self.assertEqual(3, failure.returncode, failure.stderr)
+            self.assertEqual(b"check failed", failure.stderr.strip())
+            self.assertEqual(remote_before, refs(f.remote))
+            success = subprocess.run([sys.executable, "check.py", "pass"], cwd=linked,
+                                     capture_output=True, check=False)
+            self.assertEqual(0, success.returncode, success.stderr)
+            self.assertEqual(b"check ok", success.stdout.strip())
+            self.assertEqual(b"", git(f.local, "-C", str(linked), "status", "--porcelain").stdout)
+            pushed = git(f.local, "-C", str(linked), *PUSH, "origin",
+                         f"{oid}:refs/heads/fix/parser", check=False)
+            self.assertEqual(0, pushed.returncode, pushed.stderr)
+            self.assertEqual(remote_before | {"refs/heads/fix/parser": oid}, refs(f.remote))
+            self.assertEqual(b"refs/heads/main\n", git(f.local, "symbolic-ref", "HEAD").stdout)
+            self.assertEqual("source-only work", (f.local / "notes.txt").read_text(encoding="utf-8"))
 
     def test_existing_commit_publication_does_not_create_commit_or_tracking_config(self):
         with remote_fixture(self.root) as f:

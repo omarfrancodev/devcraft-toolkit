@@ -21,7 +21,7 @@ Read [commit flow](references/commit-flow.md) before execution. Its protected de
 
 1. Track steps/gates with the progress controller's native or inline mode. Obtain current analysis/context and intent-specific preflight.
 2. Use the planner's evidenced ordered groups/messages. Narrow paths, retain staged-first and exclusions. Do not silently repartition the index.
-3. Delegate discovery and requested checks to validation-discovery. Report each check's actual scope/result. Dirty-worktree success is not proof of different selected content; a required exact-index check must really cover it.
+3. Use `validation-discovery` in the selected checkout: discover in plan mode; execute only selected, authorized checks. Return the actual result and tested scope for each check before dependent writes. A required exact-index check needs matching evidence. Pass the result and scope back to the calling workflow.
 4. Before each authorized group's staging, inspect index/commit effects and refresh facts; delegate the exact index transformation. Account for every index entry before committing. Unrelated staged entries require an approved deferral/restore decision, not a path/alternate-index bypass.
 5. Refresh commit preflight, identity, target and configured effects. Honor inspected hooks/signing; unknown or additional effects block the affected operation. Never force success by bypassing them.
 6. Create only a normal new index-based commit with literal message transport. Capture exit/output once and verify actual SHA, parent/branch, complete tree, message, identity and residual state. Reconcile expected own transitions before the next group.

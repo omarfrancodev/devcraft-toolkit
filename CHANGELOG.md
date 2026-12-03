@@ -4,6 +4,14 @@ Release dates use the GitHub publication date in America/Mexico_City. Pre-releas
 
 ## unreleased
 
+### Changed
+
+#### Git workflow
+
+- Create requested work branches in linked worktrees by default and pass the verified checkout to publication. Explicit in-place creation remains available.
+- Make builder and standalone validation routes explicit in coordinated publication and report check scope or the reason for skipping.
+- Standardize authored PR/MR titles and descriptions using applicable project conventions, template precedence and submitted-field verification.
+
 ## 0.1.0-preview.14 — 2026-12-01
 
 ### Changed
