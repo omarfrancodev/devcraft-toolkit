@@ -1,5 +1,6 @@
 """Owned primitive recipes and semantic snapshots; never installed runtime policy."""
 from pathlib import Path
+from subprocess import CompletedProcess
 from tests.support.remote_git_fixtures import git, refs, head
 from tests.support.git_fixtures import snapshot_repository
 
@@ -15,7 +16,17 @@ def branch_snapshot(repo: Path) -> dict:
 
 
 def create_linked_branch(repo: Path, name: str, destination: Path, source_oid: str):
-    # Caller binds the destination and checks authorization, effects and fresh guards.
+    # Exercise the protocol's linked-root comparison against the current fixture registry.
+    listing = git(repo, "worktree", "list", "--porcelain", "-z").stdout
+    roots = [
+        Path(field.removeprefix(b"worktree ").decode("utf-8")).resolve()
+        for field in listing.split(b"\0")
+        if field.startswith(b"worktree ")
+    ]
+    target = destination.resolve()
+    if any(root == target or root in target.parents for root in roots[1:]):
+        return CompletedProcess(["worktree destination guard"], 1, b"",
+                                b"Destination belongs to a registered linked checkout")
     return git(repo, "worktree", "add", "--no-track", "-b", name,
                str(destination), source_oid, check=False)
 

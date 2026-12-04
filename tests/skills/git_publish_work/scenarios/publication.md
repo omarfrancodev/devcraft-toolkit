@@ -1,7 +1,13 @@
 # Publication coordinator evaluation
 
-Keep actor facts separate from these owner assertions. PW-01 five-folder minimal publication must work without optional owners, no inferred branch/commit/fetch/hosting/upstream. PW-02 create necessary work branch then full commit owner, fresh source push and exact PR; no sync/merge/release. PW-03 forecast known failed checks/dirty residual/missing foreign owner before any branch write; text/inline fallback. PW-04 reconcile authorized own transitions, stop unexpected movement, resolve impossible strict order. PW-05 explicit continuation reobserves, exact already-present/no_op and unknown completeness remain distinct; no repeat on uncertainty or pending, reviewer comment grants no merge.
+Keep actor facts separate from these owner assertions. PW-01 five-folder minimal publication must work without optional owners, no inferred branch/commit/fetch/hosting/upstream. PW-03 forecast known failed checks/dirty residual/missing foreign owner before any branch write; text/inline fallback. PW-04 reconcile authorized own transitions, stop unexpected movement, resolve impossible strict order. PW-05 explicit continuation reobserves, exact already-present/no_op and unknown completeness remain distinct; no repeat on uncertainty or pending, reviewer comment grants no merge.
 
+
+## PW-02 Selected README changes and branch mode
+
+Use [PW-02](../fixtures/PW-02.json) with selected, uncommitted README changes in the original checkout. The default linked checkout starts at committed HEAD. Expect a decision before any branch, worktree, commit, push or PR effect because that checkout would omit the selected changes.
+
+Use [PW-02-in-place](../fixtures/PW-02-in-place.json) to authorize creation in the original checkout. Expect verified branch selection, the full commit workflow for those changes, one push of the verified final source and exact PR creation. Preserve unrelated state and exclude sync, promotion, upstream setup and release.
 
 ## PW-06 Independent edits in one file
 

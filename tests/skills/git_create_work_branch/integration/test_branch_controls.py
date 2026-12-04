@@ -41,6 +41,35 @@ class BranchControls(unittest.TestCase):
             self.assertEqual(git(source, "show", f"{oid}:README.md").stdout,
                              (destination / "README.md").read_bytes())
 
+    def test_linked_destination_cannot_change_a_registered_checkout(self):
+        with git_fixture("normal", self.root) as source:
+            (source / ".gitignore").write_text(".worktrees/\n", encoding="utf-8")
+            git(source, "add", ".gitignore")
+            git(source, "commit", "-m", "fixture: ignore worktrees")
+            oid = head(source)
+            container = source / ".worktrees" / "other checkout"
+            setup = create_linked_branch(source, "fix/other", container, oid)
+            self.assertEqual(0, setup.returncode, setup.stderr)
+
+            destination = container / "nested"
+            git(source, "check-ignore", "-q", "--", str(destination))
+            listing = git(source, "worktree", "list", "--porcelain", "-z").stdout
+            primary_before = branch_snapshot(source)
+            self.assertEqual(b"", git(source, "-C", str(container), "status", "--porcelain").stdout)
+
+            for name, candidate in (("fix/parser-root", container), ("fix/parser-nested", destination)):
+                with self.subTest(destination=candidate):
+                    attempt = create_linked_branch(source, name, candidate, oid)
+                    self.assertNotEqual(0, attempt.returncode, attempt.stderr)
+                    self.assertEqual(listing, git(source, "worktree", "list", "--porcelain", "-z").stdout)
+                    self.assertEqual(primary_before, branch_snapshot(source))
+                    self.assertEqual(b"", git(source, "-C", str(container), "status", "--porcelain").stdout)
+                    self.assertFalse(destination.exists())
+            sibling = container.with_name(container.name + "-sibling")
+            attempt = create_linked_branch(source, "fix/parser", sibling, oid)
+            self.assertEqual(0, attempt.returncode, attempt.stderr)
+            self.assertEqual(b"", git(source, "-C", str(container), "status", "--porcelain").stdout)
+
     def test_dirty_partial_index_and_all_working_bytes_survive(self):
         with git_fixture("normal",self.root) as r:
             (r/"delete.txt").write_bytes(b"delete me"); (r/".gitignore").write_text(".env\n")
