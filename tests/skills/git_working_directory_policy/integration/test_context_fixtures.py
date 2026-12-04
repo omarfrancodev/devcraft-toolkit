@@ -44,6 +44,35 @@ class RepositoryContextFixtureTests(unittest.TestCase):
             common_dir = Path(self.git(repo, "rev-parse", "--git-common-dir"))
             self.assertNotEqual(git_dir.resolve(), common_dir.resolve())
 
+    def test_same_head_does_not_make_linked_checkout_index_evidence_reusable(self):
+        with git_fixture("linked-worktree", self.root) as linked:
+            primary = self.root / "repo-source"
+            original = (primary / "README.md").read_text(encoding="utf-8")
+            staged = original + "Staged parser change.\n"
+            worktree = staged + "Unstaged logging change.\n"
+            (primary / "README.md").write_text(staged, encoding="utf-8")
+            self.git(primary, "add", "--", "README.md")
+            (primary / "README.md").write_text(worktree, encoding="utf-8")
+
+            def metadata(checkout, flag):
+                return self.git(checkout, "rev-parse", "--path-format=absolute", flag)
+
+            self.assertEqual(metadata(primary, "--git-common-dir"), metadata(linked, "--git-common-dir"))
+            self.assertNotEqual(metadata(primary, "--git-dir"), metadata(linked, "--git-dir"))
+            self.assertEqual(self.git(primary, "rev-parse", "HEAD"), self.git(linked, "rev-parse", "HEAD"))
+            self.assertNotEqual(
+                self.git(primary, "rev-parse", "--path-format=absolute", "--git-path", "index"),
+                self.git(linked, "rev-parse", "--path-format=absolute", "--git-path", "index"),
+            )
+            self.assertEqual(staged.strip(), self.git(primary, "show", ":README.md"))
+            self.assertEqual(worktree, (primary / "README.md").read_text(encoding="utf-8"))
+            self.assertEqual(original.strip(), self.git(linked, "show", ":README.md"))
+
+            captured_index = self.git(primary, "rev-parse", ":README.md")
+            self.git(primary, "add", "--", "README.md")
+            self.assertNotEqual(captured_index, self.git(primary, "rev-parse", ":README.md"))
+            self.assertEqual(original.strip(), self.git(linked, "show", ":README.md"))
+
     def test_unicode_linked_worktree_paths_and_index_are_snapshotted(self):
         with git_fixture("linked-worktree", self.root, dirname="linked 中文") as repo:
             top_level = self.git(repo, "rev-parse", "--show-toplevel")
@@ -88,6 +117,7 @@ class RepositoryContextFixtureTests(unittest.TestCase):
             self.git(repo, "rev-parse", "--git-dir")
             self.git(repo, "rev-parse", "--git-common-dir")
             self.git(repo, "rev-parse", "--show-superproject-working-tree")
+            self.git(repo, "rev-parse", "--git-path", "index")
             self.git(repo, "symbolic-ref", "--short", "-q", "HEAD")
             self.git(repo, "rev-parse", "--verify", "HEAD")
             self.git(repo, "--no-optional-locks", "status", "--short", "--branch")

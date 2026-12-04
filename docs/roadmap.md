@@ -161,3 +161,9 @@ PR #18 includes registered worktree history, multi-repository selection and
 executive reporting with optional commit detail. The
 [release notes](releases/v0.1.0-preview.14.md) link to the application and
 Windows traversal evidence. The skill inventory remains twenty.
+
+## Preview.15 publication workflow
+
+PR #19 includes default linked worktree creation, explicit validation routes,
+project-based PR/MR formatting and scoped evidence handoffs. The
+[release notes](releases/v0.1.0-preview.15.md) include version-pinned sources.

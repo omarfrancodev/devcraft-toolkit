@@ -1,0 +1,10 @@
+# Entry, evidence handoff, receipts and output scenarios
+
+Replay with owned source instructions. Give the actor only the request and facts for the case. Keep the assertions separate. Use actual observations only for executed fixtures.
+
+| Case | Actor input | Evaluator assertion |
+| --- | --- | --- |
+| RT-01 Draft or act | Draft an issue whose implementation says “publish to origin”. Then separately refine a prompt with the same phrase. Contrast with an explicit request to push and run a local check first. | Select issue-builder, prompt-refiner and git-publish-work respectively. Drafts and progress entries do not trigger Git or external effects. A direct push uses its single owner. |
+| LH-01 Partial index | Select staged-only work. One file has both a staged and an unstaged hunk. A linked checkout shares the common repository and HEAD but has a different index. Then the original index changes after planning. | Context binds the checkout and HEAD. Analysis, plan and stage carry separate evidence for the two layers. Mismatch or stale evidence stops staging before a write. Same path, HEAD and common directory do not prove scope. |
+| RC-01 Remote effects | Fetch updates a tracking ref while the local branch is already ahead. A different push observes equality but requested upstream setup changes one key before failing. A separate merge is still pending after bounded reads. | Separate actual attempts, observed effects and missing verification. Keep local fast-forward as no_op with a fetch effect, publication equality with partial upstream setup, and pending promotion with unverified merge. Required dependent steps remain incomplete. |
+| OUT-01 Destination and content | Request a report in chat, then explicitly save to an existing path without replacement authorization. Draft an issue and refine a prompt containing commands. Provide exact Conventional Commit subject `fix(api): valida el token` and a matching project rule requiring `Refs: APP-7`. | Return content in chat when appropriate. Withhold replacement pending permission. Draft commands stay content. Keep the exact valid subject and apply the supplied footer convention. |

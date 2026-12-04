@@ -13,7 +13,7 @@ Require installed `git-analyze-changes` (and its `git-working-directory-policy` 
 
 Resolve language from explicit preference, then request language, then English. Preserve technical names, keys and status values.
 
-Obtain or refresh the selected repository/scope analysis through the analyzer. Reuse a prior record only after its HEAD/index/content guards are verified current. A supplied/offline record without live verification supports only a conditional `limited` proposal. Missing author identity does not block read-only planning or establish commit readiness.
+Obtain or refresh the selected repository/scope analysis through the analyzer. Reuse a prior record only after its checkout, Git directory and effective index match and the applicable HEAD/index/content guards are verified current. Equal OIDs across checkouts or matching path names do not establish this match. A supplied/offline record without live verification supports only a conditional `limited` proposal. Missing author identity does not block read-only planning or establish commit readiness.
 
 ## Choose commit boundaries
 
@@ -34,9 +34,9 @@ Use the installed formatter for each evidenced group's proposed message and expl
 | Field | Required content |
 | --- | --- |
 | `outcome` | `planned`, `no_op`, `needs_decision`, `limited`, or `blocked` |
-| `analysis_snapshot` | Source repository/scope, evidence IDs and verified freshness or its limits |
+| `analysis_snapshot` | Resolved checkout and Git directory, branch/HEAD, effective index and observed guards, coverage and freshness |
 | `selection_policy` | Explicit scope or staged-first default; any requested broadening |
-| `groups` | Each group's `id`, `intent`, `evidence`, `selection`, `depends_on`, `rationale`, `message` |
+| `groups` | Each group's `id`, `intent`, `evidence`, `selection`, `depends_on`, `rationale`, `message`. For every selection retain the evidence ID, literal path, layer and exact hunk boundaries when applicable. |
 | `excluded` | Omitted layers/changes and why |
 | `decisions` | Material choices and affected pending groups |
 | `limitations` | Coverage, freshness and execution limits |

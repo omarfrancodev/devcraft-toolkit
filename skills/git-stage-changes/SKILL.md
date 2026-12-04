@@ -19,11 +19,11 @@ Read the local [index operations reference](references/index-operations.md) befo
 
 ## Establish the exact target
 
-Keep `mode`, `repository`, actual `authorization`, `analysis_snapshot`, `selection`, complete `expected_index` and `exclusions` in memory. The target includes exact paths, modes and normalized blob OIDs for the whole index, preserving unrelated entries. Deletions are explicit absences.
+Keep `mode`, `repository`, actual `authorization`, `analysis_snapshot`, `selection`, complete `expected_index` and `exclusions` in memory. Bind `analysis_snapshot` to the selected checkout, Git directory, HEAD and effective index. Resolve selected evidence IDs to literal paths, layers and exact hunks against that snapshot. The target includes exact paths, modes and normalized blob OIDs for the whole index, preserving unrelated entries. Deletions are explicit absences.
 
 Stage a whole path only when its complete working version is selected. For partial files use an exact approved index-only patch. A repartition may defer only expressly approved staged hunks; it is not an implicit unstage permission. Unknown target content/modes, unsupported flags or transport yield limited/blocked rather than broader staging.
 
-Refresh guards before each write. If already at the exact target, return `no_op`. Otherwise check the patch or exact path operation, then execute only the authorized transformation.
+Before verifying an exact-target `no_op` or attempting each write, refresh the checkout/index identity and HEAD/index/content guards. On mismatch or stale evidence, pause affected work and obtain fresh scoped analysis. Rebind the selection only when exact content and layer still match. If already at the exact target, return `no_op`. Otherwise check the patch or exact path operation, then execute only the authorized transformation.
 
 ## Verify and report
 
@@ -34,9 +34,9 @@ Return these semantic fields in conversation tables/prose:
 | Field | Content |
 | --- | --- |
 | `outcome` | `planned`, `staged`, `no_op`, `needs_decision`, `limited`, `blocked`, `stopped` |
-| `repository` | Selected root/index and HEAD |
+| `repository` | Resolved checkout, worktree Git directory, effective index and HEAD |
 | `authorization` | Actual request, permitted effects and mode |
-| `selection` | Exact evidence/layers/hunks and target |
+| `selection` | Analysis snapshot, exact evidence IDs, literal paths, layers, hunks and target |
 | `before`, `after` | Index manifests and protected guards |
 | `checks` | Commands, actual exit/output and postconditions |
 | `deferred` | Approved deferred selections or none |

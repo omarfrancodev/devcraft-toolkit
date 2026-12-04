@@ -11,7 +11,7 @@ Use this skill only to preflight the user's requested Git intent. It depends on 
 
 Accept intent `inspect`, `commit`, or `publish`, plus the selected repository context when available. If no context exists, discover only the selected repository. Use explicit working directories or `git -C` in every separately launched command. Keep spaces and Unicode intact.
 
-Refresh the facts relevant to the intent with read-only Git commands: conflict and in-progress-operation state, branch/HEAD state, staged/index state, unstaged and untracked files, effective `user.name` and `user.email` plus their origins, and whether a commit exists. Run status inspection as `git --no-optional-locks status ...` so Git cannot refresh optional index data. Do not run stage, unstage, commit, checkout/switch, fetch, push, stash, reset, clean, or repair commands.
+Before reusing context, check that the resolved checkout and Git directory match the selected operation. Verify the effective index location when that operation depends on it. Refresh the facts relevant to the intent with read-only Git commands: conflict and in-progress-operation state, branch/HEAD state, staged/index state, unstaged and untracked files, effective `user.name` and `user.email` plus their origins, and whether a commit exists. Run status inspection as `git --no-optional-locks status ...` so Git cannot refresh optional index data. Do not run stage, unstage, commit, checkout/switch, fetch, push, stash, reset, clean, or repair commands.
 
 Preserve the user's exact existing index selection and unstaged exclusions. Do not stage untracked or unstaged content on the user's behalf. Inspecting state does not require Git identity.
 
@@ -25,6 +25,6 @@ Ask only for a material unresolved decision. A missing progress or structured-qu
 
 ## Return
 
-Return one outcome: `ready`, `no_op`, `blocked`, `needs_decision`, or `limited`. Include the affected intent, the Git evidence that supports the outcome, identity values and sources when relevant, and any limitation. A `ready` preflight authorizes only this conclusion; it is not permission to mutate, publish, merge, or release.
+Return one outcome: `ready`, `no_op`, `blocked`, `needs_decision`, or `limited`. Include the intent, resolved checkout, observed HEAD, index/working-tree facts relevant to this intent, identity and its source when needed, and evidence limits. A summary of staged paths is insufficient for a hunk-level selection. Pass observed facts as evidence scoped to that checkout. A `ready` preflight authorizes only this conclusion; it is not permission to mutate, publish, merge, or release.
 
 Match the user's explicit language preference, then the language of the request, then English when indeterminate. Preserve status labels and technical identifiers. See the local [preflight reference](references/preflight.md) for the result shape.

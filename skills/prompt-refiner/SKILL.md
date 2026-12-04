@@ -8,6 +8,10 @@ description: Use when a user asks to improve, clarify, structure or revise a pro
 Turn the supplied request into a clear, ready-to-copy prompt. Preserve what the
 user wants done and leave the actual assignment for its eventual executor.
 
+## Choose the output
+
+Return the revised prompt as copyable conversation text. If a missing selected draft or material decision prevents a useful revision, ask a focused question. An independently authorized save or execution belongs to the appropriate operation owner.
+
 ## Resolve the draft
 
 Use the current supplied text, or the prior prompt the user explicitly selected.

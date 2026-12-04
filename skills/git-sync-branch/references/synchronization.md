@@ -70,7 +70,7 @@ Afterward verify exact HEAD equals the fetched OID, index/expected target tree a
 
 ## Receipt
 
-Return outcome/mode/authorization, repository/current branch, exact selected ref and redacted endpoint, before/fetched/after OIDs and relation, preflight/effect checks, actual command exits and sanitized output, expected/observed ref/metadata changes, remaining state and limitations.
+Return outcome/mode/authorization, repository/current branch, exact selected ref and redacted endpoint, before/fetched/after OIDs and relation, preflight/effect checks, actual command exits and sanitized output, observed ref/metadata changes and separate verification for fetch and fast-forward. Keep expected effects separate from observed changes. Report any remaining decision or missing verification.
 
 `planned` is offline proposal; `observed` is authorized advertisement evidence. `synced` requires verified FF. `no_op` describes no branch advance and must still disclose fetch/object/tracking writes. `needs_decision` covers unresolved scope/divergence; `limited` insufficient evidence; `blocked` unavailable safe operation; `stopped` a stopped attempt; `partial` known earlier effects with unfinished work; `uncertain` unestablished effects. Do not claim complete absence or no mutation from missing output. Supplied transcripts stay identified as reported evidence. No receipt file/cache/post is created by default.
 

@@ -4,6 +4,28 @@ Release dates use the GitHub publication date in America/Mexico_City. Pre-releas
 
 ## unreleased
 
+## 0.1.0-preview.15 — 2026-12-04
+
+### Changed
+
+#### Git workflow
+
+- Create requested work branches in linked worktrees by default and pass the verified checkout to publication. Explicit in-place creation remains available.
+- Make builder and standalone validation routes explicit in coordinated publication and report check scope or the reason for skipping.
+- Standardize authored PR/MR titles and descriptions using applicable project conventions, template precedence and submitted-field verification.
+
+#### Skill composition
+
+- Select direct or coordinated operations from an intent table. Carry checkout and exact index evidence through planning and staging.
+- Report remote attempts, observed effects and verification independently. Make draft and report destinations explicit and preserve compatible exact commit subjects.
+
+### Fixed
+
+#### Git workflow
+
+- Reject new worktree destinations equal to or inside a registered linked checkout and recheck containment immediately before creation.
+- Align publication scenarios with the default linked mode and correct the optional installation dependency list.
+
 ## 0.1.0-preview.14 — 2026-12-01
 
 ### Changed

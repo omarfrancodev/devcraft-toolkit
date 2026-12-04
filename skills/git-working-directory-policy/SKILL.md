@@ -16,6 +16,7 @@ Collect evidence with read-only Git commands:
 - `git rev-parse --show-toplevel` for the worktree root.
 - `git rev-parse --git-dir` and `git rev-parse --git-common-dir` for the worktree Git directory and shared Git directory.
 - `git rev-parse --show-superproject-working-tree` to detect a submodule.
+- `git rev-parse --git-path index` when the next operation depends on index identity. Resolve a relative result against the explicit command directory. This path is metadata, not an observation of index entries or contents.
 - `git symbolic-ref --short -q HEAD` and `git rev-parse --verify HEAD` to distinguish a named branch, an unborn branch, and detached HEAD.
 - `git --no-optional-locks status --short --branch` for the observed branch and working-tree summary when relevant. Keep optional locks disabled for every `status` inspection so Git does not refresh and write optional index data.
 - `git config --show-origin --get user.name` and `git config --show-origin --get user.email` for effective Git identity and the configuration source Git reports.
@@ -32,12 +33,12 @@ Identity is observational. Report each value and its origin as Git returned it. 
 
 Give a compact context record containing:
 
-- Repository root, Git directory, and common Git directory.
+- Resolved checkout root, worktree Git directory and common Git directory, with the resolved effective index path when relevant and observed.
 - Repository kind: normal checkout, linked worktree, submodule, or not identified.
-- Branch, detached, or unborn state, with HEAD evidence when available.
+- Branch, detached, or unborn state, with the full observed HEAD OID when it exists.
 - Effective `user.name` and `user.email`, each with its reported source or an explicit unknown value.
 - Relevant working-tree summary, observed tool limitations, and the directory used for command execution.
 
-Use the local [context reference](references/context.md) for a concise result shape and state distinctions.
+Pass the resolved checkout and per-worktree Git directory to callers. Multiple checkouts can share the common directory and HEAD OID while using different indexes. Mark unobserved metadata explicitly. Use the local [context reference](references/context.md) for a concise result shape and state distinctions.
 
 Match the user's explicit language preference, then the language of the request, then English if the language is indeterminate. Keep Git commands and identifiers unchanged. This skill only discovers context; it does not authorize Git writes or decide whether a commit or publication is safe.

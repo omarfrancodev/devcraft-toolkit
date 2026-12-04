@@ -41,6 +41,32 @@ class ProviderControls(unittest.TestCase):
                 after=deepcopy(f.state["requests"][0]);self.assertEqual(after.pop("body"),updated["body"])
                 before.pop("body");self.assertEqual(before,after);self.assertEqual(gates,f.state["gates"])
                 self.assertEqual(updated["id"],f.read()["request"]["id"])
+    def test_project_format_survives_create_readback_and_title_only_edit(self):
+        template = "## Impact\n\n{{impact}}\n\n## Checks\n\n{{checks}}\n"
+        body = template.replace("{{impact}}", "Makes invoice totals visible.").replace(
+            "{{checks}}", "Unit check passed for the supplied source revision."
+        )
+        for provider in ("github", "gitlab"):
+            with self.subTest(provider=provider), provider_fixture(self.root/provider, provider) as f:
+                f.state["template"] = template
+                self.assertEqual(template, f.read()["template"])
+                payload = self.payload(f)
+                payload.update(title="fix(ui): show invoice totals", body=body)
+                created = f.create(payload)
+                observed = f.read()["request"]
+                self.assertEqual(created["id"], observed["id"])
+                self.assertEqual(payload["title"], observed["title"])
+                self.assertEqual(body, observed["body"])
+                self.assertEqual(["## Impact", "## Checks"],
+                                 [line for line in observed["body"].splitlines() if line.startswith("## ")])
+
+                changed_title = "fix(ui): show invoice totals in checkout"
+                f.update(created["id"], {"title": changed_title})
+                observed = f.read()["request"]
+                self.assertEqual(changed_title, observed["title"])
+                self.assertEqual(body, observed["body"])
+                self.assertFalse(observed["draft"])
+
     def test_creation_lost_ack_preserves_one_created_request(self):
         with provider_fixture(self.root) as f:
             f.state["faults"]["create"]="lost_ack"
