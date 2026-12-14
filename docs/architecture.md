@@ -32,9 +32,11 @@ These instruction-first capabilities perform writes only within explicit operati
 
 ## Local-history reporting
 
-The preview.5 coordinator requires context and natural-language report writing: three skills in a direct standalone closure. The entry adds an optional ownership-aware route without changing its hard foundation. Supplied-facts reports still invoke the writer directly.
+Preview.5 introduced the three-skill history reporting workflow. It pinned one local HEAD by default and delegated report writing to its writer dependency. The entry offers this route when the selected installation provides the coordinator and its dependencies. Reports based on supplied facts still use the writer directly.
 
-History inspection pins the primary and registered linked worktree tips for each selected repository by default. It visits shared commits once per repository and honors an explicit checkout or revision selection. It converts the requested period to exact UTC bounds and filters raw author metadata on the selected time basis. It traverses all parents before filtering, budgets examined commits and distinguishes complete zero matches from incomplete observations. Only the writer may save one explicitly requested report under its existing permission/readback contract. No runtime collector, interpreter requirement, Git mutation or network is introduced. Preview.4 and its eleven-skill release evidence remain historical.
+Starting with preview.14, history inspection pins the primary checkout and registered linked worktree tips for each selected repository by default. It counts shared commits once per repository. An explicitly selected checkout or revision narrows that scope.
+
+History inspection converts the requested period to exact UTC bounds and filters raw author metadata on the selected time basis. It traverses all parents before filtering, budgets examined commits and distinguishes complete zero matches from incomplete observations. Reports are returned in the conversation by default. When the user requests a local file, the coordinator handles the guarded default destination and delegates an explicit path to the writer.
 
 ## Scoped synchronization and publication
 
