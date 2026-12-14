@@ -6,7 +6,7 @@ Release preview.15 contains twenty skills and updates work branch creation, publ
 
 Skill definitions and default templates use English. User-facing content follows an explicit language preference or the language of the user's request, defaulting to English when neither can be determined. Tests are maintained outside individual skill directories, grouped by the owning skill and then by test scope; repository infrastructure and cross-skill coverage have separate shared groups.
 
-The [approved inventory](docs/capability-inventory.md) and [catalog](catalog.json) contain twenty available capabilities, with no planned placeholders. Preview.11 includes `issue-builder`; published preview.10 retains nineteen skills and does not include it. Preview.10 adds `prompt-refiner` for text-only request refinement and corrects unused-filter handling; preview.9 retains its eighteen-skill inventory. See [installation](docs/installation.md), [architecture](docs/architecture.md), [language behavior](docs/language.md), and [compatibility evidence](docs/compatibility.md).
+The [inventory](docs/capability-inventory.md) lists all twenty skills. Start with `devcraft-router` to select one. See the [naming conventions and migration table](docs/skill-naming.md) for the sixteen identifiers that changed after preview.15. Check the [catalog](catalog.json), [architecture](docs/architecture.md), [language behavior](docs/language.md) and [compatibility evidence](docs/compatibility.md) for implementation details.
 
 The [capability roadmap](docs/roadmap.md) links the self-contained designs and plans for upcoming increments.
 
@@ -16,7 +16,7 @@ Install the complete toolkit directly from GitHub using your client's documented
 
 Choose [Codex](docs/installation/codex.md), [Copilot CLI](docs/installation/copilot-cli.md), [Copilot in VS Code](docs/installation/copilot-vscode.md), [Claude Code](docs/installation/claude-code.md), [Kiro CLI V3](docs/installation/kiro-cli.md), [Kiro IDE](docs/installation/kiro.md), or [Kiro Crew](docs/installation/kiro-crew.md). The [installation overview](docs/installation.md) explains scope and the Kiro project fallback.
 
-Default remote recipes deliver the current available set after integration. Fixed preview.10 contains nineteen skills and lacks `issue-builder`. Fixed preview.9 sources retain eighteen and do not include `prompt-refiner`. See [preview.15 release details](docs/releases/v0.1.0-preview.15.md) for version-pinned source options; [earlier preview sources](docs/installation/preview.md) are historical evidence. Native activation remains partially validated; no official catalog listing is claimed.
+Remote recipes use the names in the selected revision. The new names become available on the default branch after integration. See [preview.15 release details](docs/releases/v0.1.0-preview.15.md) for version-pinned source options; [earlier preview sources](docs/installation/preview.md) are historical evidence. Native activation remains partially validated; no official catalog listing is claimed.
 
 Need selected capabilities instead? Use [individual skill installation](docs/installation/individual-skills.md). Package contributors and manual-copy users can use [local development/reference](docs/installation/development.md).
 
@@ -28,34 +28,33 @@ Preview.6 introduced independent synchronization and push. Synchronization perfo
 
 [Preview.9](docs/releases/v0.1.0-preview.9.md) introduced plugin branding and skill-selector labels while retaining eighteen skills. Earlier [preview.8](docs/releases/v0.1.0-preview.8.md) introduced work branches/publication coordination with eighteen skills; [preview.7](docs/releases/v0.1.0-preview.7.md) retains sixteen skills; [preview.6](docs/releases/v0.1.0-preview.6.md) retains fourteen skills, and [preview.5](docs/releases/v0.1.0-preview.5.md) retains twelve skills with local-history reporting. [Preview.4](docs/releases/v0.1.0-preview.4.md) retains eleven skills with staging and local commit construction, [preview.3](docs/releases/v0.1.0-preview.3.md) has nine, [preview.2](docs/releases/v0.1.0-preview.2.md) has seven, and preview.1 is source-only. Historical native registration/resource evidence does not establish activation of added skills.
 
-## Hosted requests and explicit promotion
+## Preparing and merging pull requests
 
-`git-manage-pull-request` proposes or observes a selected PR/MR and may create it or edit selected title/body fields when explicitly requested. Authored text follows applicable project formatting and uses the bundled structure as a fallback. The owner verifies the submitted fields. Its direct closure has two folders: management and context. `git-promote` adds a third folder and may perform one expressly requested source-conditional normal merge of an existing request after current policy/review/check gates. Both default to offline assessment, preserve local work and do not imply push, branch cleanup, release or deployment.
+`git-prepare-pull-request` proposes or observes a selected PR/MR and may create it or edit selected title/body fields when explicitly requested. Authored text follows applicable project formatting and uses the bundled structure as a fallback. The owner verifies the submitted fields. Its direct closure has two folders: management and context. `git-merge-pull-request` adds a third folder and may perform one expressly requested source-conditional normal merge of an existing request after current policy/review/check gates. Both default to offline assessment, preserve local work and do not imply push, branch cleanup, release or deployment.
 
 See the [approved design](docs/superpowers/specs/2026-10-25-git-pr-promotion-design.md), [plan](docs/superpowers/plans/2026-10-25-git-pr-promotion.md), [standalone selections](docs/installation/individual-skills.md) and [evidence limits](docs/compatibility.md). The changelog and release preparation belong to PR #9; its exact merge commit is the tag/asset source. Preview.6 retains fourteen skills and historical native probes keep their original scope.
 
 ## Work branches and publication coordination
 
-`git-create-work-branch` creates a branch at the current committed HEAD in a linked worktree by default. Explicit in-place creation preserves partial staging and local work in the selected checkout. `git-publish-work` carries the verified checkout through preparation, selected validation, push and PR/MR work. Validation goes through the commit builder for new commits and stays conditional for existing commits. The coordinator forecasts known blockers before earlier writes and preserves actual partial effects.
+`git-create-branch` creates a branch at the current committed HEAD in a linked worktree by default. Explicit in-place creation preserves partial staging and local work in the selected checkout. `git-publication-workflow` carries the verified checkout through preparation, selected validation, push and PR/MR work. Validation goes through `git-commit-workflow` for new commits and stays conditional for existing commits. The coordinator forecasts known blockers before earlier writes and preserves actual partial effects.
 
 Standalone branch creation needs two folders; basic coordination needs five. Additional owners are conditional on the selected flow. See the [design](docs/superpowers/specs/2026-10-26-git-work-publication-design.md), [plan](docs/superpowers/plans/2026-10-26-git-work-publication.md), [composition](docs/composition.md) and [exact installation selections](docs/installation/individual-skills.md). Native activation and authenticated provider validation remain open.
 
-## Prompt refinement
+## Request refinement
 
-`prompt-refiner` turns supplied drafts into clear, ready-to-copy prompts, keeps
+`request-refiner` turns supplied drafts into clear, ready-to-copy prompts, keeps
 suggestions optional, applies revisions consistently and preserves the user's
 language and execution boundaries. It does not carry out the embedded task.
-It is independently installable with no dependencies and is included in preview.10. See the [design](docs/superpowers/specs/2026-10-31-prompt-refiner-design.md),
+It is independently installable with no dependencies. See the [design](docs/superpowers/specs/2026-10-31-prompt-refiner-design.md),
 [plan](docs/superpowers/plans/2026-10-31-prompt-refiner.md) and
 [individual selection](docs/installation/individual-skills.md).
 
 ## Issue authoring
 
-Preview.11 adds independently usable `issue-builder` for ready-to-copy bugs,
+`issue-drafter` writes ready-to-copy bugs,
 improvements, feature issues and requested subtasks. It preserves selected
 revisions and confirmed scope while separating optional advice and unresolved
 decisions. It returns conversation text without implementation or tracker actions.
-Its standalone selection is one folder with no dependencies; preview.10 and older
-tags do not include it. See the [design](docs/superpowers/specs/2026-11-03-issue-builder-design.md),
+Its standalone selection is one folder with no dependencies. See the [design](docs/superpowers/specs/2026-11-03-issue-builder-design.md),
 [plan](docs/superpowers/plans/2026-11-03-issue-builder.md) and
 [installation selection](docs/installation/individual-skills.md).

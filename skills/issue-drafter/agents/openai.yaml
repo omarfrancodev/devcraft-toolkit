@@ -1,0 +1,3 @@
+interface:
+  display_name: "Issue Drafter"
+  short_description: "Draft copyable issues and subtasks from requirements"

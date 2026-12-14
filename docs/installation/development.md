@@ -2,6 +2,8 @@
 
 These procedures are for working on the package or installing complete folders manually. Consumers normally use the [remote native suite](../installation.md); [individual skills](individual-skills.md) are the optional selective route.
 
+Use the [name mapping](../skill-naming.md#name-changes) for releases up to preview.15. Copy the complete set of dependencies from a single revision.
+
 ## Local checkout
 
 Clone the repository when you intend to develop it, then select that checkout explicitly in PowerShell:

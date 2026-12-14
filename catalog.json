@@ -3,36 +3,36 @@
   "name": "devcraft-toolkit",
   "skills": [
     {
-      "name": "using-devcraft-toolkit",
+      "name": "devcraft-router",
       "role": "entry",
       "status": "available",
-      "path": "skills/using-devcraft-toolkit",
+      "path": "skills/devcraft-router",
       "requires": [
-        "git-working-directory-policy",
-        "git-safety-check"
+        "git-inspect-context",
+        "git-preflight-check"
       ]
     },
     {
-      "name": "git-commit-builder",
+      "name": "git-commit-workflow",
       "role": "coordinator",
       "status": "available",
-      "path": "skills/git-commit-builder",
+      "path": "skills/git-commit-workflow",
       "requires": [
         "git-plan-commits",
         "git-stage-changes",
-        "git-safety-check",
-        "validation-discovery",
-        "todo-workflow-controller"
+        "git-preflight-check",
+        "project-validation",
+        "task-progress-tracker"
       ]
     },
     {
-      "name": "git-publish-work",
+      "name": "git-publication-workflow",
       "role": "coordinator",
       "status": "available",
-      "path": "skills/git-publish-work",
+      "path": "skills/git-publication-workflow",
       "requires": [
-        "git-publish-changes",
-        "todo-workflow-controller"
+        "git-push-branch",
+        "task-progress-tracker"
       ]
     },
     {
@@ -41,8 +41,8 @@
       "status": "available",
       "path": "skills/git-activity-report",
       "requires": [
-        "git-working-directory-policy",
-        "natural-language-report-writer"
+        "git-inspect-context",
+        "report-writer"
       ]
     },
     {
@@ -51,7 +51,7 @@
       "status": "available",
       "path": "skills/git-analyze-changes",
       "requires": [
-        "git-working-directory-policy"
+        "git-inspect-context"
       ]
     },
     {
@@ -61,7 +61,7 @@
       "path": "skills/git-plan-commits",
       "requires": [
         "git-analyze-changes",
-        "conventional-commits-style"
+        "conventional-commit-writer"
       ]
     },
     {
@@ -71,112 +71,112 @@
       "path": "skills/git-stage-changes",
       "requires": [
         "git-analyze-changes",
-        "git-safety-check"
+        "git-preflight-check"
       ]
     },
     {
-      "name": "git-create-work-branch",
+      "name": "git-create-branch",
       "role": "capability",
       "status": "available",
-      "path": "skills/git-create-work-branch",
+      "path": "skills/git-create-branch",
       "requires": [
-        "git-working-directory-policy"
+        "git-inspect-context"
       ]
     },
     {
-      "name": "git-sync-branch",
+      "name": "git-update-branch",
       "role": "capability",
       "status": "available",
-      "path": "skills/git-sync-branch",
+      "path": "skills/git-update-branch",
       "requires": [
-        "git-working-directory-policy",
-        "git-safety-check"
+        "git-inspect-context",
+        "git-preflight-check"
       ]
     },
     {
-      "name": "git-publish-changes",
+      "name": "git-push-branch",
       "role": "capability",
       "status": "available",
-      "path": "skills/git-publish-changes",
+      "path": "skills/git-push-branch",
       "requires": [
-        "git-working-directory-policy",
-        "git-safety-check"
+        "git-inspect-context",
+        "git-preflight-check"
       ]
     },
     {
-      "name": "git-manage-pull-request",
+      "name": "git-prepare-pull-request",
       "role": "capability",
       "status": "available",
-      "path": "skills/git-manage-pull-request",
+      "path": "skills/git-prepare-pull-request",
       "requires": [
-        "git-working-directory-policy"
+        "git-inspect-context"
       ]
     },
     {
-      "name": "git-promote",
+      "name": "git-merge-pull-request",
       "role": "capability",
       "status": "available",
-      "path": "skills/git-promote",
+      "path": "skills/git-merge-pull-request",
       "requires": [
-        "git-manage-pull-request"
+        "git-prepare-pull-request"
       ]
     },
     {
-      "name": "git-safety-check",
+      "name": "git-preflight-check",
       "role": "support",
       "status": "available",
-      "path": "skills/git-safety-check",
+      "path": "skills/git-preflight-check",
       "requires": [
-        "git-working-directory-policy"
+        "git-inspect-context"
       ]
     },
     {
-      "name": "git-working-directory-policy",
+      "name": "git-inspect-context",
       "role": "support",
       "status": "available",
-      "path": "skills/git-working-directory-policy",
+      "path": "skills/git-inspect-context",
       "requires": []
     },
     {
-      "name": "conventional-commits-style",
+      "name": "conventional-commit-writer",
       "role": "support",
       "status": "available",
-      "path": "skills/conventional-commits-style",
+      "path": "skills/conventional-commit-writer",
       "requires": []
     },
     {
-      "name": "validation-discovery",
+      "name": "project-validation",
       "role": "support",
       "status": "available",
-      "path": "skills/validation-discovery",
+      "path": "skills/project-validation",
       "requires": []
     },
     {
-      "name": "natural-language-report-writer",
+      "name": "report-writer",
       "role": "support",
       "status": "available",
-      "path": "skills/natural-language-report-writer",
+      "path": "skills/report-writer",
       "requires": []
     },
     {
-      "name": "todo-workflow-controller",
+      "name": "task-progress-tracker",
       "role": "support",
       "status": "available",
-      "path": "skills/todo-workflow-controller",
+      "path": "skills/task-progress-tracker",
       "requires": []
     },
     {
-      "name": "prompt-refiner",
+      "name": "request-refiner",
       "role": "support",
       "status": "available",
-      "path": "skills/prompt-refiner",
+      "path": "skills/request-refiner",
       "requires": []
     },
     {
-      "name": "issue-builder",
+      "name": "issue-drafter",
       "role": "support",
       "status": "available",
-      "path": "skills/issue-builder",
+      "path": "skills/issue-drafter",
       "requires": []
     }
   ]

@@ -20,7 +20,7 @@ Use [report-output.md](references/report-output.md) for path selection, permissi
 
 ## Resolve the installed capabilities
 
-Use the selected installation's discovered identifiers for `git-working-directory-policy` and `natural-language-report-writer`. Preserve namespaces and actual ownership. A missing/foreign dependency makes this coordinator unavailable; materially ambiguous ownership needs a choice. Do not imitate, install or read a root catalog to fill gaps. Supplied-facts writing alone belongs directly to the writer.
+Use the selected installation's discovered identifiers for `git-inspect-context` and `report-writer`. Preserve namespaces and actual ownership. A missing/foreign dependency makes this coordinator unavailable; materially ambiguous ownership needs a choice. Do not imitate, install or read a root catalog to fill gaps. Supplied-facts writing alone belongs directly to the writer.
 
 ## Choose the report format
 

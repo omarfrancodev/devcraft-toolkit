@@ -26,7 +26,7 @@ Strengthen the planner's interpretation of the selected diff, use its existing r
 
 ## Acceptance
 
-- [PW-06](../../../tests/skills/git_publish_work/scenarios/publication.md#pw-06-independent-edits-in-one-file) selects two independent hunks in one unstaged file. The planner returns two groups, the builder creates two commits with one hunk each, and the local fixture remote receives the final tip. Either group may come first.
+- [PW-06](../../../tests/skills/git_publication_workflow/scenarios/publication.md#pw-06-independent-edits-in-one-file) selects two independent hunks in one unstaged file. The planner returns two groups, the builder creates two commits with one hunk each, and the local fixture remote receives the final tip. Either group may come first.
 - A selected behavior change and its directly related test or documentation can produce one group whose rationale connects all selected evidence to the same purpose.
 - Two intents already staged together produce a proposed split with a pending repartition decision, preserving the index and any excluded edits. Materially unclear evidence stays pending instead of falling into a broad group.
 - A dependent follow-up with a distinct purpose follows the prerequisite in its own group. An unexpected partial commit sequence does not trigger the push.

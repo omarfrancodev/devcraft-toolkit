@@ -127,8 +127,8 @@
     "selected_installation": "explicit standalone set",
     "available": [
       "git-analyze-changes",
-      "git-working-directory-policy",
-      "conventional-commits-style"
+      "git-inspect-context",
+      "conventional-commit-writer"
     ]
   }
 }

@@ -1,0 +1,3 @@
+interface:
+  display_name: "Git Prepare Pull Request"
+  short_description: "Draft, inspect, create or edit a pull or merge request"

@@ -9,7 +9,7 @@ Change only the approved index target and necessary Git objects. Preserve HEAD, 
 
 ## Resolve scope and permission
 
-Require installed `git-analyze-changes` and `git-safety-check`, including repository context. Use the selected installation's actual identifiers/ownership. Missing dependencies are unavailable; do not imitate, install or substitute foreign copies.
+Require installed `git-analyze-changes` and `git-preflight-check`, including repository context. Use the selected installation's actual identifiers/ownership. Missing dependencies are unavailable; do not imitate, install or substitute foreign copies.
 
 Use explicit language preference, then request language, then English. Preserve technical keys, identifiers and status values.
 

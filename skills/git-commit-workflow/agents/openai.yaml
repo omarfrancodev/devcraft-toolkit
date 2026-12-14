@@ -1,0 +1,3 @@
+interface:
+  display_name: "Git Commit Workflow"
+  short_description: "Plan, stage, validate and create local commits"

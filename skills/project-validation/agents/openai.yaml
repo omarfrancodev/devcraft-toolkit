@@ -1,0 +1,3 @@
+interface:
+  display_name: "Project Validation"
+  short_description: "Discover, select and run authorized project checks"

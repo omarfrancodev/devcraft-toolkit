@@ -1,3 +1,0 @@
-interface:
-  display_name: "Git Create Work Branch"
-  short_description: "Create an isolated work branch or switch in place"

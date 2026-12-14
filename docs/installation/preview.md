@@ -53,10 +53,12 @@ In native Discover use `omarfrancodev/devcraft-toolkit@b05a8c4367dc02e33ac9d19a8
 
 ## Individual skills and project fallback
 
-In the [individual guide](individual-skills.md), replace only the source variable with this concrete remote source, keeping explicit selection, target and scope:
+Use the [historical installation example](individual-skills.md#historical-sources) for project or user scope. Change both the source and the skill selector. This revision uses `--skill natural-language-report-writer` instead of `--skill report-writer`. For the complete set, select the seven available names from this revision:
 
 ```powershell
 $toolkitSource = 'https://github.com/omarfrancodev/devcraft-toolkit/tree/b05a8c4367dc02e33ac9d19a8eb98e0bdb31c04e'
+$toolkitSkills = @('using-devcraft-toolkit', 'git-working-directory-policy', 'git-safety-check', 'conventional-commits-style', 'todo-workflow-controller', 'natural-language-report-writer', 'validation-discovery')
+npx --yes skills@1.7.4 add "$toolkitSource" --skill $toolkitSkills --agent kiro-cli --copy
 ```
 
 A native-suite registration or correct copied files does not establish authenticated invocation. See [compatibility](../compatibility.md) for actual results and remaining gates.

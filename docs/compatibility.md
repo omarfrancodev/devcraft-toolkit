@@ -23,7 +23,7 @@ The available skills use Markdown instructions, YAML frontmatter, relative resou
 
 The 0.1.0-preview.2 distribution adds native package metadata and explicit selected-skill recipes; preview.1 remains source-only. [Filesystem evidence](../tests/integration/distribution/evaluations/2026-10-23-installation/filesystem.md) records 64 pinned-CLI cases, 64 independent manual-copy cases, eight CLI lifecycle cases and their actual before/after inventories. No personal skill store was used.
 
-[Ownership evaluation](../tests/skills/using_devcraft_toolkit/evaluations/2026-10-23-installation-routing/installation-routing.md) found two initial routing failures, corrected them through explicit selected-installation rules, and passed four final fresh-context packets plus twelve existing-behavior observations. Discovery fixtures and manual instruction following do not prove native metadata or invocation.
+[Ownership evaluation](../tests/skills/devcraft_router/evaluations/2026-10-23-installation-routing/installation-routing.md) found two initial routing failures, corrected them through explicit selected-installation rules, and passed four final fresh-context packets plus twelve existing-behavior observations. Discovery fixtures and manual instruction following do not prove native metadata or invocation.
 
 [Native evidence](../tests/integration/distribution/evaluations/2026-10-23-installation/native.md) separates registration, file placement, discovery, invocation, scope and lifecycle. Codex CLI 0.162.0 registered, installed/listed and removed the local package; a separate RED-to-GREEN registry probe confirmed user-disabled/project-enabled precedence against a control project. This is configuration evidence, not active-session isolation. Claude Code 2.1.300 accepted metadata, registered and installed the suite in user/project scopes, and reported the project installation disabled in the control project. Local-directory update semantics differed from a Git marketplace. Authenticated skill invocation/resource reads and complete native lifecycle remain pending; Copilot and Kiro IDE sessions were not available in an isolated authenticated environment. The matrix is explicitly partial, not all-four-harness compatibility.
 
@@ -87,7 +87,7 @@ The skill behavior evaluations are manual instruction-following assessments in f
 
 ## Read-only preparation preview.3: 2026-10-24
 
-The `0.1.0-preview.3` release adds `git-analyze-changes` and `git-plan-commits`, bringing the inventory to nine available/eight planned. [Analyzer evidence](../tests/skills/git_analyze_changes/evaluations/2026-10-24.md), [planner evidence](../tests/skills/git_plan_commits/evaluations/2026-10-24.md) and [entry composition](../tests/skills/using_devcraft_toolkit/evaluations/git-preparation-composition.md) distinguish supplied-fact instruction following from real disposable Git command controls.
+The `0.1.0-preview.3` release adds `git-analyze-changes` and `git-plan-commits`, bringing the inventory to nine available/eight planned. [Analyzer evidence](../tests/skills/git_analyze_changes/evaluations/2026-10-24.md), [planner evidence](../tests/skills/git_plan_commits/evaluations/2026-10-24.md) and [entry composition](../tests/skills/devcraft_router/evaluations/git-preparation-composition.md) distinguish supplied-fact instruction following from real disposable Git command controls.
 
 Five fresh no-guidance samples and five complete-instruction samples per new capability were manually assessed; baseline judgment successes are retained. New command fixtures cover partial staging, freshness, exact paths and helper/filter boundaries. Neither these replays nor structural checks establish native activation or authenticated resource reads. Existing seven-skill preview.2 registration/resource/lifecycle results above remain historical; do not apply them to the release's two added skills.
 
@@ -95,7 +95,7 @@ Preview.3 preparation verification: 89 tests discovered, 88 passed, one existing
 
 ## Scoped staging and commit construction preview.4: 2026-10-24
 
-The `0.1.0-preview.4` release adds `git-stage-changes` and `git-commit-builder`, bringing the inventory to eleven available/six planned. [Staging evidence](../tests/skills/git_stage_changes/evaluations/2026-10-24.md) and [coordinator evidence](../tests/skills/git_commit_builder/evaluations/2026-10-24.md) retain baseline/candidate records, precision failures and corrections, edge/gap cases and independent parent verification.
+The `0.1.0-preview.4` release adds `git-stage-changes` and `git-commit-builder`, bringing the inventory to eleven available/six planned. [Staging evidence](../tests/skills/git_stage_changes/evaluations/2026-10-24.md) and [coordinator evidence](../tests/skills/git_commit_workflow/evaluations/2026-10-24.md) retain baseline/candidate records, precision failures and corrections, edge/gap cases and independent parent verification.
 
 One owned live fixture performed exact partial staging; another created one requested commit while preserving excluded working content. Both manually loaded the local source skills and dependency closure; neither establishes native discovery. Disposable Git controls additionally cover literal transport, stale patches, initial commits, effective identity overrides, hooks and partial multi-commit failure. Native client invocation/lifecycle gates remain open.
 
@@ -109,13 +109,13 @@ The preview.5 release adds `git-activity-report`, bringing current-source invent
 
 A fresh actor manually loaded only copied coordinator/context/writer resources, inspected four real commits, selected the expected author-date OID despite its next-day committer timestamp, and saved/read back one explicitly requested report. Parent checks confirmed the exact OID, unchanged repository snapshot and no extra container files. Initial shell-profile attempts and a sandbox-denied write are disclosed with the corrected profile-free/retry procedure; these checks do not establish absence of every possible external profile effect.
 
-[Entry composition](../tests/skills/using_devcraft_toolkit/evaluations/git-activity-report-composition.md) covers installed, absent, foreign, ambiguous, direct standalone and supplied-fact routes. Recipe controls exercise non-monotonic dates, half-open boundaries, raw emails, merges/duplicates/reverts, budget/shallow/missing/grafted history, ignored replacement refs, detached/unborn states, profile/helper limits and 23/25-hour DST intervals. They test Git recipes and fixture state, not native discovery or universal instruction adherence. Full branch verification is recorded in the [integration evaluation](../tests/integration/evaluations/2026-10-24-git-activity-report/final.md).
+[Entry composition](../tests/skills/devcraft_router/evaluations/git-activity-report-composition.md) covers installed, absent, foreign, ambiguous, direct standalone and supplied-fact routes. Recipe controls exercise non-monotonic dates, half-open boundaries, raw emails, merges/duplicates/reverts, budget/shallow/missing/grafted history, ignored replacement refs, detached/unborn states, profile/helper limits and 23/25-hour DST intervals. They test Git recipes and fixture state, not native discovery or universal instruction adherence. Full branch verification is recorded in the [integration evaluation](../tests/integration/evaluations/2026-10-24-git-activity-report/final.md).
 
 No authenticated native invocation or cross-client lifecycle gate is closed by these manual evaluations. Preview.4 remains its original eleven-skill snapshot. The [preview.5 release](releases/v0.1.0-preview.5.md) preserves these validation boundaries; publication does not establish native compatibility.
 
 ## Scoped synchronization/publication preview.6: 2026-10-25
 
-The preview.6 release adds two independent context/safety closures, bringing the distribution to fourteen available/three planned. [Sync evidence](../tests/skills/git_sync_branch/evaluations/2026-10-25.md) and [publication evidence](../tests/skills/git_publish_changes/evaluations/2026-10-25.md) retain five no-guidance and five candidate supplied-fact samples each, raw outcomes, gaps and owner Git recipe controls. Baseline successes and fixture corrections remain visible.
+The preview.6 release adds two independent context/safety closures, bringing the distribution to fourteen available/three planned. [Sync evidence](../tests/skills/git_update_branch/evaluations/2026-10-25.md) and [publication evidence](../tests/skills/git_push_branch/evaluations/2026-10-25.md) retain five no-guidance and five candidate supplied-fact samples each, raw outcomes, gaps and owner Git recipe controls. Baseline successes and fixture corrections remain visible.
 
 Actual actors manually used copied three-folder resources against owned local bare repositories. Parent verification checked exact fast-forward tree/index and protected references/config, then a separate exact branch push with only requested upstream keys and preserved local state. These are local Git applications, not authenticated SSH/HTTPS, native loader activation, hosting APIs or IDE sessions. The discarded acknowledgment recipe demonstrates missing observation after an actual push, not a fault-injected broken transport. Raw pinned-source controls do not authorize proceeding after detected source movement.
 
@@ -123,7 +123,7 @@ Entry routing uses supplied discovery/ownership facts, not native metadata. Hist
 
 Final candidate verification discovered 138 tests: 137 passed and one existing Windows symlink privilege skip. Both validators and new-skill quick validations passed. One independent review found two Important preservation defects; ignored-file and symbolic tracking regressions failed before the single fix pass and passed afterward with the full suite. No minor findings remain deferred. Actual copied-resource applications preceded these last guards; the added real Git controls and supplied-fact behavior test them without claiming repeated native or authenticated application.
 
-The subsequent [upstream review follow-up](../tests/skills/git_publish_changes/evaluations/upstream-mapping-review.md) requires a usable existing fetch mapping/tracking ref before setup and actual upstream resolution after two-key writes. A fresh run with declared PyYAML available passed 139 of 140 tests, with the existing Windows skip; the reviewer's separate environment failures remain separately reported. No authenticated/native claim is added.
+The subsequent [upstream review follow-up](../tests/skills/git_push_branch/evaluations/upstream-mapping-review.md) requires a usable existing fetch mapping/tracking ref before setup and actual upstream resolution after two-key writes. A fresh run with declared PyYAML available passed 139 of 140 tests, with the existing Windows skip; the reviewer's separate environment failures remain separately reported. No authenticated/native claim is added.
 
 ## Preview.6 release preparation
 
@@ -131,7 +131,7 @@ The [release page](releases/v0.1.0-preview.6.md) and [pre-merge preparation](../
 
 ## Hosted request/promotion preview.7
 
-Preview.7 adds two instruction-first closures, bringing current source to sixteen available/one planned. [Management evaluation](../tests/skills/git_manage_pull_request/evaluations/2026-10-25.md) and [promotion evaluation](../tests/skills/git_promote/evaluations/2026-10-25.md) retain five fresh baselines and five candidates per owner, separate assertion/input resources, gap decisions and exact application receipts. Baseline successes are preserved. Management application attempt 1 exposed persisted Unicode corruption despite a visually correct console receipt; a forced-locale RED/GREEN transport regression and independently checked fresh application retain that limitation and fix.
+Preview.7 adds two instruction-first closures, bringing current source to sixteen available/one planned. [Management evaluation](../tests/skills/git_prepare_pull_request/evaluations/2026-10-25.md) and [promotion evaluation](../tests/skills/git_merge_pull_request/evaluations/2026-10-25.md) retain five fresh baselines and five candidates per owner, separate assertion/input resources, gap decisions and exact application receipts. Baseline successes are preserved. Management application attempt 1 exposed persisted Unicode corruption despite a visually correct console receipt; a forced-locale RED/GREEN transport regression and independently checked fresh application retain that limitation and fix.
 
 The management actor manually loaded two copied folders and performed one emulated creation/body update. The promotion actor loaded three and made one source-conditional normal merge through owned transport; parent checks compared operation ledgers, real prepared Git parents/ancestry and unchanged dirty local Git snapshots. The provider state points at a merge object prepared before the application: this is not an actual hosted merge. Protocol controls preserve unknown state, pagination/fork identities, interpreted GitLab text, source rejection, pending/lost receipts and descendant/rewritten target evidence. They do not prove installed client policy enforcement.
 
@@ -163,11 +163,11 @@ checks passed. Earlier evidence remains version-specific.
 
 ## Issue authoring source increment
 
-Current source includes `issue-builder`, bringing available capabilities to
+Preview.11 includes `issue-builder`, bringing available capabilities to
 twenty. Its one-folder, dependency-free package uses the existing presentation
 and inventory contracts. Fresh manually supplied instruction applications and
 real isolated folder-copy controls are recorded under
-[owner evidence](../tests/skills/issue_builder/evaluations/2026-11-03/behavior.md).
+[owner evidence](../tests/skills/issue_drafter/evaluations/2026-11-03/behavior.md).
 These do not prove native skill selection, unrestricted execution behavior or
 client lifecycle. No client was installed or updated for this increment.
 Preview.11 packages twenty skills. Published preview.10 retains nineteen and

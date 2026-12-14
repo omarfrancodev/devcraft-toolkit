@@ -114,7 +114,7 @@ class DistributionValidationTests(unittest.TestCase):
             + chunk(b"IHDR", struct.pack(">IIBBBBB", width, height, 8, 6, 0, 0, 0))
             + chunk(b"IDAT", zlib.compress(rows)) + chunk(b"IEND", b""))
 
-    def presentation_path(self, root, skill="git-commit-builder"):
+    def presentation_path(self, root, skill="git-commit-workflow"):
         return root / "skills" / skill / "agents/openai.yaml"
 
     def test_every_available_skill_requires_presentation(self):
@@ -146,12 +146,12 @@ class DistributionValidationTests(unittest.TestCase):
         path = self.presentation_path(root)
         for field, values in (
             ("display_name", (None, 17, [], "", "   ", " Name", "Two\nLines", "x" * 65,
-                              "Devcraft Toolkit: Git Commit Builder", "devcraft-toolkit:git-commit-builder")),
+                              "Devcraft Toolkit: Git Commit Workflow", "devcraft-toolkit:git-commit-workflow")),
             ("short_description", (None, [], "short", "x" * 65, "Line one\nwith a second line of text")),
         ):
             for value in values:
                 with self.subTest(field=field, value=value):
-                    interface = {"display_name": "Git Commit Builder",
+                    interface = {"display_name": "Git Commit Workflow",
                                  "short_description": "Build scoped commits from selected changes"}
                     interface[field] = value
                     self.write_json(path, {"interface": interface})
@@ -159,8 +159,8 @@ class DistributionValidationTests(unittest.TestCase):
 
     def test_skill_presentation_names_must_be_unique_case_insensitively(self):
         root = self.make_root()
-        for skill, name in (("git-commit-builder", "Git Commit Builder"),
-                            ("git-stage-changes", "git commit builder")):
+        for skill, name in (("git-commit-workflow", "Git Commit Workflow"),
+                            ("git-stage-changes", "git commit workflow")):
             self.write_json(self.presentation_path(root, skill), {"interface": {
                 "display_name": name,
                 "short_description": "Build scoped commits from selected changes"}})
@@ -173,11 +173,11 @@ class DistributionValidationTests(unittest.TestCase):
                        {"dependencies": {"tools": []}}):
             with self.subTest(fields=extras):
                 self.write_json(path, {"interface": {
-                    "display_name": "Git Commit Builder",
+                    "display_name": "Git Commit Workflow",
                     "short_description": "Build scoped commits from selected changes"}, **extras})
                 self.assertIn("distribution-skill-interface", self.codes(root))
         self.write_json(path, {"interface": {
-            "display_name": "Git Commit Builder",
+            "display_name": "Git Commit Workflow",
             "short_description": "Build scoped commits from selected changes",
             "default_prompt": "Run without reading the skill"}})
         self.assertIn("distribution-skill-interface", self.codes(root))
@@ -440,12 +440,12 @@ class DistributionValidationTests(unittest.TestCase):
 
     def test_missing_available_skill_is_reported(self):
         root = self.make_root()
-        shutil.rmtree(root / "skills/validation-discovery")
+        shutil.rmtree(root / "skills/project-validation")
         self.assertIn("distribution-inventory", self.codes(root))
 
     def planned_fixture_entry(self, root):
         # Set the fixture status explicitly instead of inheriting roadmap maturity.
-        name = "git-publish-work"
+        name = "git-publication-workflow"
         catalog = json.loads((root / "catalog.json").read_text(encoding="utf-8"))
         entry = next(item for item in catalog["skills"] if item["name"] == name)
         entry.update(status="planned", requires=[])
@@ -467,12 +467,12 @@ class DistributionValidationTests(unittest.TestCase):
 
     def test_duplicate_skill_copy_is_reported(self):
         root = self.make_root()
-        shutil.copytree(root / "skills/validation-discovery", root / "copied-skill")
+        shutil.copytree(root / "skills/project-validation", root / "copied-skill")
         self.assertIn("distribution-inventory", self.codes(root))
 
     def test_missing_resource_is_reported(self):
         root = self.make_root()
-        (root / "skills/natural-language-report-writer/assets/report.md").unlink()
+        (root / "skills/report-writer/assets/report.md").unlink()
         self.assertIn("distribution-inventory", self.codes(root))
 
     def test_dependency_closure_rejects_missing_or_planned_dependency(self):

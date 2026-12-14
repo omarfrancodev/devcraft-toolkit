@@ -1,0 +1,3 @@
+interface:
+  display_name: "Git Update Branch"
+  short_description: "Fetch and fast-forward the current branch only"

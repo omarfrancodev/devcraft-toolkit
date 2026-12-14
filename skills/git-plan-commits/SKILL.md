@@ -9,7 +9,7 @@ Propose reviewable commits; leave repository state unchanged. Planning performs 
 
 ## Establish inputs
 
-Require installed `git-analyze-changes` (and its `git-working-directory-policy` dependency) plus `conventional-commits-style`. Resolve actual discovered identifiers/ownership in the selected installation. Missing dependencies make this capability unavailable; do not emulate, install or substitute a foreign copy.
+Require installed `git-analyze-changes` (and its `git-inspect-context` dependency) plus `conventional-commit-writer`. Resolve actual discovered identifiers/ownership in the selected installation. Missing dependencies make this capability unavailable; do not emulate, install or substitute a foreign copy.
 
 Resolve language from explicit preference, then request language, then English. Preserve technical names, keys and status values.
 

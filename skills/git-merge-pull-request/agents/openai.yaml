@@ -1,0 +1,3 @@
+interface:
+  display_name: "Git Merge Pull Request"
+  short_description: "Check readiness or merge an existing pull or merge request"

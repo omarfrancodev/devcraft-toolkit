@@ -9,7 +9,7 @@ Observe the selected repository; return evidence before proposing intent. This c
 
 ## Establish scope
 
-Require the installed `git-working-directory-policy` and use its current repository metadata context; defer its optional status summary until the filter gate permits the full scan. Resolve dependencies through the selected installation's actual discovered identifiers and ownership. Missing or ambiguous dependencies are unavailable or need an installation choice; do not imitate or install them. Missing author identity and detached/unborn HEAD do not prevent inspection.
+Require the installed `git-inspect-context` and use its current repository metadata context; defer its optional status summary until the filter gate permits the full scan. Resolve dependencies through the selected installation's actual discovered identifiers and ownership. Missing or ambiguous dependencies are unavailable or need an installation choice; do not imitate or install them. Missing author identity and detached/unborn HEAD do not prevent inspection.
 
 Use explicit language preference, then request language, then English. Translate prose/labels, preserving technical identifiers, schema keys and status values.
 

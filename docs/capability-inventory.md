@@ -8,27 +8,27 @@ Installed capabilities do not read this document or the root catalog. Historical
 
 | Capability | Role | Status |
 | --- | --- | --- |
-| using-devcraft-toolkit | entry | available |
-| git-commit-builder | coordinator | available |
-| git-publish-work | coordinator | available |
+| devcraft-router | entry | available |
+| git-commit-workflow | coordinator | available |
+| git-publication-workflow | coordinator | available |
 | git-activity-report | coordinator | available |
 | git-analyze-changes | capability | available |
 | git-plan-commits | capability | available |
 | git-stage-changes | capability | available |
-| git-create-work-branch | capability | available |
-| git-sync-branch | capability | available |
-| git-publish-changes | capability | available |
-| git-manage-pull-request | capability | available |
-| git-promote | capability | available |
-| git-safety-check | support | available |
-| git-working-directory-policy | support | available |
-| conventional-commits-style | support | available |
-| validation-discovery | support | available |
-| natural-language-report-writer | support | available |
-| todo-workflow-controller | support | available |
-| prompt-refiner | support | available |
-| issue-builder | support | available |
+| git-create-branch | capability | available |
+| git-update-branch | capability | available |
+| git-push-branch | capability | available |
+| git-prepare-pull-request | capability | available |
+| git-merge-pull-request | capability | available |
+| git-preflight-check | support | available |
+| git-inspect-context | support | available |
+| conventional-commit-writer | support | available |
+| project-validation | support | available |
+| report-writer | support | available |
+| task-progress-tracker | support | available |
+| request-refiner | support | available |
+| issue-drafter | support | available |
 
 ## Current delivery
 
-Twenty available capabilities, zero planned names. `issue-builder` is included in preview.11 for text-only issue authoring and requested decomposition; it is not included in preview.10 or earlier tags. `prompt-refiner` is included in preview.10 for text-only request refinement; it is absent from preview.9 and earlier tags. Work-branch creation and publication coordination are delivered in `0.1.0-preview.8`. Preview.7 retains sixteen capabilities. See the [roadmap](roadmap.md), [design](superpowers/specs/2026-10-26-git-work-publication-design.md) and [installation selections](installation/individual-skills.md) for scope and source requirements.
+Twenty skills are available. The [naming guide](skill-naming.md) maps identifiers from preview.15 to the current source. See the [roadmap](roadmap.md) and [installation selections](installation/individual-skills.md) for scope and dependencies.

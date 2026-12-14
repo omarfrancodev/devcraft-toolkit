@@ -1,0 +1,3 @@
+interface:
+  display_name: "Conventional Commit Writer"
+  short_description: "Draft or review messages using Conventional Commits"
