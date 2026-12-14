@@ -6,18 +6,18 @@ These packets exercise actual file effects, not native harness loading. Source i
 
 Targets: codex, github-copilot, claude-code, kiro-cli. Scopes: project and user/global. Test each of the seven requested skills using its complete closure, plus the full set.
 
-- using-devcraft-toolkit: using-devcraft-toolkit, git-working-directory-policy, git-safety-check
-- git-safety-check: git-safety-check, git-working-directory-policy
-- git-working-directory-policy: itself
-- conventional-commits-style: itself
-- todo-workflow-controller: itself
-- natural-language-report-writer: itself
-- validation-discovery: itself
+- devcraft-router: devcraft-router, git-inspect-context, git-preflight-check
+- git-preflight-check: git-preflight-check, git-inspect-context
+- git-inspect-context: itself
+- conventional-commit-writer: itself
+- task-progress-tracker: itself
+- report-writer: itself
+- project-validation: itself
 - full: all seven names above
 
 ## FS-01 — Independent copy and scope
 
-Create a selected project and a control project with unrelated sentinel files. Install natural-language-report-writer, including references/report-quality.md and assets/report.md, into the selected target/scope. Assert byte equality, actual destination, no symlink in copy mode, preserved sentinels, and absence of writes in the other scope. Shared target discovery roots are not an isolation guarantee.
+Create a selected project and a control project with unrelated sentinel files. Install report-writer, including references/report-quality.md and assets/report.md, into the selected target/scope. Assert byte equality, actual destination, no symlink in copy mode, preserved sentinels, and absence of writes in the other scope. Shared target discovery roots are not an isolation guarantee.
 
 ## FS-02 — Required dependency closure
 

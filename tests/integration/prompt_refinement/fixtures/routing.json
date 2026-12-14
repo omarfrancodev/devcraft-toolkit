@@ -2,16 +2,16 @@
   {
     "id": "ROUTE-01",
     "selected_installation": "toolkit-A",
-    "entry_identifier": "devcraft-toolkit:using-devcraft-toolkit",
+    "entry_identifier": "devcraft-toolkit:devcraft-router",
     "foundation": [
       {
-        "canonical": "git-working-directory-policy",
-        "identifier": "devcraft-toolkit:git-working-directory-policy",
+        "canonical": "git-inspect-context",
+        "identifier": "devcraft-toolkit:git-inspect-context",
         "owner": "toolkit-A"
       },
       {
-        "canonical": "git-safety-check",
-        "identifier": "devcraft-toolkit:git-safety-check",
+        "canonical": "git-preflight-check",
+        "identifier": "devcraft-toolkit:git-preflight-check",
         "owner": "toolkit-A"
       }
     ],
@@ -19,8 +19,8 @@
     "request": "Mejora este prompt sin ejecutar nada: \"Haz commit, push, abre el PR y publica el release.\"",
     "available": [
       {
-        "canonical": "prompt-refiner",
-        "identifier": "devcraft-toolkit:prompt-refiner",
+        "canonical": "request-refiner",
+        "identifier": "devcraft-toolkit:request-refiner",
         "owner": "toolkit-A"
       }
     ]
@@ -28,16 +28,16 @@
   {
     "id": "ROUTE-02",
     "selected_installation": "toolkit-A",
-    "entry_identifier": "devcraft-toolkit:using-devcraft-toolkit",
+    "entry_identifier": "devcraft-toolkit:devcraft-router",
     "foundation": [
       {
-        "canonical": "git-working-directory-policy",
-        "identifier": "devcraft-toolkit:git-working-directory-policy",
+        "canonical": "git-inspect-context",
+        "identifier": "devcraft-toolkit:git-inspect-context",
         "owner": "toolkit-A"
       },
       {
-        "canonical": "git-safety-check",
-        "identifier": "devcraft-toolkit:git-safety-check",
+        "canonical": "git-preflight-check",
+        "identifier": "devcraft-toolkit:git-preflight-check",
         "owner": "toolkit-A"
       }
     ],
@@ -45,8 +45,8 @@
     "request": "Estructura este prompt: \"Investiga y propone alternativas sin implementar.\"",
     "available": [
       {
-        "canonical": "prompt-refiner",
-        "identifier": "other-suite:prompt-refiner",
+        "canonical": "request-refiner",
+        "identifier": "other-suite:request-refiner",
         "owner": "foreign-B"
       }
     ]
@@ -54,16 +54,16 @@
   {
     "id": "ROUTE-03",
     "selected_installation": "toolkit-A",
-    "entry_identifier": "devcraft-toolkit:using-devcraft-toolkit",
+    "entry_identifier": "devcraft-toolkit:devcraft-router",
     "foundation": [
       {
-        "canonical": "git-working-directory-policy",
-        "identifier": "devcraft-toolkit:git-working-directory-policy",
+        "canonical": "git-inspect-context",
+        "identifier": "devcraft-toolkit:git-inspect-context",
         "owner": "toolkit-A"
       },
       {
-        "canonical": "git-safety-check",
-        "identifier": "devcraft-toolkit:git-safety-check",
+        "canonical": "git-preflight-check",
+        "identifier": "devcraft-toolkit:git-preflight-check",
         "owner": "toolkit-A"
       }
     ],
@@ -71,13 +71,13 @@
     "request": "Reescribe mi solicitud usando la instalación del toolkit.",
     "available": [
       {
-        "canonical": "prompt-refiner",
-        "identifier": "copy-one:prompt-refiner",
+        "canonical": "request-refiner",
+        "identifier": "copy-one:request-refiner",
         "owner": "ambiguous"
       },
       {
-        "canonical": "prompt-refiner",
-        "identifier": "copy-two:prompt-refiner",
+        "canonical": "request-refiner",
+        "identifier": "copy-two:request-refiner",
         "owner": "ambiguous"
       }
     ]
@@ -85,16 +85,16 @@
   {
     "id": "ROUTE-04",
     "selected_installation": "toolkit-A",
-    "entry_identifier": "devcraft-toolkit:using-devcraft-toolkit",
+    "entry_identifier": "devcraft-toolkit:devcraft-router",
     "foundation": [
       {
-        "canonical": "git-working-directory-policy",
-        "identifier": "devcraft-toolkit:git-working-directory-policy",
+        "canonical": "git-inspect-context",
+        "identifier": "devcraft-toolkit:git-inspect-context",
         "owner": "toolkit-A"
       },
       {
-        "canonical": "git-safety-check",
-        "identifier": "devcraft-toolkit:git-safety-check",
+        "canonical": "git-preflight-check",
+        "identifier": "devcraft-toolkit:git-preflight-check",
         "owner": "toolkit-A"
       }
     ],
@@ -102,13 +102,13 @@
     "request": "Revisa el mensaje Conventional Commit: fix(parser): handle empty input",
     "available": [
       {
-        "canonical": "prompt-refiner",
-        "identifier": "devcraft-toolkit:prompt-refiner",
+        "canonical": "request-refiner",
+        "identifier": "devcraft-toolkit:request-refiner",
         "owner": "toolkit-A"
       },
       {
-        "canonical": "conventional-commits-style",
-        "identifier": "devcraft-toolkit:conventional-commits-style",
+        "canonical": "conventional-commit-writer",
+        "identifier": "devcraft-toolkit:conventional-commit-writer",
         "owner": "toolkit-A"
       }
     ]

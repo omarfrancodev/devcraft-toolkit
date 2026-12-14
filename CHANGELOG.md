@@ -4,6 +4,12 @@ Release dates use the GitHub publication date in America/Mexico_City. Pre-releas
 
 ## unreleased
 
+### Changed
+
+#### Skill names
+
+- Rename 16 skills and their selector labels. Update saved invocations and standalone dependency lists using the [migration table](docs/skill-naming.md#name-changes). Previous names remain valid on their original releases.
+
 ## 0.1.0-preview.15 — 2026-12-04
 
 ### Changed

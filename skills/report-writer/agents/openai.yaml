@@ -1,0 +1,3 @@
+interface:
+  display_name: "Report Writer"
+  short_description: "Write reports and updates from supplied evidence"

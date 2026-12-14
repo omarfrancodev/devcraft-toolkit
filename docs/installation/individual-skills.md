@@ -4,6 +4,8 @@ Use this route only when you want selected capabilities instead of the native su
 
 ## Remote source and requirements
 
+The examples use the new identifiers. Until these changes reach the default branch, set `$toolkitSource` to the [local checkout](development.md#local-checkout) containing them. For preview.15, replace each renamed skill and dependency with the previous identifier from the [migration table](../skill-naming.md#name-changes).
+
 The default remote source uses the integrated package. For a fixed version use the [release-pinned source](../releases/v0.1.0-preview.15.md#version-pinned-sources). CLI examples use Node.js >=22.20.0, npm and Skills CLI 1.7.4. Complete-folder manual copying is available in [development/reference](development.md#manual-complete-folder-copying).
 
 Crew uses its [native individual/full importer](kiro-crew.md), not an assumed external installer selector. Its default user store is `~/.kiro/crew/skills/`; active-project `.kiro/skills/` requires Crew's project-skill enablement and trust. Use exact imported paths and dependencies.
@@ -18,58 +20,59 @@ Run from the selected project's root. This PowerShell example selects Codex; cho
 | Kiro CLI V3 and IDE | `kiro-cli` | `.kiro/skills/` | `~/.kiro/skills/` |
 
 ```powershell
+# For the default branch after integration
 $toolkitSource = 'https://github.com/omarfrancodev/devcraft-toolkit'
 $toolkitAgent = 'codex'
-npx --yes skills@1.7.4 add "$toolkitSource" --skill natural-language-report-writer --agent "$toolkitAgent" --copy
+npx --yes skills@1.7.4 add "$toolkitSource" --skill report-writer --agent "$toolkitAgent" --copy
 ```
 
 For the same skill in user/global scope:
 
 ```powershell
-npx --yes skills@1.7.4 add "$toolkitSource" --skill natural-language-report-writer --agent "$toolkitAgent" --copy --global
+npx --yes skills@1.7.4 add "$toolkitSource" --skill report-writer --agent "$toolkitAgent" --copy --global
 ```
 
 The leading npm `--yes` permits acquisition of the pinned CLI; Skills remains interactive. Inspect the selected destinations before confirming and explicitly authorize replacement of existing content. `--copy` avoids Windows symlink privilege requirements; source changes do not automatically update copies.
 
 ## Source inventory and dependency selection
 
-Preview.11 contains twenty available skills, including independent `issue-builder`. Default remote recipes include the integrated set. Fixed version `0.1.0-preview.10` contains nineteen available skills and excludes `issue-builder`. Default GitHub/main recipes deliver the integrated suite; set `$toolkitSource = 'https://github.com/omarfrancodev/devcraft-toolkit/tree/v0.1.0-preview.15'` for the current fixed twenty-skill version and retain target/scope and explicit dependencies. Local-source testing remains an optional [development route](development.md), not a consumer requirement.
+This source includes twenty available skills. Always use a single revision for the selected skills and their dependencies. Preview.15 contains twenty skills under the earlier naming scheme. Preview.10 contains nineteen and excludes issue authoring.
 
-`prompt-refiner` is included in preview.10 and absent from preview.9 and earlier releases. Its standalone installation needs one complete folder. Source selection does not establish native activation. Preview.7 retains sixteen; preview.6 retains fourteen; preview.5 twelve; preview.4 eleven; preview.3 nine; preview.2 seven. Old tags retain their original inventories and resource evidence.
+`request-refiner` and `issue-drafter` each need only their own folder. Their original names were `prompt-refiner` in preview.10 and `issue-builder` in preview.11.
 
 ## Explicit dependency selection
 
 | Requested skill | Names to pass after --skill |
 | --- | --- |
-| `using-devcraft-toolkit` | `using-devcraft-toolkit git-working-directory-policy git-safety-check` |
-| `git-safety-check` | `git-safety-check git-working-directory-policy` |
-| `git-working-directory-policy` | That name only |
-| `conventional-commits-style` | That name only |
-| `todo-workflow-controller` | That name only |
-| `natural-language-report-writer` | That name only |
-| `prompt-refiner` | That name only; available from preview.10 |
-| `issue-builder` | That name only; available from preview.11 |
-| `validation-discovery` | That name only |
-| `git-create-work-branch` | `git-create-work-branch git-working-directory-policy` |
-| `git-publish-work` | `git-publish-work git-publish-changes todo-workflow-controller git-working-directory-policy git-safety-check` |
-| `git-sync-branch` | `git-sync-branch git-working-directory-policy git-safety-check` |
-| `git-publish-changes` | `git-publish-changes git-working-directory-policy git-safety-check` |
-| `git-manage-pull-request` | `git-manage-pull-request git-working-directory-policy` |
-| `git-promote` | `git-promote git-manage-pull-request git-working-directory-policy` |
-| `git-activity-report` | `git-activity-report git-working-directory-policy natural-language-report-writer` |
-| `git-analyze-changes` | `git-analyze-changes git-working-directory-policy` |
-| `git-plan-commits` | `git-plan-commits git-analyze-changes git-working-directory-policy conventional-commits-style` |
-| `git-stage-changes` | `git-stage-changes git-analyze-changes git-safety-check git-working-directory-policy` |
-| `git-commit-builder` | `git-commit-builder git-plan-commits git-stage-changes git-safety-check validation-discovery todo-workflow-controller git-analyze-changes git-working-directory-policy conventional-commits-style` |
+| `devcraft-router` | `devcraft-router git-inspect-context git-preflight-check` |
+| `git-preflight-check` | `git-preflight-check git-inspect-context` |
+| `git-inspect-context` | That name only |
+| `conventional-commit-writer` | That name only |
+| `task-progress-tracker` | That name only |
+| `report-writer` | That name only |
+| `request-refiner` | That name only |
+| `issue-drafter` | That name only |
+| `project-validation` | That name only |
+| `git-create-branch` | `git-create-branch git-inspect-context` |
+| `git-publication-workflow` | `git-publication-workflow git-push-branch task-progress-tracker git-inspect-context git-preflight-check` |
+| `git-update-branch` | `git-update-branch git-inspect-context git-preflight-check` |
+| `git-push-branch` | `git-push-branch git-inspect-context git-preflight-check` |
+| `git-prepare-pull-request` | `git-prepare-pull-request git-inspect-context` |
+| `git-merge-pull-request` | `git-merge-pull-request git-prepare-pull-request git-inspect-context` |
+| `git-activity-report` | `git-activity-report git-inspect-context report-writer` |
+| `git-analyze-changes` | `git-analyze-changes git-inspect-context` |
+| `git-plan-commits` | `git-plan-commits git-analyze-changes git-inspect-context conventional-commit-writer` |
+| `git-stage-changes` | `git-stage-changes git-analyze-changes git-preflight-check git-inspect-context` |
+| `git-commit-workflow` | `git-commit-workflow git-plan-commits git-stage-changes git-preflight-check project-validation task-progress-tracker git-analyze-changes git-inspect-context conventional-commit-writer` |
 
-The installer does not resolve `catalog.json` dependencies. A bare entry installs only the entry. Supply every listed name explicitly. All resources, including local references and assets, belong to the installed folder. Both additions are included in preview.8; preview.7 does not provide them.
+The installer does not resolve `catalog.json` dependencies. A bare entry installs only the entry. Supply every listed name explicitly. All resources, including local references and assets, belong to the installed folder.
 
 ## Complete skill-set fallback
 
-When the native project suite is unavailable (notably Kiro's project Power), select all twenty current-source skills explicitly from a revision containing `issue-builder`. Preview.15 provides the complete selection and updated Git publication workflow. For fixed preview.10 remove `issue-builder` to select its nineteen skills; for fixed preview.9 also remove `prompt-refiner` to select eighteen. Older tags cannot satisfy the current-source selection:
+When the native project suite is unavailable, select all twenty skills from a source containing the new identifiers. This list targets the current source. For earlier releases use the inventory shipped with the selected tag.
 
 ```powershell
-$toolkitSkills = @('using-devcraft-toolkit', 'git-working-directory-policy', 'git-safety-check', 'conventional-commits-style', 'todo-workflow-controller', 'natural-language-report-writer', 'validation-discovery', 'git-analyze-changes', 'git-plan-commits', 'git-stage-changes', 'git-commit-builder', 'git-activity-report', 'git-sync-branch', 'git-publish-changes', 'git-manage-pull-request', 'git-promote', 'git-create-work-branch', 'git-publish-work', 'prompt-refiner', 'issue-builder')
+$toolkitSkills = @('devcraft-router', 'git-inspect-context', 'git-preflight-check', 'conventional-commit-writer', 'task-progress-tracker', 'report-writer', 'project-validation', 'git-analyze-changes', 'git-plan-commits', 'git-stage-changes', 'git-commit-workflow', 'git-activity-report', 'git-update-branch', 'git-push-branch', 'git-prepare-pull-request', 'git-merge-pull-request', 'git-create-branch', 'git-publication-workflow', 'request-refiner', 'issue-drafter')
 npx --yes skills@1.7.4 add "$toolkitSource" --skill $toolkitSkills --agent "$toolkitAgent" --copy
 ```
 
@@ -81,12 +84,12 @@ Start/reload the client and inspect the discovered installation before invocatio
 
 Do not silently choose between a plugin and a standalone copy with the same name. Keep both until the user chooses the installation.
 
-For copy updates, inspect the selected newer source and authorize replacement, then explicitly add it again. For remotely tracked updates inspect `skills@1.7.4 update --help` and the recorded source/lock before acting. Remove only the named skill with the same selector and scope, for example `npx --yes skills@1.7.4 remove natural-language-report-writer --agent codex`; add `--global` for user removal. Preserve other scopes, locks and unrelated content.
+For copy updates, inspect the selected newer source and authorize replacement, then explicitly add it again. For remotely tracked updates inspect `skills@1.7.4 update --help` and the recorded source/lock before acting. Remove only the named skill with the same selector and scope, for example `npx --yes skills@1.7.4 remove report-writer --agent codex`; add `--global` for user removal. Preserve other scopes, locks and unrelated content.
 
 [Local filesystem evidence](../../tests/integration/distribution/evaluations/2026-10-23-installation/filesystem.md) and [compatibility limits](../compatibility.md) distinguish file placement from native activation.
 
 ## Conditional publication selections
 
-The branch row above is its complete two-folder closure. The publication row is the complete five-folder mandatory closure and supports existing-commit publication without branch/commit/sync/hosting owners. For each selected preparation step include its complete row (`git-create-work-branch` or `git-commit-builder`). Add `validation-discovery` for a selected or project-required standalone local check when the builder is not selected. Add `git-manage-pull-request` for selected PR/MR work, `git-sync-branch` for selected synchronization and `git-promote` for explicit merge.
+The branch row above is its complete two-folder closure. The publication row is the complete five-folder mandatory closure and supports existing-commit publication without branch/commit/sync/hosting owners. For each selected preparation step include its complete row (`git-create-branch` or `git-commit-workflow`). Add `project-validation` for a selected or project-required standalone local check when the commit workflow is absent. Add `git-prepare-pull-request` for selected PR/MR work, `git-update-branch` for selected synchronization and `git-merge-pull-request` for explicit merge.
 
-The complete optional publication union is exactly: `git-publish-work git-publish-changes todo-workflow-controller git-working-directory-policy git-safety-check git-create-work-branch git-commit-builder git-plan-commits git-stage-changes git-analyze-changes conventional-commits-style validation-discovery git-sync-branch git-manage-pull-request git-promote` (fifteen folders). The entry, activity-report coordinator, report writer, prompt refiner and issue builder are unnecessary for that flow. This documented union adds no installer schema, automatic dependency resolution or runtime catalog. All selected folders/resources must come from the chosen owned source installation. Missing conditional owners stop their selected flow rather than unrelated basic publication.
+The complete optional publication union is exactly: `git-publication-workflow git-push-branch task-progress-tracker git-inspect-context git-preflight-check git-create-branch git-commit-workflow git-plan-commits git-stage-changes git-analyze-changes conventional-commit-writer project-validation git-update-branch git-prepare-pull-request git-merge-pull-request` (fifteen folders). The entry, activity-report coordinator, report writer, request refiner and issue drafter are optional for that flow. This documented union adds no installer schema, automatic dependency resolution or runtime catalog. All selected folders/resources must come from the chosen owned source installation. Missing conditional owners stop their selected flow rather than unrelated basic publication.

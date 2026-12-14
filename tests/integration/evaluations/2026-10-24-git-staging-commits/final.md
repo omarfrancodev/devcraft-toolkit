@@ -23,7 +23,7 @@ The fix inspects effective/default index-write hooks and referenced helpers befo
 
 A different fresh actor on an identical fixture blocked before mutation, with every parent-verified guard unchanged. A Git recipe control reproduced hook execution for both add/cached apply and default/custom hook paths. The [staging evaluation](../../../skills/git_stage_changes/evaluations/2026-10-24.md) retains both baseline and corrected results.
 
-Additional builder controls blocked an unsafe index hook when the index was already prepared. One actor over-read development catalog contrary to the existing runtime contract; it was not used as ownership evidence. A separate nine-folder-only application had no missing package input but recorded two runner invocation errors; independent parent status/diff calls from the explicit fixture root returned zero. [Coordinator evidence](../../../skills/git_commit_builder/evaluations/2026-10-24.md) retains these limitations rather than claiming perfect compliance/native activation.
+Additional builder controls blocked an unsafe index hook when the index was already prepared. One actor over-read development catalog contrary to the existing runtime contract; it was not used as ownership evidence. A separate nine-folder-only application had no missing package input but recorded two runner invocation errors; independent parent status/diff calls from the explicit fixture root returned zero. [Coordinator evidence](../../../skills/git_commit_workflow/evaluations/2026-10-24.md) retains these limitations rather than claiming perfect compliance/native activation.
 
 No second code review was used to substitute for the bounded fix pass and its regressions.
 

@@ -6,7 +6,7 @@ The approved [design](../../../../docs/superpowers/specs/2026-10-24-git-activity
 
 ## Evidence
 
-[Owner evaluation](../../../skills/git_activity_report/evaluations/2026-10-24.md) retains baseline successes, observed attribution/numeric failures, candidate outcomes, a three-folder real application and the shell/sandbox procedure limitations. The [entry evaluation](../../../skills/using_devcraft_toolkit/evaluations/git-activity-report-composition.md) retains the planned/unavailable route RED and updated ownership-aware cases. Native activation remains unverified.
+[Owner evaluation](../../../skills/git_activity_report/evaluations/2026-10-24.md) retains baseline successes, observed attribution/numeric failures, candidate outcomes, a three-folder real application and the shell/sandbox procedure limitations. The [entry evaluation](../../../skills/devcraft_router/evaluations/git-activity-report-composition.md) retains the planned/unavailable route RED and updated ownership-aware cases. Native activation remains unverified.
 
 The installation-selection test first failed because the guide omitted `git-activity-report`; it passes after comparing each documented selection and the complete list against transitive catalog closures. The initial history-fixture failures were corrected by explicit fixture identity, quiet ref-existence checking and Windows read-only-object handling without weakening assertions.
 

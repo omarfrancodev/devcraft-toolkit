@@ -2,6 +2,8 @@
 
 ## Current foundation
 
+See the [skill naming guide](skill-naming.md) for the current identifiers. Historical milestones use the names shipped with each release.
+
 Current source contains twenty available capabilities and zero planned names, recorded in the [approved inventory](capability-inventory.md). Work-branch creation and full publication coordination are delivered in preview.8. Published preview.7 retains sixteen available/one planned across its historical seventeen names; preview.6 retains fourteen, preview.5 twelve, preview.4 eleven and preview.3 nine. Every capability retains its explicit operation/authorization contract; optional entry routes add no hard dependency.
 
 ## Shared capabilities
@@ -30,10 +32,10 @@ Each capability has its own self-contained spec and implementation plan. The exe
 
 | Capability | Status | Design | Plan |
 | --- | --- | --- | --- |
-| conventional-commits-style | available | [Commit message formatting](superpowers/specs/2026-10-22-commit-message-formatting-design.md) | [Implementation](superpowers/plans/2026-10-22-commit-message-formatting.md) |
-| todo-workflow-controller | available | [Progress control](superpowers/specs/2026-10-22-progress-control-design.md) | [Implementation](superpowers/plans/2026-10-22-progress-control.md) |
-| natural-language-report-writer | available | [Natural-language reporting](superpowers/specs/2026-10-22-natural-language-reporting-design.md) | [Implementation](superpowers/plans/2026-10-22-natural-language-reporting.md) |
-| validation-discovery | available | [Project validation](superpowers/specs/2026-10-22-project-validation-design.md) | [Implementation](superpowers/plans/2026-10-22-project-validation.md) |
+| conventional-commit-writer | available | [Commit message formatting](superpowers/specs/2026-10-22-commit-message-formatting-design.md) | [Implementation](superpowers/plans/2026-10-22-commit-message-formatting.md) |
+| task-progress-tracker | available | [Progress control](superpowers/specs/2026-10-22-progress-control-design.md) | [Implementation](superpowers/plans/2026-10-22-progress-control.md) |
+| report-writer | available | [Natural-language reporting](superpowers/specs/2026-10-22-natural-language-reporting-design.md) | [Implementation](superpowers/plans/2026-10-22-natural-language-reporting.md) |
+| project-validation | available | [Project validation](superpowers/specs/2026-10-22-project-validation-design.md) | [Implementation](superpowers/plans/2026-10-22-project-validation.md) |
 
 The table reflects catalog availability. Planned designs do not create installable skill placeholders or imply completed behavior.
 
@@ -117,7 +119,7 @@ retain the remaining native/authenticated validation limits.
 
 ## Issue authoring and requested subtasks
 
-Current source implements independent `issue-builder` for bugs, improvements,
+Current source implements independent `issue-drafter` for bugs, improvements,
 features, faithful selected revisions and requested parent decomposition. It
 separates confirmed work, reported evidence, open decisions and optional advice,
 returns text and does not create/update hosted records or execute assignments.

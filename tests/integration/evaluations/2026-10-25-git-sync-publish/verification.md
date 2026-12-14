@@ -27,4 +27,4 @@ Final changed-document local target check: 130 checked, zero missing.
 
 ## Subsequent upstream review correction
 
-The [F002 follow-up](../../../skills/git_publish_changes/evaluations/upstream-mapping-review.md) reproduces a single-branch mapping gap and absent local tracking. The new fresh full suite discovered 140 tests: 139 passed and one Windows skip. Historical 135/138-test records above retain their original scope; this follow-up adds two regressions and strengthens successful setup resolution checks.
+The [F002 follow-up](../../../skills/git_push_branch/evaluations/upstream-mapping-review.md) reproduces a single-branch mapping gap and absent local tracking. The new fresh full suite discovered 140 tests: 139 passed and one Windows skip. Historical 135/138-test records above retain their original scope; this follow-up adds two regressions and strengthens successful setup resolution checks.

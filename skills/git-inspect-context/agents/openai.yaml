@@ -1,0 +1,3 @@
+interface:
+  display_name: "Git Inspect Context"
+  short_description: "Identify the repository, worktree, branch and identity"

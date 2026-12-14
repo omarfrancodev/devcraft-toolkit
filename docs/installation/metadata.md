@@ -34,14 +34,14 @@ Each available skill includes `agents/openai.yaml` with its own `interface`:
 
 ```yaml
 interface:
-  display_name: "Git Commit Builder"
-  short_description: "Build scoped commits from selected local changes"
+  display_name: "Git Commit Workflow"
+  short_description: "Plan, stage, validate and create local commits"
 ```
 
 These explicit labels configure the selector independently of the plugin title.
-For example, the entry supplies `Using Devcraft Toolkit` rather than including
-the plugin name as a prefix. Namespaces and canonical names in `SKILL.md` remain
-unchanged; the label is not a new invocation identifier.
+For example, the entry displays `Devcraft Router`. Its canonical name is
+`devcraft-router`. Use the identifier discovered by the client when invoking it. See
+the [migration table](../skill-naming.md#name-changes) for older installations.
 
 The distribution validator requires this file for every available catalog entry,
 without a fixed inventory count. Labels are unique, printable single-line strings

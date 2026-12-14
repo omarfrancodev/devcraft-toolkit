@@ -9,23 +9,23 @@ from scripts.validate_repository import validate_repository
 
 
 INVENTORY = {
-    "using-devcraft-toolkit": "entry",
-    "git-commit-builder": "coordinator",
-    "git-publish-work": "coordinator",
+    "devcraft-router": "entry",
+    "git-commit-workflow": "coordinator",
+    "git-publication-workflow": "coordinator",
     "git-activity-report": "coordinator",
     "git-analyze-changes": "capability",
     "git-plan-commits": "capability",
     "git-stage-changes": "capability",
-    "git-sync-branch": "capability",
-    "git-publish-changes": "capability",
-    "git-manage-pull-request": "capability",
-    "git-promote": "capability",
-    "git-safety-check": "support",
-    "git-working-directory-policy": "support",
-    "conventional-commits-style": "support",
-    "validation-discovery": "support",
-    "natural-language-report-writer": "support",
-    "todo-workflow-controller": "support",
+    "git-update-branch": "capability",
+    "git-push-branch": "capability",
+    "git-prepare-pull-request": "capability",
+    "git-merge-pull-request": "capability",
+    "git-preflight-check": "support",
+    "git-inspect-context": "support",
+    "conventional-commit-writer": "support",
+    "project-validation": "support",
+    "report-writer": "support",
+    "task-progress-tracker": "support",
 }
 
 
@@ -305,8 +305,8 @@ class RepositoryValidationTests(unittest.TestCase):
         self.assertNotIn("missing-resource", {item[0] for item in self.codes_and_paths()})
 
     def test_root_test_ownership_accepts_normalized_skill_package(self):
-        self.skill_tree(self.entry("git-working-directory-policy", status="available"))
-        package = self.root / "tests" / "skills" / "git_working_directory_policy"
+        self.skill_tree(self.entry("git-inspect-context", status="available"))
+        package = self.root / "tests" / "skills" / "git_inspect_context"
         package.mkdir(parents=True)
         (package / "test_alpha.py").write_text("", encoding="utf-8")
         self.assertNotIn("test-ownership", {item[0] for item in self.codes_and_paths()})

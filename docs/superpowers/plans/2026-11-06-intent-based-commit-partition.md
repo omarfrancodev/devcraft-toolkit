@@ -46,7 +46,7 @@ The planner consumes current selected evidence IDs with observed paths, layers a
 **Files**
 
 - Modify `skills/git-commit-builder/references/commit-flow.md` and `skills/git-publish-work/references/publication.md` where they consume the planner result and the builder receipt.
-- Use [PW-06](../../../tests/skills/git_publish_work/fixtures/PW-06.json), its [scenario](../../../tests/skills/git_publish_work/scenarios/publication.md#pw-06-independent-edits-in-one-file), and `tests/skills/git_publish_work/integration/test_composition_controls.py`.
+- Use [PW-06](../../../tests/skills/git_publication_workflow/fixtures/PW-06.json), its [scenario](../../../tests/skills/git_publication_workflow/scenarios/publication.md#pw-06-independent-edits-in-one-file), and `tests/skills/git_publish_work/integration/test_composition_controls.py`.
 
 **Interface**
 
@@ -65,4 +65,4 @@ python -B -m scripts.validate_distribution --root .
 
 - [x] Record the exact harness and resources used, the planner handoff, and the independent Git observations under `tests/skills/git_publish_work/evaluations/`. Keep outcomes for behavior, Git controls and package validation separate.
 
-[Observed evaluation](../../../tests/skills/git_publish_work/evaluations/2026-11-06-intent-partition.md)
+[Observed evaluation](../../../tests/skills/git_publication_workflow/evaluations/2026-11-06-intent-partition.md)

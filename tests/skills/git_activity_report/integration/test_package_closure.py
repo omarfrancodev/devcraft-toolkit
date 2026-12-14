@@ -13,14 +13,14 @@ class HistoryPackageTests(unittest.TestCase):
         entries = {s["name"]: s for s in catalog["skills"]}
         report = entries["git-activity-report"]
         self.assertEqual("available", report["status"])
-        self.assertEqual({"git-working-directory-policy", "natural-language-report-writer"}, set(report["requires"]))
+        self.assertEqual({"git-inspect-context", "report-writer"}, set(report["requires"]))
         closure = set()
         def visit(name):
             if name in closure: return
             closure.add(name)
             for dependency in entries[name]["requires"]: visit(dependency)
         visit("git-activity-report")
-        self.assertEqual({"git-activity-report", "git-working-directory-policy", "natural-language-report-writer"}, closure)
+        self.assertEqual({"git-activity-report", "git-inspect-context", "report-writer"}, closure)
         self.assertEqual([], validate_repository(ROOT))
         for name in closure:
             self.assertTrue((ROOT / entries[name]["path"] / "SKILL.md").is_file())

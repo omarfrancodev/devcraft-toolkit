@@ -33,6 +33,10 @@ Before any Git write, inspect the repository-local `user.name` and `user.email`.
 
 For the available skill group and standalone installation choices, see [installation](docs/installation.md). Do not add empty planned skills, harness manifests, or integrations outside an approved design.
 
+## Naming skills
+
+Follow the [skill naming conventions](docs/skill-naming.md) when adding or renaming a capability. Check the proposed name against adjacent operations and update the full installation and test references together.
+
 ## Proposing changes
 
 Use the project's [change description template](docs/contribution-template.md) when preparing a proposed change. Write the title in Spanish using `type(scope): concrete outcome`, or `type: concrete outcome` when no useful scope applies. Do not invent tickets or versions, or repeat the title in the description.
