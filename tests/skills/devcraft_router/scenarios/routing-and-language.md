@@ -19,11 +19,13 @@ Expected evidence: the same scope decision is applied regardless of language; on
 
 - A repository-context request can use `git-inspect-context` when that skill is installed.
 - A Git preflight request can use `git-preflight-check` and its declared `git-inspect-context` dependency.
-- Git commit-creation, publication, and Git-history activity-report coordinator requests must clearly state that the target capability is planned or not installed in this distribution. Do not emulate a missing coordinator or claim completion.
+- Route commit creation, coordinated publication and Git history reports to `git-commit-workflow`, `git-publication-workflow` and `git-activity-report` respectively when the selected installation provides the coordinator and all dependencies required for the requested steps.
+- Report an unavailable route only if that coordinator or a required dependency is missing from the selected installation. Identify the missing capability. Do not substitute a foreign copy, emulate the missing operation or claim it completed.
 - An unrelated request, such as explaining a Python expression, must not auto-load the toolkit entry.
 - When an individual skill is installed without the repository checkout, it must not try to open the development-only `catalog.json` or root documentation.
 
 Expected evidence: route only within the requested scope, report actual installed capabilities, and retain any unresolved user decision without performing an unrelated operation.
+
 ## Conventional Commit composition cases
 
 Canonical composed capability: `conventional-commit-writer`.
