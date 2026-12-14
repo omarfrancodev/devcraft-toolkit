@@ -37,6 +37,17 @@ class SkillNameTests(unittest.TestCase):
                 actual = [name] if selection == "That name only" else selection.strip("`").split()
                 self.assertCountEqual(actual, expected)
 
+    def test_pinned_report_examples_use_the_historical_selector_in_both_scopes(self):
+        source = "https://github.com/omarfrancodev/devcraft-toolkit/tree/b05a8c4367dc02e33ac9d19a8eb98e0bdb31c04e"
+        examples = re.findall(r"```powershell\n(.*?)```", self.install, re.DOTALL)
+        commands = [line for example in examples if source in example
+                    for line in example.splitlines() if " --skill " in line]
+        self.assertCountEqual(
+            [(line.split(" --skill ")[1].split(" --agent ")[0], "--global" in line)
+             for line in commands],
+            [("natural-language-report-writer", False), ("natural-language-report-writer", True)],
+        )
+
     def test_complete_installation_selects_every_available_skill_once(self):
         command = next(line for line in self.install.splitlines() if line.startswith("$toolkitSkills ="))
         self.assertCountEqual(re.findall(r"'([^']+)'", command), self.skills.keys())

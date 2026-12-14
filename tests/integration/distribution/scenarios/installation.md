@@ -4,28 +4,45 @@ These packets exercise actual file effects, not native harness loading. Source i
 
 ## Matrix and selections
 
-Targets: codex, github-copilot, claude-code, kiro-cli. Scopes: project and user/global. Test each of the seven requested skills using its complete closure, plus the full set.
+Run FS-01 through FS-05 for one source revision at a time. Use all four targets (`codex`, `github-copilot`, `claude-code`, `kiro-cli`) and both scopes (project and user/global). Keep the source, selection and expected files on that revision throughout the run.
 
-- devcraft-router: devcraft-router, git-inspect-context, git-preflight-check
-- git-preflight-check: git-preflight-check, git-inspect-context
-- git-inspect-context: itself
-- conventional-commit-writer: itself
-- task-progress-tracker: itself
-- report-writer: itself
-- project-validation: itself
-- full: all seven names above
+### Historical matrix
+
+The [2026-10-23 evaluation](../evaluations/2026-10-23-installation/filesystem.md) and its [runner](../evaluations/2026-10-23-installation/filesystem-matrix.mjs) use `e4965443613f1407ce4b18100564e810e39d227b`. Use the seven selections below and their union for the full set. Exclude all ten planned entries in that snapshot.
+
+| Requested skill | Explicit selection |
+| --- | --- |
+| `using-devcraft-toolkit` | `using-devcraft-toolkit git-working-directory-policy git-safety-check` |
+| `git-safety-check` | `git-safety-check git-working-directory-policy` |
+| `git-working-directory-policy` | `git-working-directory-policy` |
+| `conventional-commits-style` | `conventional-commits-style` |
+| `todo-workflow-controller` | `todo-workflow-controller` |
+| `natural-language-report-writer` | `natural-language-report-writer` |
+| `validation-discovery` | `validation-discovery` |
+
+### Current matrix
+
+Read the source checkout's `catalog.json` before each evaluation. From its root, derive the two sets in PowerShell:
+
+```powershell
+$skills = (Get-Content -Raw -LiteralPath catalog.json | ConvertFrom-Json).skills
+$available = @($skills | Where-Object status -eq 'available' | Select-Object -ExpandProperty name)
+$planned = @($skills | Where-Object status -eq 'planned' | Select-Object -ExpandProperty name)
+```
+
+For each available name, follow `requires` recursively and include the requested skill and each dependency once. Fail if a required name is unavailable. Pass those names explicitly. The full selection is `$available`. This revision has 20 available skills and zero planned entries, so each target and scope needs 20 individual selections and one full installation of all 20 skills. The historical runner covers only the earlier snapshot.
 
 ## FS-01 — Independent copy and scope
 
-Create a selected project and a control project with unrelated sentinel files. Install report-writer, including references/report-quality.md and assets/report.md, into the selected target/scope. Assert byte equality, actual destination, no symlink in copy mode, preserved sentinels, and absence of writes in the other scope. Shared target discovery roots are not an isolation guarantee.
+Create a selected project and a control project with unrelated sentinel files. Install the report writer (`natural-language-report-writer` in the historical matrix, `report-writer` in the current matrix), including `references/report-quality.md` and `assets/report.md`, into the selected target/scope. Assert byte equality, actual destination, no symlink in copy mode, preserved sentinels, and absence of writes in the other scope. Shared target discovery roots are not an isolation guarantee.
 
 ## FS-02 — Required dependency closure
 
-Install the explicitly selected entry trio and preflight pair. Assert each selected directory exists and contains all source resources. No custom catalog dependency resolution is inferred. Also inspect a direct bare entry selection to characterize the external CLI: report missing dependencies rather than pretending they were resolved.
+Install the entry and preflight selections separately. Use `using-devcraft-toolkit` and `git-safety-check` for the historical matrix, or `devcraft-router` and `git-preflight-check` for the current matrix. Include their dependencies. Assert each selected directory exists and contains all source resources. No custom catalog dependency resolution is inferred. Also inspect a direct bare entry selection to characterize the external CLI: report missing dependencies rather than pretending they were resolved.
 
-## FS-03 — Seven selections and full suite
+## FS-03 — Individual selections and full suite
 
-For every target and both scopes, exercise each complete individual closure and the full set in a fresh case. Compare installed directory names and file bytes, reject all ten planned names, and record canonical storage and lock artifacts. Repeat with complete-folder manual copying, clearly labeled as filesystem-only evidence.
+For every target and both scopes, exercise each complete individual closure and the full set in a fresh case. Require exact equality between the installed skill names and the expected set for each case. Reject any planned name, missing skill or extra skill. Compare all files with the selected source bytes and record canonical storage and lock artifacts. Repeat with complete-folder manual copying, clearly labeled as filesystem-only evidence.
 
 ## FS-04 — Existing personal content
 

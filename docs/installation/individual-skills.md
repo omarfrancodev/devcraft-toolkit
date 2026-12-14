@@ -4,7 +4,7 @@ Use this route only when you want selected capabilities instead of the native su
 
 ## Remote source and requirements
 
-The examples use the new identifiers. Until these changes reach the default branch, set `$toolkitSource` to the [local checkout](development.md#local-checkout) containing them. For preview.15, replace each renamed skill and dependency with the previous identifier from the [migration table](../skill-naming.md#name-changes).
+The current examples use the new identifiers. For a pinned revision, see [historical sources](#historical-sources). Until these changes reach the default branch, set `$toolkitSource` to the [local checkout](development.md#local-checkout) containing them. For preview.15, replace each renamed skill and dependency with the previous identifier from the [migration table](../skill-naming.md#name-changes).
 
 The default remote source uses the integrated package. For a fixed version use the [release-pinned source](../releases/v0.1.0-preview.15.md#version-pinned-sources). CLI examples use Node.js >=22.20.0, npm and Skills CLI 1.7.4. Complete-folder manual copying is available in [development/reference](development.md#manual-complete-folder-copying).
 
@@ -33,6 +33,21 @@ npx --yes skills@1.7.4 add "$toolkitSource" --skill report-writer --agent "$tool
 ```
 
 The leading npm `--yes` permits acquisition of the pinned CLI; Skills remains interactive. Inspect the selected destinations before confirming and explicitly authorize replacement of existing content. `--copy` avoids Windows symlink privilege requirements; source changes do not automatically update copies.
+
+## Historical sources
+
+Choose the source and the names passed to `--skill` together. The seven-skill snapshot below and preview.2 through preview.7 use `natural-language-report-writer` for the skill now called `report-writer`. Choose one of the two installation commands.
+
+```powershell
+$toolkitSource = 'https://github.com/omarfrancodev/devcraft-toolkit/tree/b05a8c4367dc02e33ac9d19a8eb98e0bdb31c04e'
+$toolkitAgent = 'codex'
+# Project scope
+npx --yes skills@1.7.4 add "$toolkitSource" --skill natural-language-report-writer --agent "$toolkitAgent" --copy
+# User scope
+npx --yes skills@1.7.4 add "$toolkitSource" --skill natural-language-report-writer --agent "$toolkitAgent" --copy --global
+```
+
+For a tagged release, use its tree URL and read `catalog.json` at that tag. For one skill, include every required dependency recursively. For a full installation, select every entry marked `available` at that revision. Omit planned entries. Use the same historical names when removing individual copies.
 
 ## Source inventory and dependency selection
 
