@@ -34,7 +34,7 @@ Use a familiar output name when it already conveys the task, as in `git-activity
 
 ## Name changes
 
-These names apply to the development source. The previous column describes version `0.1.0-preview.15`. Earlier tags contain only the skills that existed at the time. The package exposes one identifier per skill, with no aliases.
+The current names shipped in `0.1.0-preview.16`. The previous column describes version `0.1.0-preview.15`. Earlier tags contain only the skills that existed at the time. The package exposes one identifier per skill, with no aliases.
 
 | Previous | Current |
 | --- | --- |
