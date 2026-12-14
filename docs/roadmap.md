@@ -169,3 +169,9 @@ Windows traversal evidence. The skill inventory remains twenty.
 PR #19 includes default linked worktree creation, explicit validation routes,
 project-based PR/MR formatting and scoped evidence handoffs. The
 [release notes](releases/v0.1.0-preview.15.md) include version-pinned sources.
+
+## Preview.16 skill naming
+
+PR #20 renames sixteen skills and preserves their dependencies and permissions.
+The [release notes](releases/v0.1.0-preview.16.md) include version-pinned sources.
+The [migration guide](skill-naming.md) maps the previous identifiers to the new names.

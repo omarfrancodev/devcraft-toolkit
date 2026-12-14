@@ -2,7 +2,7 @@
 
 A modular toolkit of composable skills for repository context, Git inspection and planning, exact authorized staging, requested local commits, scoped branch synchronization and publication, hosted PR/MR management and explicit promotion, project validation, reporting, prompt refinement, issue authoring, and portable progress tracking. Compatibility is recorded only for harnesses actually exercised.
 
-Release preview.15 contains twenty skills and updates work branch creation, publication validation and PR/MR formatting. Git activity reports retain worktree coverage and executive summaries. Default saves require protection against concurrent hard links; ordinary NTFS handles alone do not meet that requirement. CCR integration remains deferred.
+Release preview.16 renames sixteen skills and retains twenty available capabilities. Git activity reports retain worktree coverage and executive summaries. Default saves require protection against concurrent hard links. Ordinary NTFS handles alone do not meet that requirement. CCR integration remains deferred.
 
 Skill definitions and default templates use English. User-facing content follows an explicit language preference or the language of the user's request, defaulting to English when neither can be determined. Tests are maintained outside individual skill directories, grouped by the owning skill and then by test scope; repository infrastructure and cross-skill coverage have separate shared groups.
 
@@ -16,13 +16,13 @@ Install the complete toolkit directly from GitHub using your client's documented
 
 Choose [Codex](docs/installation/codex.md), [Copilot CLI](docs/installation/copilot-cli.md), [Copilot in VS Code](docs/installation/copilot-vscode.md), [Claude Code](docs/installation/claude-code.md), [Kiro CLI V3](docs/installation/kiro-cli.md), [Kiro IDE](docs/installation/kiro.md), or [Kiro Crew](docs/installation/kiro-crew.md). The [installation overview](docs/installation.md) explains scope and the Kiro project fallback.
 
-Remote recipes use the names in the selected revision. The new names become available on the default branch after integration. See [preview.15 release details](docs/releases/v0.1.0-preview.15.md) for version-pinned source options; [earlier preview sources](docs/installation/preview.md) are historical evidence. Native activation remains partially validated; no official catalog listing is claimed.
+Remote recipes use the names in the selected revision. The default branch and preview.16 use the new names. See [preview.16 release details](docs/releases/v0.1.0-preview.16.md) for version-pinned source options; [earlier preview sources](docs/installation/preview.md) are historical evidence. Native activation remains partially validated; no official catalog listing is claimed.
 
 Need selected capabilities instead? Use [individual skill installation](docs/installation/individual-skills.md). Package contributors and manual-copy users can use [local development/reference](docs/installation/development.md).
 
 ## Preview release
 
-[v0.1.0-preview.15](https://github.com/omarfrancodev/devcraft-toolkit/releases/tag/v0.1.0-preview.15) creates new work branches in linked worktrees by default, makes publication validation explicit, and follows project conventions when writing PRs and MRs. See the [changelog](CHANGELOG.md), [release details](docs/releases/v0.1.0-preview.15.md) and [installation guide](docs/installation.md).
+[v0.1.0-preview.16](https://github.com/omarfrancodev/devcraft-toolkit/releases/tag/v0.1.0-preview.16) introduces clearer skill names and documents how to update saved invocations and standalone installations. See the [changelog](CHANGELOG.md), [release details](docs/releases/v0.1.0-preview.16.md) and [installation guide](docs/installation.md).
 
 Preview.6 introduced independent synchronization and push. Synchronization performs an explicitly requested one-branch fetch and eligible fast-forward only. Publication sends one pinned commit to one branch and verifies its effective endpoint. Each has an independent context/safety closure of three skills and defaults to offline inspection. Ignored-file collisions and symbolic tracking destinations stop affected writes. Requested upstream setup requires an existing usable mapping/ref and actual resolution; incomplete setup preserves verified publication and actual state. See the [design](docs/superpowers/specs/2026-10-25-git-sync-publish-design.md), [plan](docs/superpowers/plans/2026-10-25-git-sync-publish.md) and [roadmap](docs/roadmap.md).
 
