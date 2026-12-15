@@ -4,6 +4,12 @@ Release dates use the GitHub publication date in America/Mexico_City. Pre-releas
 
 ## unreleased
 
+### Changed
+
+#### Git workflow
+
+- Start authored PR/MR titles with a Conventional Commit type based on the primary intent of the changes.
+
 ## 0.1.0-preview.16 — 2026-12-14
 
 ### Changed
