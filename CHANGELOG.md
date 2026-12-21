@@ -10,6 +10,14 @@ Release dates use the GitHub publication date in America/Mexico_City. Pre-releas
 
 - Summarize the main advances across the full reporting period and group each day's activities under bold headings. Both layouts compare documented behavior changes and preserve uncertainty when the history leaves details open.
 
+## 0.1.0-preview.17 — 2026-12-15
+
+### Changed
+
+#### Git workflow
+
+- Start authored PR/MR titles with a Conventional Commit type based on the primary intent of the changes.
+
 ## 0.1.0-preview.16 — 2026-12-14
 
 ### Changed
