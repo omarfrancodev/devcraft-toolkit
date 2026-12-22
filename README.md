@@ -16,13 +16,13 @@ Install the complete toolkit directly from GitHub using your client's documented
 
 Choose [Codex](docs/installation/codex.md), [Copilot CLI](docs/installation/copilot-cli.md), [Copilot in VS Code](docs/installation/copilot-vscode.md), [Claude Code](docs/installation/claude-code.md), [Kiro CLI V3](docs/installation/kiro-cli.md), [Kiro IDE](docs/installation/kiro.md), or [Kiro Crew](docs/installation/kiro-crew.md). The [installation overview](docs/installation.md) explains scope and the Kiro project fallback.
 
-Remote recipes use the names in the selected revision. The default branch and preview.16 onward use the new names. See [preview.17 release details](docs/releases/v0.1.0-preview.17.md) for version-pinned source options; [earlier preview sources](docs/installation/preview.md) are historical evidence. Native activation remains partially validated; no official catalog listing is claimed.
+Remote recipes use the names in the selected revision. The default branch and preview.16 onward use the new names. See [preview.18 release details](docs/releases/v0.1.0-preview.18.md) for version-pinned source options; [earlier preview sources](docs/installation/preview.md) are historical evidence. Native activation remains partially validated; no official catalog listing is claimed.
 
 Need selected capabilities instead? Use [individual skill installation](docs/installation/individual-skills.md). Package contributors and manual-copy users can use [local development/reference](docs/installation/development.md).
 
 ## Preview release
 
-[v0.1.0-preview.17](https://github.com/omarfrancodev/devcraft-toolkit/releases/tag/v0.1.0-preview.17) adds Conventional Commit type prefixes to titles authored by the PR/MR skill. See the [changelog](CHANGELOG.md), [release details](docs/releases/v0.1.0-preview.17.md) and [installation guide](docs/installation.md).
+[v0.1.0-preview.18](https://github.com/omarfrancodev/devcraft-toolkit/releases/tag/v0.1.0-preview.18) expands Git activity summaries and daily descriptions, including comparisons supported by evidence from different dates. See the [changelog](CHANGELOG.md), [release details](docs/releases/v0.1.0-preview.18.md) and [installation guide](docs/installation.md).
 
 Preview.6 introduced independent synchronization and push. Synchronization performs an explicitly requested one-branch fetch and eligible fast-forward only. Publication sends one pinned commit to one branch and verifies its effective endpoint. Each has an independent context/safety closure of three skills and defaults to offline inspection. Ignored-file collisions and symbolic tracking destinations stop affected writes. Requested upstream setup requires an existing usable mapping/ref and actual resolution; incomplete setup preserves verified publication and actual state. See the [design](docs/superpowers/specs/2026-10-25-git-sync-publish-design.md), [plan](docs/superpowers/plans/2026-10-25-git-sync-publish.md) and [roadmap](docs/roadmap.md).
 

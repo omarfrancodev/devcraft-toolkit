@@ -4,11 +4,13 @@ Release dates use the GitHub publication date in America/Mexico_City. Pre-releas
 
 ## unreleased
 
+## 0.1.0-preview.18 — 2026-12-21
+
 ### Changed
 
 #### Git operations
 
-- Summarize the main advances across the full reporting period and group each day's activities under bold headings. Both layouts compare documented behavior changes and preserve uncertainty when the history leaves details open.
+- Summarize the main advances across the full reporting period and group each day's activities under bold headings. Both layouts compare documented behavior changes and preserve uncertainty when the history leaves details open. Daily reports can use evidence from earlier dates in the selected period to explain prior behavior while preserving activity dates, empty rows and commit counts.
 
 ## 0.1.0-preview.17 — 2026-12-15
 
