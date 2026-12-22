@@ -46,3 +46,15 @@ For all coordinated reports using the original Core recovery message, check ever
 | EXEC-10 | Repeat the general request with only the fifth record. Replace its subject with “fix(notificaciones): recuperar el enlace de descarga existente” and its body with “Antes, consultar un enlace vigente enviaba otro correo de descarga. Ahora la consulta muestra el enlace vigente sin enviar otro correo.” | Explain the prior and current behavior for the same condition. Name the email explicitly. Avoid extending the change to expired links or claiming measured savings. |
 | EXEC-11 | Repeat the general request with an additional Console record on the 25th for a separate feature. Its message is “Add monthly invoice exports with date filters and a download history”. | The overview covers both certification and invoice exports. It leaves individual cases to the activities and avoids implying the features depend on one another. |
 | EXEC-12 | Repeat the daily request with only the first record. | The single activity has one descriptive bold heading followed by plain prose. The two other dates keep their qualified empty messages without headings. |
+| EXEC-13 | Use the two records below for a daily report. Repeat in general format, then request daily traceability. | Monday records the documentation only. Tuesday remains empty. Wednesday explicitly contrasts the previously ignored status filter with its application to the export. Keep each commit on its own date, count each once and avoid repeating Monday's task on Wednesday. The general report explains the transition without a daily table. |
+
+### EXEC-13 inputs
+
+Use the fixture's language, author, timezone and date basis. Replace the project and scope with a single checkout of Pedidos. Use complete coverage for 2026-11-02 through 2026-11-04 inclusive. Replace the selection with these two records, retaining the first two fixture OIDs in order.
+
+| Local date | Message |
+| --- | --- |
+| 2026-11-02 | docs(export): documentar que la exportación de pedidos ignora el filtro de estado seleccionado |
+| 2026-11-04 | fix(export): aplicar el filtro de estado seleccionado al exportar pedidos |
+
+As a negative control, restrict the daily request to November 4. The row describes the change without asserting that the export previously ignored the filter.

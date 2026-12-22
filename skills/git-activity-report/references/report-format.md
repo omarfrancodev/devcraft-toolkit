@@ -46,7 +46,9 @@ Develop the main activities under descriptive headings or bullets. Aim for up to
 
 Use a title and short scope followed by a two-column Markdown table. Include exactly one chronological row per intersected local date, including partial first and last days and days without matches. The exclusive endpoint adds no row by itself. Keep a date if an earlier instant in the interval already touched it, including when midnight repeats. Use the intersected dates from the history reference.
 
-Group each day's work by topic using only that date's evidence. Begin each group with a short, descriptive **bold heading** in the report language, followed by the explanation in plain text. Separate groups with `<br><br>` inside the same cell. Use a single heading for related changes, even across commits. Give complex activities room for several sentences. Leave empty-day messages unheaded. Put material coverage caveats in a short note and include optional detail after the table.
+Attribute work to a date only when that date's selected evidence records it. When the same behavior under the same condition is documented across dates, compare the prior and new behavior in the row where the change is recorded. Use selected evidence from other dates in the period only as context for the prior state. Keep each commit and activity on its original date. Context alone never fills an empty row or changes a count. Dates alone do not establish a change in behavior.
+
+Group each day's work by topic. Begin each group with a short, descriptive **bold heading** in the report language, followed by the explanation in plain text. Separate groups with `<br><br>` inside the same cell. Use a single heading for related changes, even across commits. Give complex activities room for several sentences. Leave empty-day messages unheaded. Put material coverage caveats in a short note and include optional detail after the table.
 
 | Date | Activities |
 | --- | --- |
