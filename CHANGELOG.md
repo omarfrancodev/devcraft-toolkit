@@ -4,6 +4,12 @@ Release dates use the GitHub publication date in America/Mexico_City. Pre-releas
 
 ## unreleased
 
+### Changed
+
+#### Git operations
+
+- Summarize the main advances across the full reporting period and group each day's activities under bold headings. Both layouts compare documented behavior changes and preserve uncertainty when the history leaves details open.
+
 ## 0.1.0-preview.17 — 2026-12-15
 
 ### Changed
