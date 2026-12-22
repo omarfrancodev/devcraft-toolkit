@@ -2,7 +2,7 @@
 
 ## Install the complete remote suite
 
-The default-source recipe uses the integrated package; [release details](../releases/v0.1.0-preview.18.md#version-pinned-sources) describe version-pinned installation. Register this repository from your shell:
+The default-source recipe uses the integrated package; [release details](../installation.md#choose-a-source) describe version-pinned installation. Register this repository from your shell:
 
 ```sh
 claude plugin marketplace add omarfrancodev/devcraft-toolkit
@@ -21,7 +21,7 @@ claude plugin install devcraft-toolkit@devcraft-toolkit --scope project
 
 Project enablement is recorded in `.claude/settings.json`; collaborators still download the plugin on their own machines. User and project scope may share managed cache storage. Preserve unrelated settings and compare `claude plugin list` in this project and a control project.
 
-Start a new session or use the client's normal `/reload-plugins` flow. Inspect the skills actually discovered under the plugin, then invoke the entry using the identifier shown by the client. Claude Code 2.1.300 accepted the package and enumerated its seven components; authenticated invocation and resource reads remain [unverified](../compatibility.md).
+Start a new session or use the client's normal `/reload-plugins` flow. Inspect the skills actually discovered under the plugin, then invoke the entry using the identifier shown by the client. See [compatibility](../compatibility.md) for the observed registration and discovery checks and the open invocation checks.
 
 ## Update and remove
 

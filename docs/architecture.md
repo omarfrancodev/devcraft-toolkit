@@ -6,35 +6,33 @@ Skills are independently usable unless their catalog entry declares a dependency
 
 The repository validator and tests are development tools. Installed skills do not depend on them at runtime. Repository tests are grouped under `tests/repository/`, `tests/skills/<normalized-skill-name>/`, or shared integration/support areas when they cover multiple named skills.
 
-The [approved inventory](capability-inventory.md) and catalog contain twenty available skills. Validation checks that the names match exactly and are unique. The [naming guide](skill-naming.md) documents current identifiers and previous names. Historical design records retain their original terminology.
+The [approved inventory](capability-inventory.md) and catalog contain twenty available skills. Validation checks that the names match exactly and are unique. The [naming guide](skill-naming.md) defines canonical identifiers.
 
-CCR workflows, a custom automatic installer, and release automation remain deferred. Native packaging follows the [installation design](superpowers/specs/2026-10-23-distribution-installation-design.md): root plugin.json is the portable manifest; .claude-plugin/plugin.json mirrors its common identity and adds Claude-specific presentation fields. The .agents/plugins/marketplace.json and .claude-plugin/marketplace.json adapters both point at this repository root, using one canonical skills/ tree. The offline distribution validator checks this finite contract and reuses repository inventory validation. It is not a runtime dependency or a full external-schema implementation.
+`plugin.json` is the portable manifest. `.claude-plugin/plugin.json` mirrors its common identity and adds Claude-specific presentation fields. Both marketplace adapters point to the repository root and use the same `skills/` tree. The offline distribution validator checks this package contract and reuses repository inventory validation.
 
 Codex presentation lives in `plugin.json` under `extensions.com.openai.interface`, with a matching `Developer Tools` marketplace category and packaged logo/composer assets. Each available skill declares its own selector title and short description in `agents/openai.yaml`, without adding policy, dependencies or root-resource links. The distribution validator checks these presentation-only fields for all available entries, plus the finite plugin and PNG asset contract; these fields do not change portable skill discovery. Claude has its own presentation metadata, while the shared Claude/Copilot marketplace declares category and tags. See [metadata across clients](installation/metadata.md) for supported fields, asset requirements and update behavior.
 
 The primary consumer path is complete remote suite adoption from this same repository through native plugins/Powers where established. Copilot CLI and VS Code share package metadata but retain distinct activation checks; Kiro CLI V3 can detect the IDE's Power, with a full remote skill-set alternative for CLI-only use. Crew imports the complete set into its own snapshot store and existing default agent; no template, App or Power inheritance is added. Client-managed Git/cache storage is expected; no user-managed checkout, separate marketplace repository or custom installer is introduced. Individual skills remain an optional route that copies complete chosen folders with explicit dependency closure. Native suite installation packages all available skills from its selected revision; installed entry routing uses discovered ownership and identifiers, not a persisted registry or runtime root catalog.
 
-Metadata, filesystem installation, manually followed behavior and native activation are separate evidence levels. Local and remote file placement passed in disposable containers; native remote registration/resources were observed for Codex, Claude and Copilot CLI, while authenticated activation and IDE rows remain partially validated. See [installation](installation.md), [composition](composition.md), and [compatibility evidence](compatibility.md) for user-facing constraints.
+See [installation](installation.md) for delivery and scope, [composition](composition.md) for dependency and routing rules, and [compatibility](compatibility.md) for observed client behavior.
 
-See the [capability roadmap](roadmap.md) for the sequence of product increments.
+See the [capability roadmap](roadmap.md) for pending validation and deferred work.
 
 ## Read-only preparation
 
 The analyzer depends on repository context and returns scoped layer-specific evidence with HEAD/index/content guards. The planner depends on that analyzer and the formatter, selecting the existing index by default, preserving partial staging, and returning intent groups and pending decisions. Optional entry routing adds no foundation dependency. Both capabilities are instruction-first and have no runtime collector or Python requirement.
 
-Published `0.1.0-preview.3` contains nine skills; published preview.2 and its native resource evidence remain the original seven-skill snapshot. Owner-scoped replay and Git fixture evidence for the new capabilities does not establish native client activation.
-
 ## Explicit index writes and commit construction
 
-The `0.1.0-preview.4` release adds staging (analyzer+safety/context closure) and a commit coordinator (planner, stage, safety, validation, progress and their analyzer/context/formatter closure). The standalone commit workflow has nine skills; entry/report writing are optional additions.
+Staging composes analysis, preflight, and context. The commit coordinator uses planning, staging, preflight, validation, and progress tracking together with their declared dependencies. The standalone commit workflow has nine required skills. The router and report writer can be installed separately.
 
 These instruction-first capabilities perform writes only within explicit operation authorization and exact target manifests. Whole-index and protected-state verification bound each operation; hooks, signing, effective identities and validation scope are explicit gates. Failures preserve actual commits and residual state instead of rolling back automatically. Available entry routes retain installed ownership and add no new foundation dependency.
 
 ## Local-history reporting
 
-Preview.5 introduced the three-skill history reporting workflow. It pinned one local HEAD by default and delegated report writing to its writer dependency. The entry offers this route when the selected installation provides the coordinator and its dependencies. Reports based on supplied facts still use the writer directly.
+The history coordinator delegates report writing to its writer dependency. The entry offers this route when the selected installation provides the coordinator and its dependencies. Reports based on supplied facts use the writer directly.
 
-Starting with preview.14, history inspection pins the primary checkout and registered linked worktree tips for each selected repository by default. It counts shared commits once per repository. An explicitly selected checkout or revision narrows that scope.
+History inspection pins the primary checkout and registered linked worktree tips for each selected repository by default. It counts shared commits once per repository. An explicitly selected checkout or revision narrows that scope.
 
 History inspection converts the requested period to exact UTC bounds and filters raw author metadata on the selected time basis. It traverses all parents before filtering, budgets examined commits and distinguishes complete zero matches from incomplete observations. Reports are returned in the conversation by default. When the user requests a local file, the coordinator handles the guarded default destination and delegates an explicit path to the writer.
 
@@ -80,7 +78,6 @@ remain separate from native activation evidence.
 skill dependencies. It consumes supplied requirements or the latest selected
 parent and returns an issue, requested child artifacts or a material clarification.
 It separates reported findings and optional advice from confirmed acceptance
-conditions. The optional entry route distinguishes actual issue artifacts from
-prompts, progress reports and hosted PR/MR operations. No tracker adapter or
-publication path is introduced. Preview.11 packages twenty available skills; the published preview.10
-tag retains its historical nineteen-skill release. Tests and manually loaded behavioral evidence stay outside the folder.
+conditions. The optional entry route distinguishes issue drafts from prompts,
+progress reports and hosted PR/MR operations. The skill returns the draft in the
+conversation. Tests and manually loaded behavioral evidence stay outside the skill folder.

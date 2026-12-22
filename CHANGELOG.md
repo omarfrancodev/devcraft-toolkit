@@ -1,8 +1,16 @@
 # Changelog
 
-Release dates use the GitHub publication date in America/Mexico_City. Pre-releases are experimental snapshots; interfaces and behavior may change before a stable release.
+Release dates use the GitHub publication date in America/Mexico_City. Preview entries record the interfaces and behavior of their published revisions.
 
 ## unreleased
+
+See the draft [v1.0.0 release notes](docs/releases/v1.0.0.md).
+
+### Changed
+
+#### Documentation
+
+- Document installation, upgrade paths and client compatibility for the current toolkit. Retain preview evidence and designs in their historical records.
 
 ## 0.1.0-preview.18 — 2026-12-21
 

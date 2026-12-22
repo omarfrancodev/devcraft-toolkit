@@ -31,4 +31,4 @@ Installed capabilities do not read this document or the root catalog. Historical
 
 ## Current delivery
 
-Twenty skills are available. The [naming guide](skill-naming.md) maps identifiers from preview.15 to the current source. See the [roadmap](roadmap.md) and [installation selections](installation/individual-skills.md) for scope and dependencies.
+See the [installation selections](installation/individual-skills.md) for dependency sets and the [skill naming guide](skill-naming.md) for naming and migration.

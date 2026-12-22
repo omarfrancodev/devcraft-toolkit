@@ -39,9 +39,11 @@ class SkillNameTests(unittest.TestCase):
 
     def test_pinned_report_examples_use_the_historical_selector_in_both_scopes(self):
         source = "https://github.com/omarfrancodev/devcraft-toolkit/tree/b05a8c4367dc02e33ac9d19a8eb98e0bdb31c04e"
-        examples = re.findall(r"```powershell\n(.*?)```", self.install, re.DOTALL)
+        history = (ROOT / "docs/installation/preview.md").read_text(encoding="utf-8")
+        examples = re.findall(r"```powershell\n(.*?)```", history, re.DOTALL)
         commands = [line for example in examples if source in example
-                    for line in example.splitlines() if " --skill " in line]
+                    for line in example.splitlines()
+                    if " --skill " in line and " --skill $toolkitSkills " not in line]
         self.assertCountEqual(
             [(line.split(" --skill ")[1].split(" --agent ")[0], "--global" in line)
              for line in commands],

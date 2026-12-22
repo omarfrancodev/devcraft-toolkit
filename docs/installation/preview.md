@@ -53,7 +53,18 @@ In native Discover use `omarfrancodev/devcraft-toolkit@b05a8c4367dc02e33ac9d19a8
 
 ## Individual skills and project fallback
 
-Use the [historical installation example](individual-skills.md#historical-sources) for project or user scope. Change both the source and the skill selector. This revision uses `--skill natural-language-report-writer` instead of `--skill report-writer`. For the complete set, select the seven available names from this revision:
+These commands use the historical name `natural-language-report-writer`. Use the project or user command for one skill:
+
+```powershell
+$toolkitSource = 'https://github.com/omarfrancodev/devcraft-toolkit/tree/b05a8c4367dc02e33ac9d19a8eb98e0bdb31c04e'
+$toolkitAgent = 'codex'
+# Project scope
+npx --yes skills@1.7.4 add "$toolkitSource" --skill natural-language-report-writer --agent "$toolkitAgent" --copy
+# User scope
+npx --yes skills@1.7.4 add "$toolkitSource" --skill natural-language-report-writer --agent "$toolkitAgent" --copy --global
+```
+
+For the complete set, select the seven available names from this revision.
 
 ```powershell
 $toolkitSource = 'https://github.com/omarfrancodev/devcraft-toolkit/tree/b05a8c4367dc02e33ac9d19a8eb98e0bdb31c04e'
@@ -61,4 +72,4 @@ $toolkitSkills = @('using-devcraft-toolkit', 'git-working-directory-policy', 'gi
 npx --yes skills@1.7.4 add "$toolkitSource" --skill $toolkitSkills --agent kiro-cli --copy
 ```
 
-A native-suite registration or correct copied files does not establish authenticated invocation. See [compatibility](../compatibility.md) for actual results and remaining gates.
+A native-suite registration or correct copied files does not establish authenticated invocation. See [historical compatibility](../history/compatibility.md) for the observations from these revisions.
