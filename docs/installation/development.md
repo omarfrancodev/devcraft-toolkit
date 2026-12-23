@@ -2,7 +2,7 @@
 
 These procedures are for working on the package or installing complete folders manually. Consumers normally use the [remote native suite](../installation.md); [individual skills](individual-skills.md) are the optional selective route.
 
-Use the [name mapping](../skill-naming.md#name-changes) for releases up to preview.15. Copy the complete set of dependencies from a single revision.
+Copy the complete dependency set from a single revision. Use the [name migration table](../skill-naming.md#name-changes) if your checkout uses older identifiers.
 
 ## Local checkout
 
@@ -28,7 +28,7 @@ For local selective testing, the optional Skills CLI accepts the same `$toolkitS
 
 Choose the full dependency closure from the individual guide. Copy each selected `skills/<skill-name>/` folder to its documented project/user root, including every `references/` and `assets/` resource. Stop on collisions until replacement is explicitly authorized; preserve unrelated directories. Installed skills do not require the catalog, root docs, scripts or tests.
 
-For a source-only ZIP, download the archive and SHA256SUMS.txt from the [release page](https://github.com/omarfrancodev/devcraft-toolkit/releases), verify the checksum and extract it before copying. The published preview.1 has no native metadata; a source ZIP is not a plugin install.
+For a source-only ZIP, download the archive and SHA256SUMS.txt from the [release page](https://github.com/omarfrancodev/devcraft-toolkit/releases), verify the checksum and extract it before copying. Use the extracted folders as your source for manual copying.
 
 ## Developer validation
 
@@ -45,10 +45,4 @@ Claude's metadata checks are `claude plugin validate .claude-plugin/plugin.json 
 
 Installation tests require disposable actual users/containers or verified client isolation, selected/control projects and sanitized retained evidence. Never test global operations against a maintainer's personal profile or copy authentication stores.
 
-## Current release resources
-
-Preview.16 has twenty available folders and uses the new identifiers in the naming guide. The complete `issue-drafter` folder is standalone. The same capability shipped as `issue-builder` from preview.11 through preview.15.
-
-Preview.10 source has nineteen available folders with `prompt-refiner`. Its standalone copy needs one folder, not the root catalog or docs. Release `0.1.0-preview.9` contains eighteen available folders, including git-create-work-branch and git-publish-work. Select a checkout/revision that actually contains them; preview.7 contains sixteen. In individual/full-set test recipes, set `$toolkitSource` to that checkout's absolute path before selecting the current names. This is a contributor validation route; complete native remote suite installation remains the primary consumer route. Copy complete owner folders plus explicit mandatory and selected conditional closures. No root inventory is installed as a runtime dependency.
-
-The [metadata guide](metadata.md) records supported fields and native validation limits by client.
+See the [metadata guide](metadata.md) for supported fields and the [compatibility matrix](../compatibility.md) for validation by client.

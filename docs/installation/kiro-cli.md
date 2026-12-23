@@ -14,7 +14,7 @@ the toolkit skills available in the selected revision and their resources before
 documents pickup of IDE-installed Powers by CLI V3; CLI and IDE activation
 still require independent checks.
 
-The [root keywords contract](kiro.md#activation-keywords-and-native-validation) also applies to this Power. Correct metadata is not proof of CLI activation; old pinned registration probes predate the correction.
+The [root keywords contract](kiro.md#activation-keywords-and-native-validation) also applies to this Power. Verify discovery and activation in the CLI session.
 
 CLI 2.25.0 introduced `kiro-cli powers install <name|path>` and uninstall for
 catalog names/local directories. The inspected 2.28.0 help retains that
@@ -26,9 +26,10 @@ not established by those arguments.
 
 If you use only CLI, use the
 [complete skill-set fallback](individual-skills.md#complete-skill-set-fallback).
-Select all available names for the chosen revision with `--agent kiro-cli`; use `--global` for user scope
-or run in the chosen project for `.kiro/skills/`. This route needs Node/npm and
-the pinned external Skills CLI. It requires no user-managed clone.
+Choose the [default branch or a published tag](../installation.md#choose-a-source)
+and pass every available name for that revision with `--agent kiro-cli`. Use
+`--global` for user scope or run in the chosen project for `.kiro/skills/`.
+This route needs Node/npm and the pinned external Skills CLI.
 
 This provides the complete capabilities as folders, **not a native Power**.
 Project-only Power installation is `not_supported` under this contract;

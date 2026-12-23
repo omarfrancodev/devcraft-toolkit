@@ -8,13 +8,13 @@ by this route. IDE/CLI Power inheritance into Crew is not established here.
 
 1. Open Settings > Skills > Discover.
 2. Enter `omarfrancodev/devcraft-toolkit`, or select the
-   [release-pinned source](../releases/v0.1.0-preview.18.md#version-pinned-sources).
+   [source for a published release](../installation.md#choose-a-source).
 3. Select/import all available skill directories from the chosen revision. The interface may confirm
    each import separately; this is a complete skill set, not an atomic plugin.
 4. Inspect each imported source revision, actual discovery path and all bundled
    references/assets. The set must include the entry and both of its dependencies.
 5. In the existing default agent, inspect discovery and request a supported task
-   through `devcraft-router` (called `using-devcraft-toolkit` in preview.15). Observe the actual resource reads.
+   through `devcraft-router`. Observe the actual resource reads.
 
 The [selection table](individual-skills.md#explicit-dependency-selection) lists
 the available names and dependency closures. Planned capabilities have no installable directories. Native
@@ -43,7 +43,7 @@ Different Crew/backend versions need their own session validation.
 
 ## Individual import, update and removal
 
-For an individual capability, use the path from the selected revision. The following example applies after integration of the [new names](../skill-naming.md#name-changes).
+For an individual capability, use the path from the selected revision. For example, the current entry for report writing is
 `omarfrancodev/devcraft-toolkit:skills/report-writer`.
 Import every dependency separately when using the entry or preflight; the
 importer does not resolve this repository's catalog.

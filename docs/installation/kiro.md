@@ -2,7 +2,7 @@
 
 ## Install the complete remote suite as a Power
 
-The integrated default branch contains the corrected `plugin.json` and canonical skills. In Kiro IDE:
+In Kiro IDE:
 
 1. Open Powers > Add Custom Power.
 2. Select Import power from GitHub.
@@ -21,15 +21,9 @@ offline validator requires a non-empty array of non-empty strings. Consumers
 do not need to edit the downloaded manifest. The Claude compatibility manifest
 also carries discovery keywords with client-specific semantics.
 
-The historical b05a8c4 payload predates this correction and omits these keywords.
-Its earlier registration/resource checks do not validate the new manifest.
-Keywords alone do not prove import or trigger matching. Native validation must
-still import the corrected Power in an isolated Kiro IDE, observe its skill
-inventory and activate it with a relevant request that reads bundled resources;
-compare an unrelated control project. These checks remain pending under
-[compatibility](../compatibility.md#kiro-keywords-correction-f001).
+Check the installed Power's discovered skills and invoke a request that reads a bundled resource. See [compatibility](../compatibility.md) for the recorded evidence.
 
-The reviewed import interface does not establish how to pin a Git ref. Do not assume a branch/tree URL works: the [release source note](../releases/v0.1.0-preview.18.md#version-pinned-sources) keeps pinned Power import unverified.
+Importing this GitHub URL selects the repository's default branch. Git-tag pinning for the Power remains unverified. Use the [complete folder set](individual-skills.md#complete-skill-set-fallback) to select a tagged source.
 
 ## CLI and Crew are separate clients
 

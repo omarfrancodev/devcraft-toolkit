@@ -46,7 +46,7 @@ the [migration table](../skill-naming.md#name-changes) for older installations.
 The distribution validator requires this file for every available catalog entry,
 without a fixed inventory count. Labels are unique, printable single-line strings
 of 1-64 characters without namespace separators. Short descriptions are 25-64
-characters. This increment permits only those two interface fields: no invocation
+characters. The distribution contract permits only those two interface fields: no invocation
 policy, tool dependencies, default prompt or extra icon resources are introduced.
 Planned capabilities do not require placeholder metadata.
 
