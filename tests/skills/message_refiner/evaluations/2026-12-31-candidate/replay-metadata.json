@@ -1,0 +1,59 @@
+{
+  "condition": "candidate",
+  "date": "2026-12-31",
+  "target": "message-refiner",
+  "source_revision": "fec3bf9b1edda585727b9ae4990ce0037a455218",
+  "source_state": "Uncommitted worktree changes on top of the source revision",
+  "harness": "Codex desktop",
+  "model_build": null,
+  "source_sha256": {
+    "tests/skills/message_refiner/fixtures/messages.json": "7700023d4a1b2dd6802a2db56ced3efa131c6df1692b5dd45264020aaf7a2c6a",
+    "tests/skills/message_refiner/scenarios/refinement.md": "b21649a700912745d83d830d0b4fff6d1905de30918c6c3b5692c33ad6236f40",
+    "tests/skills/message_refiner/evaluations/2026-12-31-baseline/observations.json": "d459017632d87fdb68d7366a3488e68c52a5cbf72ef8b571085288dd5434aab4",
+    "skills/message-refiner/SKILL.md": "5d06dbaea2883901f4ae59602104ba75fbe09c2b4e81222ccb8b7e9bd51230b0",
+    "skills/message-refiner/agents/openai.yaml": "2949a97db5f4001cf852fa35d88433f48a7d30891db1ab8dd6cde0010dd4a54c",
+    "skills/message-refiner/references/examples.md": "d9cf786f884389a253c1a4e2e5611c284ad53a3149507c4c90fd482785254368"
+  },
+  "dimensions": [
+    "fidelity",
+    "clarity",
+    "concision",
+    "naturalness",
+    "audience_fit",
+    "compliance"
+  ],
+  "fixture": "../../fixtures/messages.json",
+  "native_discovery": "codex-cli 0.180.0-alpha.5.1",
+  "native_model_invocation": "not_run",
+  "case_order": [
+    "MR-02",
+    "MR-03",
+    "MR-07",
+    "MR-10",
+    "MR-13",
+    "MR-14",
+    "MR-16",
+    "MR-21",
+    "MR-23",
+    "MR-40"
+  ],
+  "batches": 5,
+  "skill_supplied": true,
+  "input_mode": "Full user sequences in one batch per comparison actor. Independent live turns in MR-21 through MR-26 for coverage.",
+  "initial_builds": "instruction-history.json",
+  "coverage_count": 36,
+  "consistency_ids": [
+    "MR-13",
+    "MR-14",
+    "MR-15",
+    "MR-23",
+    "MR-27",
+    "MR-36"
+  ],
+  "additional_repeat_ids": [
+    "MR-37",
+    "MR-42"
+  ],
+  "repetitions": 3,
+  "fixture_sha256": "7700023d4a1b2dd6802a2db56ced3efa131c6df1692b5dd45264020aaf7a2c6a"
+}

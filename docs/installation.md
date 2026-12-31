@@ -2,7 +2,7 @@
 
 Install **Devcraft Toolkit as a complete suite** using the route for your client. Native plugins/Powers include all available skills and resources from the selected revision. Crew imports the complete set through its own dashboard; CLI-only Kiro has a full-set alternative. These routes need no user-managed clone.
 
-The default-branch recipes below use the integrated remote package. [v0.1.0-preview.18 release details](releases/v0.1.0-preview.18.md) provide version-pinned source options and download verification. The earlier `v0.1.0-preview.1` is source-only and cannot serve as a native plugin source. [Historical pre-integration sources](installation/preview.md) describe earlier probes, not the current release's native acceptance.
+Default-branch recipes use the integrated remote package. Check [preview.19 source selection](releases/v0.1.0-preview.19.md#version-pinned-sources) for tag availability and local options. [Preview.18](releases/v0.1.0-preview.18.md) provides a published version with download verification. The earlier `v0.1.0-preview.1` is source-only. [Historical pre-integration sources](installation/preview.md) describe earlier probes.
 
 ## Install the complete suite
 
@@ -32,14 +32,14 @@ For updates and removal use the selected client's guide and the same installatio
 
 ## Source inventory
 
-The current source provides twenty skills. Use the [migration table](skill-naming.md#name-changes) to match each identifier to your installed revision. Preview.15 uses the previous names, including `using-devcraft-toolkit` for the entry. Preview.11 introduced `issue-builder`, now called `issue-drafter`.
+The `0.1.0-preview.19` source contains twenty-one skills and no planned entries. It adds `message-refiner` to the twenty skills in preview.18. Use the [migration table](skill-naming.md#name-changes) to match each identifier to your installed revision. Preview.15 uses the previous names, including `using-devcraft-toolkit` for the entry. Preview.11 introduced `issue-builder`, now called `issue-drafter`.
 
 Preview.10 adds `prompt-refiner`, making nineteen available skills, and corrects registered-but-unused filter handling. The prompt refiner needs only its own folder and is absent from preview.9. Default remote recipes include the complete set after integration; select preview.10 for fixed nineteen-skill sources.
 
 Version `0.1.0-preview.9` has eighteen skills, retaining `git-create-work-branch` and `git-publish-work` while adding client presentation metadata and explicit Codex skill labels. Default-branch recipes use the integrated suite; use preview.15 for its fixed twenty-skill selection and updated Git publication workflow; preview.10 retains nineteen. Preview.7 retains sixteen and lacks the two additions; preview.6 retains fourteen without hosted management/promotion; preview.5 has twelve, preview.4 eleven, preview.3 nine and preview.2 seven. Select a revision that contains the requested capabilities. Source selection and publication do not establish native activation. Historical tags and native resource evidence remain version-specific; installation does not authorize a runtime write.
 
 
-Release `0.1.0-preview.18` has twenty available skills and no planned entries. Its activity-report default save requires a demonstrated guard against concurrent hard links; on NTFS, normal native handles alone leave that save unavailable. See the [release limitations](releases/v0.1.0-preview.18.md#validation-and-save-limits). Native remote suite installation includes the complete selected revision without a new installer. Local contributor checks remain an optional [development route](installation/development.md). [Individual selections](installation/individual-skills.md) distinguish mandatory and conditional closures.
+The activity-report default save requires protection against concurrent hard links. Normal NTFS handles alone leave that save unavailable. See the [validation and save limits](releases/v0.1.0-preview.19.md#validation-and-save-limits). Native remote suite installation includes the complete selected revision without a new installer. Local contributor checks remain an optional [development route](installation/development.md). [Individual selections](installation/individual-skills.md) distinguish mandatory and conditional closures.
 
 ## Presentation across clients
 

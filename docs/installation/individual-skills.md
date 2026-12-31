@@ -6,7 +6,7 @@ Use this route only when you want selected capabilities instead of the native su
 
 The current examples use the new identifiers. For a pinned revision, see [historical sources](#historical-sources). The default branch and preview.16 use the new identifiers. For preview.15, replace each renamed skill and dependency with the previous identifier from the [migration table](../skill-naming.md#name-changes).
 
-The default remote source uses the integrated package. For a fixed version use the [release-pinned source](../releases/v0.1.0-preview.18.md#version-pinned-sources). CLI examples use Node.js >=22.20.0, npm and Skills CLI 1.7.4. Complete-folder manual copying is available in [development/reference](development.md#manual-complete-folder-copying).
+The default remote source uses the integrated package. For a fixed version use the [release-pinned source](../releases/v0.1.0-preview.19.md#version-pinned-sources). CLI examples use Node.js >=22.20.0, npm and Skills CLI 1.7.4. Complete-folder manual copying is available in [development/reference](development.md#manual-complete-folder-copying).
 
 Crew uses its [native individual/full importer](kiro-crew.md), not an assumed external installer selector. Its default user store is `~/.kiro/crew/skills/`; active-project `.kiro/skills/` requires Crew's project-skill enablement and trust. Use exact imported paths and dependencies.
 
@@ -50,9 +50,11 @@ For a tagged release, use its tree URL and read `catalog.json` at that tag. For 
 
 ## Source inventory and dependency selection
 
-This source includes twenty available skills. Always use a single revision for the selected skills and their dependencies. Preview.15 contains twenty skills under the earlier naming scheme. Preview.10 contains nineteen and excludes issue authoring.
+This source includes twenty-one available skills. Always use a single revision for the selected skills and their dependencies. Preview.15 contains twenty skills under the earlier naming scheme. Preview.10 contains nineteen and excludes issue authoring.
 
 `request-refiner` and `issue-drafter` each need only their own folder. Their original names were `prompt-refiner` in preview.10 and `issue-builder` in preview.11.
+
+`message-refiner` needs only its own folder from preview.19 or a revision containing the skill. Preview.18 and earlier lack this capability.
 
 ## Explicit dependency selection
 
@@ -65,6 +67,7 @@ This source includes twenty available skills. Always use a single revision for t
 | `task-progress-tracker` | That name only |
 | `report-writer` | That name only |
 | `request-refiner` | That name only |
+| `message-refiner` | That name only |
 | `issue-drafter` | That name only |
 | `project-validation` | That name only |
 | `git-create-branch` | `git-create-branch git-inspect-context` |
@@ -83,10 +86,10 @@ The installer does not resolve `catalog.json` dependencies. A bare entry install
 
 ## Complete skill-set fallback
 
-When the native project suite is unavailable, select all twenty skills from a source containing the new identifiers. This list targets the current source. For earlier releases use the inventory shipped with the selected tag.
+When the native project suite is unavailable, select all twenty-one skills from a revision that includes `message-refiner`. This list targets the current source. For earlier releases use the inventory shipped with the selected tag.
 
 ```powershell
-$toolkitSkills = @('devcraft-router', 'git-inspect-context', 'git-preflight-check', 'conventional-commit-writer', 'task-progress-tracker', 'report-writer', 'project-validation', 'git-analyze-changes', 'git-plan-commits', 'git-stage-changes', 'git-commit-workflow', 'git-activity-report', 'git-update-branch', 'git-push-branch', 'git-prepare-pull-request', 'git-merge-pull-request', 'git-create-branch', 'git-publication-workflow', 'request-refiner', 'issue-drafter')
+$toolkitSkills = @('devcraft-router', 'git-inspect-context', 'git-preflight-check', 'conventional-commit-writer', 'task-progress-tracker', 'report-writer', 'project-validation', 'git-analyze-changes', 'git-plan-commits', 'git-stage-changes', 'git-commit-workflow', 'git-activity-report', 'git-update-branch', 'git-push-branch', 'git-prepare-pull-request', 'git-merge-pull-request', 'git-create-branch', 'git-publication-workflow', 'request-refiner', 'message-refiner', 'issue-drafter')
 npx --yes skills@1.7.4 add "$toolkitSource" --skill $toolkitSkills --agent "$toolkitAgent" --copy
 ```
 

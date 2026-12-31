@@ -1,0 +1,36 @@
+{
+  "condition": "baseline",
+  "date": "2026-12-31",
+  "source_revision": "fec3bf9b1edda585727b9ae4990ce0037a455218",
+  "target": "message-refiner",
+  "harness": "Codex desktop, independent subagent batches",
+  "harness_version": null,
+  "model": null,
+  "fixture": "../../fixtures/messages.json",
+  "fixture_sha256": "7700023d4a1b2dd6802a2db56ced3efa131c6df1692b5dd45264020aaf7a2c6a",
+  "case_order": [
+    "MR-02",
+    "MR-03",
+    "MR-07",
+    "MR-10",
+    "MR-13",
+    "MR-14",
+    "MR-16",
+    "MR-21",
+    "MR-23",
+    "MR-40"
+  ],
+  "batches": 5,
+  "dimensions": [
+    "fidelity",
+    "clarity",
+    "concision",
+    "naturalness",
+    "audience_fit",
+    "compliance"
+  ],
+  "input_mode": "Full user-turn sequences in one JSON batch per actor",
+  "skill_supplied": false,
+  "live_activation": "not_run",
+  "turn_by_turn_isolation": "limited"
+}

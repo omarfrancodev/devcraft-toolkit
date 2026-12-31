@@ -173,6 +173,13 @@
       "requires": []
     },
     {
+      "name": "message-refiner",
+      "role": "support",
+      "status": "available",
+      "path": "skills/message-refiner",
+      "requires": []
+    },
+    {
       "name": "issue-drafter",
       "role": "support",
       "status": "available",

@@ -4,6 +4,10 @@
 
 The available skills use Markdown instructions, YAML frontmatter, relative resources, and Git commands. Their instructions prefer explicit command working directories or `git -C` and do not depend on a persistent shell. This design intent is not a compatibility claim for any untested harness.
 
+## Message refinement in preview.19
+
+On 2026-12-31 Codex CLI listed `message-refiner` both alone and alongside the other twenty source skills in temporary Windows projects. The [discovery record](../tests/skills/message_refiner/evaluations/2026-12-31-candidate/discovery.md) covers local folder detection. The [comparison with the baseline](../tests/skills/message_refiner/evaluations/2026-12-31-candidate/review.md) and [routing evaluation](../tests/integration/evaluations/2026-12-31-message-refinement/review.md) used supplied instructions in fresh Codex desktop contexts. Authenticated model activation remains unverified.
+
 ## Observed in this implementation task
 
 - Harness: Codex desktop, 2026-10-22. Fresh agent contexts evaluated behavior without the candidate skill, followed by fresh contexts manually following repository instructions for GREEN. A separate context assessed baseline results. This environment did not expose native activation of repository-local skills, so the results do not verify native skill discovery or loading.
@@ -31,7 +35,7 @@ Preview.2 automated checks: 78 tests discovered, 77 passed and one Windows symli
 
 ## Remote-first suite validation
 
-The consumer path now starts with the complete native suite from the public repository. [Individual skills](installation/individual-skills.md) are an alternative; [local/developer installation](installation/development.md) is separate. Default-source recipes use integrated metadata; [release-pinned sources](releases/v0.1.0-preview.18.md#version-pinned-sources) are separate from [historical pre-integration sources](installation/preview.md).
+The consumer path now starts with the complete native suite from the public repository. [Individual skills](installation/individual-skills.md) are an alternative; [local/developer installation](installation/development.md) is separate. Default-source recipes use integrated metadata; [release-pinned sources](releases/v0.1.0-preview.19.md#version-pinned-sources) are separate from [historical pre-integration sources](installation/preview.md).
 
 The [remote evaluation](../tests/integration/distribution/evaluations/2026-10-23-remote-suite/remote.md) fetched public reference b05a8c4367dc02e33ac9d19a8eb98e0bdb31c04e, installed the suite through Codex and Claude's actual remote marketplace flows, and compared every installed skill resource against that source. It also copied an independent formatter for Codex and the complete project fallback for Kiro through the pinned external CLI. The corrected run's 29 commands exited 0; its native outcomes remain limited.
 

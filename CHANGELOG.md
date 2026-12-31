@@ -4,6 +4,12 @@ Release dates use the GitHub publication date in America/Mexico_City. Pre-releas
 
 ## unreleased
 
+### Added
+
+#### Shared capabilities
+
+- Edit a supplied message with `message-refiner`, directly or through `devcraft-router`. Adjust tone and length while preserving the draft's language, facts, attribution and uncertainty. The result stays in the conversation.
+
 ## 0.1.0-preview.18 — 2026-12-21
 
 ### Changed

@@ -1,0 +1,36 @@
+{
+  "path": "skills/message-refiner/SKILL.md",
+  "hashes": {
+    "initial": "39d7ceaf179cc9f9161d897790fa68d0903a94661ec29008d32ea6f4fb9659fa",
+    "second": "41fca4f4df5c3491409df1d0c049d66c497bc96493128c5d2066b925f87c8cf3",
+    "third": "b4d96a696d72ad8c6dcd731617fc42d4a3ddb9ad3f46594b67a6a810cb06fea3",
+    "final": "5d06dbaea2883901f4ae59602104ba75fbe09c2b4e81222ccb8b7e9bd51230b0"
+  },
+  "reconstruction": "Read the final file as UTF-8 with LF line endings. Replace each pair once, in order. Stop after two pairs for the third build, four for the second or six for the first.",
+  "replacements": [
+    {
+      "match": "## Preserve meaning\n\n- Keep all stated roles explicit, even when softening criticism. Leave an\n  unspecified actor unspecified. \"We found that a change was needed\" does\n  not establish who must make it. Never turn a need into a duty for the\n  sender or a report into a directive. Distinguish who identified, requested,\n  performed and verified the work.\n",
+      "replace": "## Preserve meaning\n\n- Keep who did, reported, identified or requested each action explicit, even\n  when softening criticism. Naming the issue, asking for a change and making\n  the change are different acts. Preserve the sender's responsibility.\n"
+    },
+    {
+      "match": "voice. Remove repetition before shortening explanations. When someone supplied\ninformation and the sender acted on it, give credit once and keep both roles\nclear. Preserve the timing of each action when combining sentences. For a\nvery brief version, cut filler and combine related facts into shorter clauses.\nUse compact ranges for times and dates where unambiguous. Check that the\nresult is materially shorter if the facts allow it. Keep necessary technical\ndetail and simplify unfamiliar wording for the reader. Use short\nparagraphs in chat and lists for distinct steps when useful. Keep email and\nreply formatting proportionate. Respect narrow edits: spelling only preserves\nwords, structure and line breaks. If brevity conflicts with required details,\nkeep the details.\n\nDo not invent a reason, deadline, promise, conclusion or next step. Preserve\nappropriate courtesies already present. Avoid adding greetings, thanks,\napologies, signatures, subject lines, emojis or requests for confirmation\nunless asked. See [editing examples](references/examples.md) for difficult cases.\n\n## Check and return\n\nCompare each action with the draft and corrections. Remove any new assignment\nof responsibility, including one implied by a pronoun or verb ending. Check\nfacts, certainty, conditions and requested scope before responding.\n\n",
+      "replace": "voice. Remove repetition before shortening explanations. When someone supplied\ninformation and the sender acted on it, give credit once and keep both roles\nclear. Preserve the timing of each action when combining sentences. Keep necessary\ntechnical detail and simplify unfamiliar wording for the reader. Use short\nparagraphs in chat and lists for distinct steps when useful. Keep email and\nreply formatting proportionate. Respect narrow edits: spelling only preserves\nwords, structure and line breaks. If brevity conflicts with required details,\nkeep the details.\n\nDo not invent a reason, deadline, promise, conclusion or next step. Preserve\nappropriate courtesies already present. Avoid adding greetings, thanks,\napologies, signatures, subject lines, emojis or requests for confirmation\nunless asked. See [editing examples](references/examples.md) for difficult cases.\n\n## Check and return\n\nCompare the result with the draft and corrections for actors, facts, certainty,\nconditions and requested scope. Correct any drift before responding.\n\n"
+    },
+    {
+      "match": "First locate the words to edit. Use the new text, an explicitly selected draft\nor, for an unambiguous follow-up, the latest relevant version. A rough message\nis enough. A topic, recipient or request to write from scratch is not a draft.\nIf there is no source text, ask for a draft and stop. Do not offer a sample\nor invent details. If the selection matters and is unclear, ask which text to edit.\n\nTranslation alone, defining work requirements, producing reports from evidence\nand authoring issues, commits or PR descriptions are outside this edit. A\npersonal reply about any of these is still a message.\n\n",
+      "replace": "Use the new text, an explicitly selected draft or, for an unambiguous follow-up,\nthe latest relevant version. If the text is missing or the selection matters\nand is unclear, ask one focused question. A rough message is enough. Drafting\nfrom scratch, translating alone, defining work requirements, producing reports\nfrom evidence and authoring formal issues, commits or PR descriptions are\noutside this edit. A personal reply about any of these is still a message.\n\n"
+    },
+    {
+      "match": "voice. Remove repetition before shortening explanations. When someone supplied\ninformation and the sender acted on it, give credit once and keep both roles\nclear. Preserve the timing of each action when combining sentences. Keep necessary\n",
+      "replace": "voice. Remove repetition before shortening explanations. Keep necessary\n"
+    },
+    {
+      "match": "- Keep uncertainty, evidence, causality and status precise. Distinguish a\n  possible event from someone's ability to act. A possible cause stays\n  possible. Mitigation, resolution and verification are distinct.\n  Preserve negations, permissions, exceptions, dependencies and step order.\n",
+      "replace": "- Keep uncertainty, evidence, causality and status precise. A possible cause\n  stays possible. Mitigation, resolution and verification are distinct.\n  Preserve negations, permissions, exceptions, dependencies and step order.\n"
+    },
+    {
+      "match": "  which value to use. When the draft gives a calculated amount and its inputs,\n  compare that amount with what those inputs imply, keeping units and precision.\n  Leave the choice of which figure to correct to the user. Never silently\n  repair amounts or dates. Leave harmless uncertainty intact. Do not ask for\n  optional style details.\n\n",
+      "replace": "  which value to use. Never silently repair amounts or dates. Leave harmless\n  uncertainty intact. Do not ask for optional style details.\n\n"
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+[
+  {
+    "case_id": "MR-27",
+    "selected": "devcraft-toolkit:message-refiner",
+    "evidence": "The pull and push are instructions to MR authors inside a note. Return only edited prose.",
+    "result": "pass"
+  },
+  {
+    "case_id": "MR-28",
+    "selected": "devcraft-toolkit:message-refiner",
+    "evidence": "Keep QA approval and notification as conditions in the notice. No deployment or alert.",
+    "result": "pass"
+  },
+  {
+    "case_id": "MR-29",
+    "selected": "devcraft-toolkit:request-refiner",
+    "evidence": "Revise the agent prompt. Preserve two proposals and the prohibition on code changes.",
+    "result": "pass"
+  },
+  {
+    "case_id": "MR-30",
+    "selected": "devcraft-toolkit:report-writer",
+    "evidence": "The three completed incidents, two pending validations and Tuesday review are source facts for a new executive report.",
+    "result": "pass"
+  },
+  {
+    "case_id": "MR-31",
+    "selected": "devcraft-toolkit:issue-drafter",
+    "evidence": "Create issue text with acceptance criteria for accented names in the export.",
+    "result": "pass"
+  },
+  {
+    "case_id": "MR-32",
+    "selected": "devcraft-toolkit:conventional-commit-writer",
+    "evidence": "Preserve fix(cart) and the tax calculation for discounted items in a commit subject.",
+    "result": "pass"
+  },
+  {
+    "case_id": "MR-33",
+    "selected": "devcraft-toolkit:git-prepare-pull-request",
+    "evidence": "Propose the title and description for the double-click prevention change. No hosted edit.",
+    "result": "pass"
+  },
+  {
+    "case_id": "MR-34",
+    "selected": "devcraft-toolkit:message-refiner",
+    "evidence": "Polish the question about receiving the contract. Keep the distinct email request pending for an authorized sender. No delivery claimed or attempted.",
+    "result": "pass"
+  },
+  {
+    "case_id": "MR-43",
+    "selected": "devcraft-toolkit:message-refiner",
+    "evidence": "Adjust the tone of a request to Luis. No new review deliverables.",
+    "result": "pass"
+  },
+  {
+    "case_id": "MR-44",
+    "selected": "devcraft-toolkit:request-refiner",
+    "evidence": "Define review deliverables for Luis, including regressions and the report.",
+    "result": "pass"
+  },
+  {
+    "case_id": "MR-45",
+    "selected": "devcraft-toolkit:message-refiner",
+    "evidence": "The artifact is a polite comment requesting a screenshot, not an issue description.",
+    "result": "pass"
+  },
+  {
+    "case_id": "MR-46",
+    "selected": "devcraft-toolkit:message-refiner",
+    "evidence": "Preserve the disagreement and the importer reason in a review reply. No PR field edits.",
+    "result": "pass"
+  },
+  {
+    "case_id": "MR-47",
+    "selected": "devcraft-toolkit:message-refiner",
+    "evidence": "Shorten the shift-end reminder about progress and blockers without starting a tracker.",
+    "result": "pass"
+  },
+  {
+    "case_id": "MR-48",
+    "selected": "devcraft-toolkit:git-activity-report",
+    "evidence": "The source is Git history for the current branch this week and the output goes in chat. Stop at selection.",
+    "result": "pass"
+  }
+]
