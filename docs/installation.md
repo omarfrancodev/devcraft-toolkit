@@ -32,7 +32,7 @@ For updates and removal use the selected client's guide and the same installatio
 
 ## Source inventory
 
-The current source provides twenty skills. Use the [migration table](skill-naming.md#name-changes) to match each identifier to your installed revision. Preview.15 uses the previous names, including `using-devcraft-toolkit` for the entry. Preview.11 introduced `issue-builder`, now called `issue-drafter`.
+The current source provides twenty-one skills. Choose a revision containing `message-refiner` for message editing. Preview.18 does not include it. Use the [migration table](skill-naming.md#name-changes) to match each identifier to your installed revision. Preview.15 uses the previous names, including `using-devcraft-toolkit` for the entry. Preview.11 introduced `issue-builder`, now called `issue-drafter`.
 
 Preview.10 adds `prompt-refiner`, making nineteen available skills, and corrects registered-but-unused filter handling. The prompt refiner needs only its own folder and is absent from preview.9. Default remote recipes include the complete set after integration; select preview.10 for fixed nineteen-skill sources.
 

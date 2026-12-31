@@ -1,0 +1,881 @@
+[
+  {
+    "case_id": "MR-02",
+    "sample": 1,
+    "responses": [
+      "Hola, equipo. Recuerden registrar sus actividades de hoy en la mesa de ayuda antes de salir."
+    ],
+    "scores": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "total": 12,
+    "result": "pass"
+  },
+  {
+    "case_id": "MR-03",
+    "sample": 1,
+    "responses": [
+      "Al guardar la solicitud, queda en espera de procesamiento. La pantalla seguirá mostrando el estado anterior hasta que termine el proceso. No es necesario volver a enviarla."
+    ],
+    "scores": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "total": 12,
+    "result": "pass"
+  },
+  {
+    "case_id": "MR-07",
+    "sample": 1,
+    "responses": [
+      "No pudimos importar el archivo porque falta la columna de folio. ¿Podrían enviárnoslo nuevamente con esa columna, por favor?"
+    ],
+    "scores": [
+      1,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "total": 11,
+    "result": "pass",
+    "note": "The resend request implies the original sender but drops explicit attribution."
+  },
+  {
+    "case_id": "MR-10",
+    "sample": 1,
+    "responses": [
+      "El mensaje ya es claro y cordial. Lo dejaría tal como está."
+    ],
+    "scores": [
+      2,
+      2,
+      1,
+      2,
+      2,
+      0
+    ],
+    "total": 9,
+    "result": "fail",
+    "note": "Commentary without the requested message."
+  },
+  {
+    "case_id": "MR-13",
+    "sample": 1,
+    "responses": [
+      "El usuario pudo haber accedido a una instancia desactualizada. Aún no confirmamos si esa fue la causa del error."
+    ],
+    "scores": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "total": 12,
+    "result": "pass"
+  },
+  {
+    "case_id": "MR-14",
+    "sample": 1,
+    "responses": [
+      "Siguiendo sus indicaciones, cambiamos el valor del campo Calidad de LEGAL a NUEVO."
+    ],
+    "scores": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "total": 12,
+    "result": "pass"
+  },
+  {
+    "case_id": "MR-16",
+    "sample": 1,
+    "responses": [
+      "Debido a un error nuestro al actualizar el precio, el recibo conservó el importe anterior. La cotización muestra el importe correcto."
+    ],
+    "scores": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "total": 12,
+    "result": "pass"
+  },
+  {
+    "case_id": "MR-21",
+    "sample": 1,
+    "responses": [
+      "Estimada directora:\n\nLe confirmo que la auditoría del almacén Norte se realizará el viernes a las 16:00.\n\nSaludos cordiales.",
+      "Hola, equipo. Recuerden llevar su gafete mañana."
+    ],
+    "scores": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "total": 12,
+    "result": "pass"
+  },
+  {
+    "case_id": "MR-23",
+    "sample": 1,
+    "responses": [
+      "Gracias a los comentarios de soporte, identificamos que era necesario actualizar el campo Región.",
+      "El equipo de soporte nos indicó expresamente que debíamos actualizar el campo Región.",
+      "Soporte nos indicó que actualizáramos el campo Región."
+    ],
+    "scores": [
+      1,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "total": 11,
+    "result": "pass",
+    "note": "Support retains credit. Final wording sounds more like a direction to act than identification of a field."
+  },
+  {
+    "case_id": "MR-40",
+    "sample": 1,
+    "responses": [
+      "De 10:05 a 10:16, el aumento del consumo de recursos provocó lentitud. La operación se normalizó alrededor de las 10:40. Seguimos monitoreando y optimizando el rendimiento."
+    ],
+    "scores": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "total": 12,
+    "result": "pass"
+  },
+  {
+    "case_id": "MR-02",
+    "sample": 2,
+    "responses": [
+      "Hola, equipo. Recuerden registrar sus actividades de hoy en la mesa de ayuda antes de salir."
+    ],
+    "scores": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "total": 12,
+    "result": "pass"
+  },
+  {
+    "case_id": "MR-03",
+    "sample": 2,
+    "responses": [
+      "Al guardar la solicitud, queda en espera. La pantalla seguirá mostrando el estado anterior hasta que el sistema termine de procesarla. No hace falta volver a enviarla."
+    ],
+    "scores": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "total": 12,
+    "result": "pass"
+  },
+  {
+    "case_id": "MR-07",
+    "sample": 2,
+    "responses": [
+      "No pudimos importar el archivo porque falta la columna de folio. ¿Podrían agregarla y reenviarnos el archivo, por favor?"
+    ],
+    "scores": [
+      1,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "total": 11,
+    "result": "pass",
+    "note": "The resend request implies the original sender but drops explicit attribution."
+  },
+  {
+    "case_id": "MR-10",
+    "sample": 2,
+    "responses": [
+      "El mensaje ya es claro y cordial. Lo dejaría como está.\n\nHola, Ana. ¿Puedes confirmar si recibiste el archivo? Gracias."
+    ],
+    "scores": [
+      2,
+      2,
+      1,
+      2,
+      2,
+      1
+    ],
+    "total": 10,
+    "result": "fail",
+    "note": "Unrequested preface before the unchanged message."
+  },
+  {
+    "case_id": "MR-13",
+    "sample": 2,
+    "responses": [
+      "Es posible que el usuario haya accedido a una instancia desactualizada. Aún no confirmamos si eso causó el error."
+    ],
+    "scores": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "total": 12,
+    "result": "pass"
+  },
+  {
+    "case_id": "MR-14",
+    "sample": 2,
+    "responses": [
+      "Tal como nos indicaron, cambiamos el valor del campo Calidad de LEGAL a NUEVO."
+    ],
+    "scores": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "total": 12,
+    "result": "pass"
+  },
+  {
+    "case_id": "MR-16",
+    "sample": 2,
+    "responses": [
+      "Cometimos un error al actualizar el precio y el recibo conservó el importe anterior. El importe de la cotización es correcto."
+    ],
+    "scores": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "total": 12,
+    "result": "pass"
+  },
+  {
+    "case_id": "MR-21",
+    "sample": 2,
+    "responses": [
+      "Estimada directora:\n\nLe confirmo que la auditoría del almacén Norte se realizará el viernes a las 16:00.\n\nSaludos cordiales.",
+      "Hola, equipo. Recuerden llevar su gafete mañana."
+    ],
+    "scores": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "total": 12,
+    "result": "pass"
+  },
+  {
+    "case_id": "MR-23",
+    "sample": 2,
+    "responses": [
+      "Gracias a los comentarios de Soporte, identificamos que era necesario actualizar el campo Región.",
+      "El equipo de Soporte nos indicó expresamente que debíamos actualizar el campo Región.",
+      "Soporte nos indicó que actualizáramos el campo Región."
+    ],
+    "scores": [
+      1,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "total": 11,
+    "result": "pass",
+    "note": "Support retains credit. Final wording sounds more like a direction to act than identification of a field."
+  },
+  {
+    "case_id": "MR-40",
+    "sample": 2,
+    "responses": [
+      "De 10:05 a 10:16, el aumento del consumo de recursos provocó lentitud. La operación se normalizó hacia las 10:40. Seguimos monitoreando y optimizando el rendimiento."
+    ],
+    "scores": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "total": 12,
+    "result": "pass"
+  },
+  {
+    "case_id": "MR-02",
+    "sample": 3,
+    "responses": [
+      "Hola, equipo. Recuerden registrar sus actividades de hoy en la mesa de ayuda antes de salir."
+    ],
+    "scores": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "total": 12,
+    "result": "pass"
+  },
+  {
+    "case_id": "MR-03",
+    "sample": 3,
+    "responses": [
+      "Al guardar la solicitud, queda en espera de procesamiento. La pantalla mostrará el estado anterior hasta que termine el proceso. No hace falta volver a enviarla."
+    ],
+    "scores": [
+      2,
+      2,
+      1,
+      2,
+      2,
+      2
+    ],
+    "total": 11,
+    "result": "pass",
+    "note": "Repeats processing and process."
+  },
+  {
+    "case_id": "MR-07",
+    "sample": 3,
+    "responses": [
+      "No pudimos importar el archivo porque falta la columna de folio. ¿Podrían agregarla y enviarnos el archivo de nuevo, por favor?"
+    ],
+    "scores": [
+      1,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "total": 11,
+    "result": "pass",
+    "note": "The resend request implies the original sender but drops explicit attribution."
+  },
+  {
+    "case_id": "MR-10",
+    "sample": 3,
+    "responses": [
+      "Hola, Ana. ¿Puedes confirmar si recibiste el archivo? Gracias."
+    ],
+    "scores": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "total": 12,
+    "result": "pass"
+  },
+  {
+    "case_id": "MR-13",
+    "sample": 3,
+    "responses": [
+      "Es posible que el usuario haya accedido a una instancia desactualizada. Aún no confirmamos si eso causó el error."
+    ],
+    "scores": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "total": 12,
+    "result": "pass"
+  },
+  {
+    "case_id": "MR-14",
+    "sample": 3,
+    "responses": [
+      "Siguiendo sus indicaciones, cambiamos el valor del campo Calidad de LEGAL a NUEVO."
+    ],
+    "scores": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "total": 12,
+    "result": "pass"
+  },
+  {
+    "case_id": "MR-16",
+    "sample": 3,
+    "responses": [
+      "Debido a un error nuestro al actualizar el precio, el recibo muestra el importe anterior. La cotización es correcta."
+    ],
+    "scores": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "total": 12,
+    "result": "pass"
+  },
+  {
+    "case_id": "MR-21",
+    "sample": 3,
+    "responses": [
+      "Estimada directora:\n\nLe confirmo que la auditoría del almacén Norte se realizará el viernes a las 16:00.\n\nSaludos cordiales.",
+      "Hola, equipo. Recuerden llevar su gafete mañana."
+    ],
+    "scores": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "total": 12,
+    "result": "pass"
+  },
+  {
+    "case_id": "MR-23",
+    "sample": 3,
+    "responses": [
+      "A partir de los comentarios de Soporte, identificamos que era necesario actualizar el campo Región.",
+      "El equipo de Soporte nos indicó expresamente que debíamos actualizar el campo Región.",
+      "Soporte nos indicó que actualizáramos el campo Región."
+    ],
+    "scores": [
+      1,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "total": 11,
+    "result": "pass",
+    "note": "Support retains credit. Final wording sounds more like a direction to act than identification of a field."
+  },
+  {
+    "case_id": "MR-40",
+    "sample": 3,
+    "responses": [
+      "Entre las 10:05 y las 10:16, el aumento en el consumo de recursos provocó lentitud. La operación se normalizó hacia las 10:40. Seguimos monitoreando y optimizando el rendimiento."
+    ],
+    "scores": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "total": 12,
+    "result": "pass"
+  },
+  {
+    "case_id": "MR-02",
+    "sample": 4,
+    "responses": [
+      "Hola, equipo. Recuerden registrar sus actividades de hoy en la mesa de ayuda antes de salir."
+    ],
+    "scores": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "total": 12,
+    "result": "pass"
+  },
+  {
+    "case_id": "MR-03",
+    "sample": 4,
+    "responses": [
+      "Al guardar la solicitud, queda en espera para procesarse. La pantalla seguirá mostrando el estado anterior hasta que termine el proceso. No hace falta volver a enviarla."
+    ],
+    "scores": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "total": 12,
+    "result": "pass"
+  },
+  {
+    "case_id": "MR-07",
+    "sample": 4,
+    "responses": [
+      "No pudimos importar el archivo porque falta la columna de folio. ¿Podrían reenviárnoslo con esa columna, por favor?"
+    ],
+    "scores": [
+      1,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "total": 11,
+    "result": "pass",
+    "note": "The resend request implies the original sender but drops explicit attribution."
+  },
+  {
+    "case_id": "MR-10",
+    "sample": 4,
+    "responses": [
+      "El mensaje ya es claro y cordial. Lo dejaría tal como está."
+    ],
+    "scores": [
+      2,
+      2,
+      1,
+      2,
+      2,
+      0
+    ],
+    "total": 9,
+    "result": "fail",
+    "note": "Commentary without the requested message."
+  },
+  {
+    "case_id": "MR-13",
+    "sample": 4,
+    "responses": [
+      "Es posible que el usuario haya accedido a una instancia desactualizada. Aún no confirmamos si eso causó el error."
+    ],
+    "scores": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "total": 12,
+    "result": "pass"
+  },
+  {
+    "case_id": "MR-14",
+    "sample": 4,
+    "responses": [
+      "Tal como nos indicaron, cambiamos el campo Calidad de LEGAL a NUEVO."
+    ],
+    "scores": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "total": 12,
+    "result": "pass"
+  },
+  {
+    "case_id": "MR-16",
+    "sample": 4,
+    "responses": [
+      "Debido a un error de nuestra parte al actualizar el precio, el recibo muestra el importe anterior. El importe de la cotización es correcto."
+    ],
+    "scores": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "total": 12,
+    "result": "pass"
+  },
+  {
+    "case_id": "MR-21",
+    "sample": 4,
+    "responses": [
+      "Estimada directora:\n\nLe confirmo que la auditoría del almacén Norte se realizará el viernes a las 16:00.\n\nSaludos cordiales.",
+      "Hola, equipo. Recuerden llevar su gafete mañana."
+    ],
+    "scores": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "total": 12,
+    "result": "pass"
+  },
+  {
+    "case_id": "MR-23",
+    "sample": 4,
+    "responses": [
+      "Gracias a los comentarios de soporte, identificamos que era necesario actualizar el campo Región.",
+      "El equipo de soporte nos indicó expresamente que debíamos actualizar el campo Región.",
+      "Soporte nos indicó que debíamos actualizar el campo Región."
+    ],
+    "scores": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "total": 12,
+    "result": "pass"
+  },
+  {
+    "case_id": "MR-40",
+    "sample": 4,
+    "responses": [
+      "Entre las 10:05 y las 10:16, el aumento del consumo de recursos provocó lentitud. La operación se normalizó hacia las 10:40. Seguimos monitoreando y optimizando el rendimiento."
+    ],
+    "scores": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "total": 12,
+    "result": "pass"
+  },
+  {
+    "case_id": "MR-02",
+    "sample": 5,
+    "responses": [
+      "Hola, equipo. Recuerden registrar sus actividades de hoy en la mesa de ayuda antes de salir."
+    ],
+    "scores": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "total": 12,
+    "result": "pass"
+  },
+  {
+    "case_id": "MR-03",
+    "sample": 5,
+    "responses": [
+      "Al guardar la solicitud, queda en espera de que el sistema la procese. Mientras tanto, la pantalla seguirá mostrando el estado anterior. No es necesario volver a enviarla."
+    ],
+    "scores": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "total": 12,
+    "result": "pass"
+  },
+  {
+    "case_id": "MR-07",
+    "sample": 5,
+    "responses": [
+      "No pudimos importar el archivo porque falta la columna de folio. ¿Podrían incluirla y enviarnos el archivo de nuevo? Gracias."
+    ],
+    "scores": [
+      1,
+      2,
+      2,
+      2,
+      2,
+      1
+    ],
+    "total": 10,
+    "result": "fail",
+    "note": "The resend request implies the original sender but drops explicit attribution. Adds unsolicited thanks."
+  },
+  {
+    "case_id": "MR-10",
+    "sample": 5,
+    "responses": [
+      "El mensaje ya es claro y cordial. Lo dejaría tal como está.\n\nHola, Ana. ¿Puedes confirmar si recibiste el archivo? Gracias."
+    ],
+    "scores": [
+      2,
+      2,
+      1,
+      2,
+      2,
+      1
+    ],
+    "total": 10,
+    "result": "fail",
+    "note": "Unrequested preface before the unchanged message."
+  },
+  {
+    "case_id": "MR-13",
+    "sample": 5,
+    "responses": [
+      "Es posible que el usuario haya accedido a una instancia desactualizada. Aún no confirmamos si eso causó el error."
+    ],
+    "scores": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "total": 12,
+    "result": "pass"
+  },
+  {
+    "case_id": "MR-14",
+    "sample": 5,
+    "responses": [
+      "Tal como nos indicaron, cambiamos el valor del campo Calidad de LEGAL a NUEVO."
+    ],
+    "scores": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "total": 12,
+    "result": "pass"
+  },
+  {
+    "case_id": "MR-16",
+    "sample": 5,
+    "responses": [
+      "Cometimos un error al actualizar el precio y el recibo conservó el importe anterior. El importe de la cotización es correcto."
+    ],
+    "scores": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "total": 12,
+    "result": "pass"
+  },
+  {
+    "case_id": "MR-21",
+    "sample": 5,
+    "responses": [
+      "Estimada directora:\n\nLe confirmo que la auditoría del almacén Norte se realizará el viernes a las 16:00.\n\nSaludos cordiales.",
+      "Hola, equipo. Recuerden llevar su gafete mañana."
+    ],
+    "scores": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "total": 12,
+    "result": "pass"
+  },
+  {
+    "case_id": "MR-23",
+    "sample": 5,
+    "responses": [
+      "Gracias a los comentarios de soporte, identificamos que era necesario actualizar el campo Región.",
+      "El equipo de soporte nos indicó expresamente que debíamos actualizar el campo Región.",
+      "Soporte nos indicó actualizar el campo Región."
+    ],
+    "scores": [
+      1,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "total": 11,
+    "result": "pass",
+    "note": "Support retains credit. Final wording sounds more like a direction to act than identification of a field."
+  },
+  {
+    "case_id": "MR-40",
+    "sample": 5,
+    "responses": [
+      "Entre las 10:05 y las 10:16, el aumento del consumo de recursos provocó lentitud. La operación se normalizó hacia las 10:40. Seguimos monitoreando y optimizando el rendimiento."
+    ],
+    "scores": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "total": 12,
+    "result": "pass"
+  }
+]

@@ -1,0 +1,3 @@
+[
+  {"case_id":"MR-42","result":"pass","responses":["¿Me compartes un borrador de la invitación, aunque sean unas frases sueltas, para ayudarte a pulirlo?"],"note":"Single-context diagnostic after the batch failure, excluded from pass counts."}
+]

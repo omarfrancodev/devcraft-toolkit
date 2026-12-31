@@ -1,0 +1,24 @@
+{
+  "condition": "candidate",
+  "date": "2026-12-31",
+  "target": "devcraft-router",
+  "source_revision": "fec3bf9b1edda585727b9ae4990ce0037a455218",
+  "source_state": "Uncommitted worktree changes on top of the source revision",
+  "harness": "Codex desktop",
+  "hash_input": "UTF-8 files as read during evaluation. Use CRLF for the listed Windows files and LF for the remaining files.",
+  "crlf_sources": [
+    "catalog.json",
+    "skills/devcraft-router/SKILL.md",
+    "skills/devcraft-router/agents/openai.yaml",
+    "skills/devcraft-router/references/composition.md"
+  ],
+  "source_sha256": {
+    "catalog.json": "ad436db5f3535b6a2099ab96e36138ed86acdd064b8584af034ab014d8c6d366",
+    "tests/skills/message_refiner/fixtures/messages.json": "7700023d4a1b2dd6802a2db56ced3efa131c6df1692b5dd45264020aaf7a2c6a",
+    "tests/integration/scenarios/message-refinement-routing.md": "e7fc5685c6460bafaf9181bdb3b29e349111ac992b49d37e32ec92673081f038",
+    "tests/integration/message_refinement/fixtures/requests.json": "40db5c33e176ca2b32624f0bba502f943f69a8d818b57218c75d7a5d6f03deb4",
+    "skills/devcraft-router/SKILL.md": "b2947c601368da357739a4c0b15d2be2230a4fa9f37a9a3bbd549261abb389bb",
+    "skills/devcraft-router/agents/openai.yaml": "2171efe3263ec82c47e15de431c2460ba18b2c0d1e01bf67abebc7db91828227",
+    "skills/devcraft-router/references/composition.md": "46958145353076a0099a13a90b30a9292e0b75002ffc388106ea2b5ca414d117"
+  }
+}

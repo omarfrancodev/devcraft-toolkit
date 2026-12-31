@@ -4,9 +4,11 @@
 
 See the [skill naming guide](skill-naming.md) for the current identifiers. Historical milestones use the names shipped with each release.
 
-Current source contains twenty available capabilities and zero planned names, recorded in the [approved inventory](capability-inventory.md). Work-branch creation and full publication coordination are delivered in preview.8. Published preview.7 retains sixteen available/one planned across its historical seventeen names; preview.6 retains fourteen, preview.5 twelve, preview.4 eleven and preview.3 nine. Every capability retains its explicit operation/authorization contract; optional entry routes add no hard dependency.
+Current source contains twenty-one available capabilities and zero planned names, recorded in the [approved inventory](capability-inventory.md). Work-branch creation and full publication coordination are delivered in preview.8. Published preview.7 retains sixteen available/one planned across its historical seventeen names; preview.6 retains fourteen, preview.5 twelve, preview.4 eleven and preview.3 nine. Every capability retains its explicit operation/authorization contract; optional entry routes add no hard dependency.
 
 ## Shared capabilities
+
+The current source adds `message-refiner` as an optional, standalone editor for supplied correspondence. Its [individual scenarios](../tests/skills/message_refiner/scenarios/refinement.md) and [routing checks](../tests/integration/scenarios/message-refinement-routing.md) cover fidelity, revisions and the boundary between editing and execution.
 
 The shared-capability sequence delivered progress control, evidence-based natural-language reporting, and project validation discovery. Each capability has an independent contract and tests grouped by its canonical skill owner. Conventional Commit formatting is available and is not a runtime dependency of the other shared capabilities.
 

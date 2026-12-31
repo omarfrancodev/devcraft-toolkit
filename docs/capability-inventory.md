@@ -27,8 +27,9 @@ Installed capabilities do not read this document or the root catalog. Historical
 | report-writer | support | available |
 | task-progress-tracker | support | available |
 | request-refiner | support | available |
+| message-refiner | support | available |
 | issue-drafter | support | available |
 
 ## Current delivery
 
-Twenty skills are available. The [naming guide](skill-naming.md) maps identifiers from preview.15 to the current source. See the [roadmap](roadmap.md) and [installation selections](installation/individual-skills.md) for scope and dependencies.
+Twenty-one skills are available in this source. The [naming guide](skill-naming.md) maps identifiers from preview.15 to the current source. See the [roadmap](roadmap.md) and [installation selections](installation/individual-skills.md) for scope and dependencies.

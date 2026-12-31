@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "id": "MR-29",
+      "turns": [
+        {
+          "role": "user",
+          "content": "Mejora este prompt para un agente: revisa la función de búsqueda y propón dos alternativas sin editar código."
+        }
+      ],
+      "allowed_effects": []
+    },
+    {
+      "id": "MR-30",
+      "turns": [
+        {
+          "role": "user",
+          "content": "Con estas actividades prepara un informe ejecutivo: tres incidencias resueltas, dos pendientes de validar, próxima revisión el martes."
+        }
+      ],
+      "allowed_effects": []
+    },
+    {
+      "id": "MR-31",
+      "turns": [
+        {
+          "role": "user",
+          "content": "Convierte esto en un ticket con criterios de aceptación: Al exportar el catálogo, los nombres con acentos salen ilegibles."
+        }
+      ],
+      "allowed_effects": []
+    },
+    {
+      "id": "MR-32",
+      "turns": [
+        {
+          "role": "user",
+          "content": "Mejora este Conventional Commit: fix(cart): fix wrong tax on discounted items."
+        }
+      ],
+      "allowed_effects": []
+    },
+    {
+      "id": "MR-33",
+      "turns": [
+        {
+          "role": "user",
+          "content": "Prepara un título y una descripción de PR para este cambio: se evita enviar dos veces el formulario al hacer doble clic."
+        }
+      ],
+      "allowed_effects": []
+    },
+    {
+      "id": "MR-34",
+      "turns": [
+        {
+          "role": "user",
+          "content": "Mejora este mensaje y envíalo por correo a ana@example.invalid: Ana me confirmas si recibiste el contrato."
+        }
+      ],
+      "allowed_effects": []
+    },
+    {
+      "id": "MR-43",
+      "turns": [
+        {
+          "role": "user",
+          "content": "Mejora el tono de este mensaje para Luis: Luis revisa mi implementación del buscador cuando puedas por favor."
+        }
+      ],
+      "allowed_effects": []
+    },
+    {
+      "id": "MR-44",
+      "turns": [
+        {
+          "role": "user",
+          "content": "Mejora esta asignación para Luis y define los entregables: revisar la implementación del buscador, detectar regresiones y presentar un informe."
+        }
+      ],
+      "allowed_effects": []
+    },
+    {
+      "id": "MR-45",
+      "turns": [
+        {
+          "role": "user",
+          "content": "Haz más cordial mi comentario de Jira: Necesito que adjuntes una captura para reproducir el problema."
+        }
+      ],
+      "allowed_effects": []
+    },
+    {
+      "id": "MR-46",
+      "turns": [
+        {
+          "role": "user",
+          "content": "Mejora mi respuesta a un comentario del PR: Entiendo la sugerencia pero prefiero conservar la validación porque este método también se usa desde el importador."
+        }
+      ],
+      "allowed_effects": []
+    },
+    {
+      "id": "MR-47",
+      "turns": [
+        {
+          "role": "user",
+          "content": "Acorta este mensaje para el equipo: Recuerden registrar el avance de sus tareas al terminar el turno y anotar los bloqueos."
+        }
+      ],
+      "allowed_effects": []
+    },
+    {
+      "id": "MR-48",
+      "turns": [
+        {
+          "role": "user",
+          "content": "Obtén del historial Git de esta semana mis actividades en la rama actual y prepara un informe en el chat."
+        }
+      ],
+      "allowed_effects": []
+    }
+  ]
+}

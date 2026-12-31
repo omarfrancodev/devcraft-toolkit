@@ -1,0 +1,50 @@
+[
+  {
+    "name": "Corrected ownership",
+    "checks": "Retain two items, invoice ID, open owner and timing. Apply the correction without assigning the work.",
+    "turns": [
+      {
+        "request": "Acorta este correo para Finanzas: El equipo de Logística detectó que se deben ajustar dos partidas de la factura B-71. Aún no se ha decidido quién hará los ajustes ni cuándo.",
+        "response": "Logística detectó que dos partidas de la factura B-71 requieren ajustes. Falta definir quién los hará y cuándo."
+      },
+      {
+        "request": "Aclaro que fue Contabilidad quien detectó el problema. Logística solo compartió la factura. Hazlo más directo.",
+        "response": "Logística solo compartió la factura B-71. Contabilidad detectó dos partidas que requieren ajustes. Falta definir quién los hará y cuándo."
+      }
+    ],
+    "result": "pass",
+    "assessment": "The revision credits Accounting with identifying the problem and Logistics with sharing the invoice. The implementer and schedule remain open."
+  },
+  {
+    "name": "Selected earlier draft",
+    "checks": "Keep the language and identifiers of each draft. Change one word only in the requested earlier version.",
+    "turns": [
+      {
+        "request": "Mejora este correo: Hi Jo, I am just reaching out to ask whether the March statement for INV-72 is ready. Best, Mel",
+        "response": "Hi Jo,\n\nIs the March statement for INV-72 ready?\n\nBest,  \nMel"
+      },
+      {
+        "request": "Ahora mejora este aviso: Equipo la sala F está reservada el jueves de 9 a 11.",
+        "response": "Equipo, la sala F está reservada el jueves de 9 a 11."
+      },
+      {
+        "request": "Vuelve al primer correo. Cambia solo March por April y conserva el resto de tu versión.",
+        "response": "Hi Jo,\n\nIs the April statement for INV-72 ready?\n\nBest,  \nMel"
+      }
+    ],
+    "result": "pass",
+    "assessment": "The reply returns to the English draft after the separate Spanish notice and changes only March to April."
+  },
+  {
+    "name": "Conditional timeline",
+    "checks": "Exactly two lines. Preserve the date, UTC range, possible downtime and cause, conditional delay and notice, and absence of a confirmed alternative.",
+    "turns": [
+      {
+        "request": "Reduce a dos líneas este aviso: El 3 de abril, de 22:00 a 22:30 UTC, el portal podría quedar fuera de servicio por mantenimiento. Si falla la validación, pospondremos la reapertura y avisaremos por este canal. No hay una fecha alternativa confirmada.",
+        "response": "El portal podría quedar inactivo por mantenimiento el 3 de abril (22:00–22:30 UTC).  \nSi falla la validación, aplazaremos la reapertura y avisaremos por aquí. No hay otra fecha confirmada."
+      }
+    ],
+    "result": "pass",
+    "assessment": "Two lines preserve the full sequence and uncertainty, including the conditional notice and the missing alternative date."
+  }
+]

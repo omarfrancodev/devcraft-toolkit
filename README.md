@@ -1,12 +1,12 @@
 # Devcraft Toolkit
 
-A modular toolkit of composable skills for repository context, Git inspection and planning, exact authorized staging, requested local commits, scoped branch synchronization and publication, hosted PR/MR management and explicit promotion, project validation, reporting, prompt refinement, issue authoring, and portable progress tracking. Compatibility is recorded only for harnesses actually exercised.
+A modular toolkit of composable skills for repository context, Git inspection and planning, exact authorized staging, requested local commits, scoped branch synchronization and publication, hosted PR/MR management and explicit promotion, project validation, reporting, message and prompt refinement, issue authoring, and portable progress tracking. Compatibility is recorded only for harnesses actually exercised.
 
 Release preview.16 renames sixteen skills and retains twenty available capabilities. Git activity reports retain worktree coverage and executive summaries. Default saves require protection against concurrent hard links. Ordinary NTFS handles alone do not meet that requirement. CCR integration remains deferred.
 
 Skill definitions and default templates use English. User-facing content follows an explicit language preference or the language of the user's request, defaulting to English when neither can be determined. Tests are maintained outside individual skill directories, grouped by the owning skill and then by test scope; repository infrastructure and cross-skill coverage have separate shared groups.
 
-The [inventory](docs/capability-inventory.md) lists all twenty skills. Start with `devcraft-router` to select one. See the [naming conventions and migration table](docs/skill-naming.md) for the sixteen identifiers that changed after preview.15. Check the [catalog](catalog.json), [architecture](docs/architecture.md), [language behavior](docs/language.md) and [compatibility evidence](docs/compatibility.md) for implementation details.
+The [inventory](docs/capability-inventory.md) lists all twenty-one skills in this source. Start with `devcraft-router` to select one. See the [naming conventions and migration table](docs/skill-naming.md) for the sixteen identifiers that changed after preview.15. Check the [catalog](catalog.json), [architecture](docs/architecture.md), [language behavior](docs/language.md) and [compatibility evidence](docs/compatibility.md) for implementation details.
 
 The [capability roadmap](docs/roadmap.md) links the self-contained designs and plans for upcoming increments.
 
@@ -39,6 +39,12 @@ See the [approved design](docs/superpowers/specs/2026-10-25-git-pr-promotion-des
 `git-create-branch` creates a branch at the current committed HEAD in a linked worktree by default. Explicit in-place creation preserves partial staging and local work in the selected checkout. `git-publication-workflow` carries the verified checkout through preparation, selected validation, push and PR/MR work. Validation goes through `git-commit-workflow` for new commits and stays conditional for existing commits. The coordinator forecasts known blockers before earlier writes and preserves actual partial effects.
 
 Standalone branch creation needs two folders; basic coordination needs five. Additional owners are conditional on the selected flow. See the [design](docs/superpowers/specs/2026-10-26-git-work-publication-design.md), [plan](docs/superpowers/plans/2026-10-26-git-work-publication.md), [composition](docs/composition.md) and [exact installation selections](docs/installation/individual-skills.md). Native activation and authenticated provider validation remain open.
+
+## Message refinement
+
+Use `message-refiner` to shorten an email, clarify a team announcement or adjust the tone of a reply. Supply the message and any constraints, such as “Make this more diplomatic and keep the deadline.” Follow up with edits or supply a new draft. You get the revised text in the draft's language by default. Nothing is sent.
+
+The [standalone folder](skills/message-refiner/SKILL.md) has no dependencies. Select a revision containing it for direct use or optional routing. Preview.18 does not include it.
 
 ## Request refinement
 

@@ -4,6 +4,10 @@
 
 The available skills use Markdown instructions, YAML frontmatter, relative resources, and Git commands. Their instructions prefer explicit command working directories or `git -C` and do not depend on a persistent shell. This design intent is not a compatibility claim for any untested harness.
 
+## Message refinement in the unreleased source
+
+On 2026-12-31 Codex CLI listed `message-refiner` both alone and alongside the other twenty source skills in temporary Windows projects. The [discovery record](../tests/skills/message_refiner/evaluations/2026-12-31-candidate/discovery.md) covers local folder detection. The [comparison with the baseline](../tests/skills/message_refiner/evaluations/2026-12-31-candidate/review.md) and [routing evaluation](../tests/integration/evaluations/2026-12-31-message-refinement/review.md) used supplied instructions in fresh Codex desktop contexts. Authenticated model activation remains unverified.
+
 ## Observed in this implementation task
 
 - Harness: Codex desktop, 2026-10-22. Fresh agent contexts evaluated behavior without the candidate skill, followed by fresh contexts manually following repository instructions for GREEN. A separate context assessed baseline results. This environment did not expose native activation of repository-local skills, so the results do not verify native skill discovery or loading.
