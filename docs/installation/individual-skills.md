@@ -6,7 +6,7 @@ Use this route only when you want selected capabilities instead of the native su
 
 The current examples use the new identifiers. For a pinned revision, see [historical sources](#historical-sources). The default branch and preview.16 use the new identifiers. For preview.15, replace each renamed skill and dependency with the previous identifier from the [migration table](../skill-naming.md#name-changes).
 
-The default remote source uses the integrated package. For a fixed version use the [release-pinned source](../releases/v0.1.0-preview.18.md#version-pinned-sources). CLI examples use Node.js >=22.20.0, npm and Skills CLI 1.7.4. Complete-folder manual copying is available in [development/reference](development.md#manual-complete-folder-copying).
+The default remote source uses the integrated package. For a fixed version use the [release-pinned source](../releases/v0.1.0-preview.19.md#version-pinned-sources). CLI examples use Node.js >=22.20.0, npm and Skills CLI 1.7.4. Complete-folder manual copying is available in [development/reference](development.md#manual-complete-folder-copying).
 
 Crew uses its [native individual/full importer](kiro-crew.md), not an assumed external installer selector. Its default user store is `~/.kiro/crew/skills/`; active-project `.kiro/skills/` requires Crew's project-skill enablement and trust. Use exact imported paths and dependencies.
 
@@ -54,7 +54,7 @@ This source includes twenty-one available skills. Always use a single revision f
 
 `request-refiner` and `issue-drafter` each need only their own folder. Their original names were `prompt-refiner` in preview.10 and `issue-builder` in preview.11.
 
-`message-refiner` needs only its own folder. Select a revision that includes it. Preview.18 and earlier lack this capability.
+`message-refiner` needs only its own folder from preview.19 or a revision containing the skill. Preview.18 and earlier lack this capability.
 
 ## Explicit dependency selection
 
