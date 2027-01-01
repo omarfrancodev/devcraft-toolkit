@@ -4,6 +4,8 @@ Release dates use the GitHub publication date in America/Mexico_City. Pre-releas
 
 ## unreleased
 
+## 0.1.0-preview.19 — 2026-12-31
+
 ### Added
 
 #### Shared capabilities
