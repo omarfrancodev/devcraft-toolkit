@@ -6,7 +6,7 @@ Skills are independently usable unless their catalog entry declares a dependency
 
 The repository validator and tests are development tools. Installed skills do not depend on them at runtime. Repository tests are grouped under `tests/repository/`, `tests/skills/<normalized-skill-name>/`, or shared integration/support areas when they cover multiple named skills.
 
-The [approved inventory](capability-inventory.md) and catalog contain twenty available skills. Validation checks that the names match exactly and are unique. The [naming guide](skill-naming.md) defines canonical identifiers.
+The [approved inventory](capability-inventory.md) and catalog contain 21 available skills. Validation checks that the names match exactly and are unique. The [naming guide](skill-naming.md) defines canonical identifiers.
 
 `plugin.json` is the portable manifest. `.claude-plugin/plugin.json` mirrors its common identity and adds Claude-specific presentation fields. Both marketplace adapters point to the repository root and use the same `skills/` tree. The offline distribution validator checks this package contract and reuses repository inventory validation.
 
@@ -71,6 +71,16 @@ missing/foreign capabilities do not trigger preflight, imitation or installation
 No runtime template loader, root documentation, new interpreter or persistent
 state is introduced. Behavioral replays and standalone package-copy controls
 remain separate from native activation evidence.
+
+## Message refinement
+
+`message-refiner` edits a supplied message or a selected earlier version.
+It returns copyable text or one clarification. It carries explicit conversation
+preferences across drafts while keeping each draft's facts and audience separate.
+The optional router path distinguishes editing correspondence from defining work
+or compiling evidence. The complete folder needs no tools, other skills or state
+outside the conversation. Sending a message requires separate authorization and
+a delivery capability.
 
 ## Text-only issue authoring
 

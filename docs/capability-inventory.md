@@ -27,6 +27,7 @@ Installed capabilities do not read this document or the root catalog. Historical
 | report-writer | support | available |
 | task-progress-tracker | support | available |
 | request-refiner | support | available |
+| message-refiner | support | available |
 | issue-drafter | support | available |
 
 ## Current delivery

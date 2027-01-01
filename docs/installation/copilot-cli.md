@@ -2,9 +2,9 @@
 
 ## Install the complete remote suite
 
-Use the existing marketplace; no separate Copilot package is needed. The normal
-source uses the integrated package. [Release details](../installation.md#choose-a-source)
-describe a version-pinned marketplace source.
+These commands install from the default branch through the shared marketplace.
+To pin a release, use the [marketplace source for that version](../installation.md#choose-a-source)
+in the first command.
 
 ```sh
 copilot plugin marketplace add omarfrancodev/devcraft-toolkit

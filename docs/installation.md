@@ -4,8 +4,10 @@ Choose the complete suite for your client, or install [individual skills](instal
 
 ## Choose a source
 
-- **Published release.** Choose a tag from [GitHub Releases](https://github.com/omarfrancodev/devcraft-toolkit/releases) and follow that release's source instructions. Use its tag when your client supports pinning. See the [v1.0.0 release notes](releases/v1.0.0.md) for its source selections and publication status.
+- **Published preview.** [Preview.19](releases/v0.1.0-preview.19.md#version-pinned-sources) offers 21 skills and introduces `message-refiner`. Select `v0.1.0-preview.19` where your client supports pinning. For an earlier version, use the matching [GitHub release](https://github.com/omarfrancodev/devcraft-toolkit/releases) and its installation instructions.
 - **Default branch.** The unpinned examples in the client guides use the current repository source and can pick up later changes. For selective installation, use the names and dependencies from the same revision. See the [name migration guide](skill-naming.md#name-changes) when updating saved identifiers.
+
+The [v1.0.0 release notes](releases/v1.0.0.md) are a draft. The stable tag and downloads are pending.
 
 ## Install the complete suite
 

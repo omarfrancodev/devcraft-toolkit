@@ -28,7 +28,9 @@ For local selective testing, the optional Skills CLI accepts the same `$toolkitS
 
 Choose the full dependency closure from the individual guide. Copy each selected `skills/<skill-name>/` folder to its documented project/user root, including every `references/` and `assets/` resource. Stop on collisions until replacement is explicitly authorized; preserve unrelated directories. Installed skills do not require the catalog, root docs, scripts or tests.
 
-For a source-only ZIP, download the archive and SHA256SUMS.txt from the [release page](https://github.com/omarfrancodev/devcraft-toolkit/releases), verify the checksum and extract it before copying. Use the extracted folders as your source for manual copying.
+For example, to edit messages directly, copy `skills/message-refiner/` with `SKILL.md`, `agents/openai.yaml` and `references/examples.md`. To test routing as well, add `devcraft-router` and its [required dependencies](individual-skills.md#explicit-dependency-selection) from the same revision.
+
+For a ZIP installation, download the archive and `SHA256SUMS.txt` from the same release. [Preview.19 downloads](../releases/v0.1.0-preview.19.md#downloads-and-integrity) include `message-refiner`. Verify the archive against the checksum before extracting it and copying the selected folders.
 
 ## Developer validation
 

@@ -10,7 +10,15 @@ See the draft [v1.0.0 release notes](docs/releases/v1.0.0.md).
 
 #### Documentation
 
-- Document installation, upgrade paths and client compatibility for the current toolkit. Retain preview evidence and designs in their historical records.
+- Bring installation, upgrade and compatibility guidance together for all 21 skills. Keep earlier names, installation examples and validation results in the historical guides.
+
+## 0.1.0-preview.19 — 2026-12-31
+
+### Added
+
+#### Shared capabilities
+
+- Edit a supplied message with `message-refiner`, directly or through `devcraft-router`. Adjust tone and length while preserving the draft's language, facts, attribution and uncertainty. The result stays in the conversation.
 
 ## 0.1.0-preview.18 — 2026-12-21
 

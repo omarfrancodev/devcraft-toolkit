@@ -2,7 +2,7 @@
 
 ## Install the complete remote suite
 
-The default-source recipe uses the integrated package; [release details](../installation.md#choose-a-source) describe version-pinned installation. Run in the installed Codex CLI:
+These Codex CLI commands install from the default branch. To pin a release, use the [marketplace source for that version](../installation.md#choose-a-source) in the first command.
 
 ```sh
 codex plugin marketplace add omarfrancodev/devcraft-toolkit

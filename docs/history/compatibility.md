@@ -1,6 +1,6 @@
 # Historical compatibility and validation evidence
 
-This record preserves evidence gathered during the previews through the preparation of 0.1.0-preview.18. See [current compatibility](../compatibility.md) for client status and operating limits.
+This record covers the previews through [0.1.0-preview.19](../releases/v0.1.0-preview.19.md). See [current compatibility](../compatibility.md) for client status and operating limits.
 
 ## Intended portability
 
@@ -174,3 +174,11 @@ These do not prove native skill selection, unrestricted execution behavior or
 client lifecycle. No client was installed or updated for this increment.
 Preview.11 packages twenty skills. Published preview.10 retains nineteen and
 excludes issue-builder. Packaging a new version does not establish native activation.
+
+## Message refinement in preview.19
+
+On 2026-12-31, [Codex CLI 0.180.0-alpha.5.1](../../tests/skills/message_refiner/evaluations/2026-12-31-candidate/discovery.md) listed `message-refiner` in a temporary Windows project with just that folder and in another with all 21 skills. The probe checked local discovery without installing the plugin or invoking a model.
+
+The [editing comparison](../../tests/skills/message_refiner/evaluations/2026-12-31-candidate/review.md) used five batches of ten synthetic conversations per condition. The original review scored 50/50 for the candidate and 45/50 for the baseline. Independent reviewers rescored the same responses at 50/50 and 40/50, respectively. They treated five additional replies as assigning responsibility to the sender without evidence. These scores describe the sampled conversations only.
+
+Separate checks covered 36 individual conversations and 24 repeated edits. The [routing evaluation](../../tests/integration/evaluations/2026-12-31-message-refinement/review.md) matched the expected decisions in all 12 cases and kept instructions inside the drafts as text in both controls. These evaluations used supplied instructions. Neither they nor the [local package checks](../../tests/skills/message_refiner/evaluations/2026-12-31-candidate/verification.md) establish authenticated activation.

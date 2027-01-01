@@ -1,6 +1,6 @@
 ---
 name: devcraft-router
-description: Use when a request concerns an installed Devcraft Toolkit capability, local Git preparation or work-branch creation, Git history reporting, branch synchronization or publication, hosted PR/MR management or promotion, repository context, project validation, prompt refinement, issue authoring or requested subtask decomposition, or shared development support.
+description: Use when a request concerns an installed Devcraft Toolkit capability, local Git preparation or work-branch creation, Git history reporting, branch synchronization or publication, hosted PR/MR management or promotion, repository context, project validation, editing a supplied message for people, prompt refinement, issue authoring or requested subtask decomposition, or shared development support.
 ---
 
 # Devcraft Router
@@ -10,6 +10,8 @@ Load this entry only when the user asks for a Devcraft Toolkit capability or a c
 ## Resolve language and scope
 
 Resolve the response language once per execution: use an explicit user preference, then the language of the user's request, then English if the language is indeterminate. A later explicit instruction can update that choice. Translate natural-language content and visible labels; preserve skill names, commands, identifiers, status values, and schema keys.
+
+For a message edit, preserve the draft's language and intentional language changes unless the user requests a target language. Use the response language for any clarification.
 
 Determine the requested scope and the capabilities actually installed in the current harness. Use its skill discovery mechanism when available. `catalog.json` is a development inventory, not an installed runtime dependency. Do not try to open it or root documentation when only an individual skill is installed.
 
@@ -29,6 +31,7 @@ When duplicate copies have materially unresolved ownership or selection, ask one
 
 | Requested result | Owner | Selection boundary |
 | --- | --- | --- |
+| Rewrite, shorten, proofread or adapt a supplied message for people | `message-refiner` | Return the edited message alone by default. Preserve facts, attribution and uncertainty. No delivery. |
 | Improve an assignment or revise a prompt | `request-refiner` | Return the prompt as text. |
 | Draft or revise an issue, or author requested subtasks | `issue-drafter` | Return the issue or children as text. |
 | Draft or review a Conventional Commit message | `conventional-commit-writer` | Use supplied facts and conventions. |
@@ -49,7 +52,9 @@ When duplicate copies have materially unresolved ownership or selection, ask one
 | Assess or explicitly merge an existing PR/MR | `git-merge-pull-request` | Verify the scoped promotion gates and merge authority. |
 | Coordinate selected local preparation, validation, push and PR/MR work | `git-publication-workflow` | Select conditional owners from the actual goal and applicable requirements. |
 
-Drafting a prompt, issue or commit message, tracking work, and writing from supplied facts do not require a Git preflight. If the requested route or dependency is unavailable, report the specific limitation and any available in-scope option. Do not imitate, install or substitute a foreign owner. Handle requests outside toolkit scope without using the entry.
+Choose by the requested artifact. Polishing a note asking someone to review code, a reminder to log progress, or a reply on an issue or PR is message editing. Defining the review assignment, tracking work, assembling a report from facts, or drafting the issue, commit or PR fields uses the corresponding owner. Ask one focused question if the intended artifact remains unclear. For a separate send request, preserve the delivery intent for an authorized handler and report any delivery limitation outside the draft.
+
+Editing a message, drafting a prompt, issue or commit message, tracking work, and writing from supplied facts do not require a Git preflight. If the requested route or dependency is unavailable, report the specific limitation and any available in-scope option. Do not imitate, install or substitute a foreign owner. Handle requests outside toolkit scope without using the entry.
 
 ## Compose results
 

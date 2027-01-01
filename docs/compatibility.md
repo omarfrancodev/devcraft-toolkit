@@ -1,12 +1,12 @@
 # Compatibility
 
-Devcraft Toolkit packages Markdown instructions and skill-local resources. The matrix below summarizes retained evidence for earlier revisions. See [installation](installation.md) for the routes available in each client.
+Devcraft Toolkit packages Markdown instructions and skill-local resources. The matrix summarizes what each client demonstrated at the revisions tested. See [installation](installation.md) for the routes available in each client.
 
 ## Client evidence
 
 | Client | Observed | Still to verify |
 | --- | --- | --- |
-| Codex | Remote installation and resource hashes for `b05a8c4`. Local registry lifecycle and a user-disabled/project-enabled precedence check on Codex CLI 0.162.0. | Authenticated invocation and resource reads, active-session scope, and update/removal on the stable tag. |
+| Codex | Remote installation and resource hashes for `b05a8c4`. Codex CLI 0.162.0 verified local registry changes and project enablement over a user-wide disable. On Windows, CLI 0.180.0-alpha.5.1 [discovered `message-refiner`](history/compatibility.md#message-refinement-in-preview19) alone and in the full set of 21 local skills. | Authenticated invocation, including `message-refiner` directly and through the router, bundled resource reads, active-session scope, and update/removal on the stable tag. |
 | Claude Code | Remote installation and resource hashes for `b05a8c4`. Manifest and marketplace validation and user/project registration on Claude Code 2.1.300. | Authenticated invocation, project isolation in an active session, and update/removal on the stable tag. |
 | Copilot CLI | Remote registration, resource hashes, same-ref refresh, and selected removal on CLI 1.0.91 using an older verified branch. | Authenticated invocation, repository scope in an active session, and update/removal on the stable tag. |
 | Copilot in VS Code | Marketplace and CLI crossover routes documented. | Installation and crossover in an isolated editor session, workspace scope, invocation, and lifecycle. |

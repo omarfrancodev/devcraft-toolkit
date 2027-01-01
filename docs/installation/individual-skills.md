@@ -42,6 +42,7 @@ The leading npm `--yes` permits acquisition of the pinned CLI; Skills remains in
 | `task-progress-tracker` | That name only |
 | `report-writer` | That name only |
 | `request-refiner` | That name only |
+| `message-refiner` | That name only |
 | `issue-drafter` | That name only |
 | `project-validation` | That name only |
 | `git-create-branch` | `git-create-branch git-inspect-context` |
@@ -56,14 +57,16 @@ The leading npm `--yes` permits acquisition of the pinned CLI; Skills remains in
 | `git-stage-changes` | `git-stage-changes git-analyze-changes git-preflight-check git-inspect-context` |
 | `git-commit-workflow` | `git-commit-workflow git-plan-commits git-stage-changes git-preflight-check project-validation task-progress-tracker git-analyze-changes git-inspect-context conventional-commit-writer` |
 
-The installer does not resolve `catalog.json` dependencies. A bare entry installs only the entry. Supply every listed name explicitly. All resources, including local references and assets, belong to the installed folder.
+The installer does not resolve `catalog.json` dependencies. Supply every name in the selected row and keep each folder complete, including its references and assets.
+
+[Preview.19](../releases/v0.1.0-preview.19.md#version-pinned-sources) introduced `message-refiner`. Install just that folder to edit a message directly. To route the same request, also install `devcraft-router`, `git-inspect-context` and `git-preflight-check` from the same revision.
 
 ## Complete skill-set fallback
 
-When the native project suite is unavailable, use the complete set below for the current source. For a tagged version, select all available entries from the catalog shipped with that tag.
+When the native project suite is unavailable, the command below selects all 21 skills in preview.19. For other revisions, match the selection to the catalog at the chosen source.
 
 ```powershell
-$toolkitSkills = @('devcraft-router', 'git-inspect-context', 'git-preflight-check', 'conventional-commit-writer', 'task-progress-tracker', 'report-writer', 'project-validation', 'git-analyze-changes', 'git-plan-commits', 'git-stage-changes', 'git-commit-workflow', 'git-activity-report', 'git-update-branch', 'git-push-branch', 'git-prepare-pull-request', 'git-merge-pull-request', 'git-create-branch', 'git-publication-workflow', 'request-refiner', 'issue-drafter')
+$toolkitSkills = @('devcraft-router', 'git-inspect-context', 'git-preflight-check', 'conventional-commit-writer', 'task-progress-tracker', 'report-writer', 'project-validation', 'git-analyze-changes', 'git-plan-commits', 'git-stage-changes', 'git-commit-workflow', 'git-activity-report', 'git-update-branch', 'git-push-branch', 'git-prepare-pull-request', 'git-merge-pull-request', 'git-create-branch', 'git-publication-workflow', 'request-refiner', 'message-refiner', 'issue-drafter')
 npx --yes skills@1.7.4 add "$toolkitSource" --skill $toolkitSkills --agent "$toolkitAgent" --copy
 ```
 
@@ -83,7 +86,15 @@ For copy updates, inspect the selected newer source and authorize replacement, t
 
 The branch row above is its complete two-folder closure. The publication row is the complete five-folder mandatory closure and supports existing-commit publication without branch/commit/sync/hosting owners. For each selected preparation step include its complete row (`git-create-branch` or `git-commit-workflow`). Add `project-validation` for a selected or project-required standalone local check when the commit workflow is absent. Add `git-prepare-pull-request` for selected PR/MR work, `git-update-branch` for selected synchronization and `git-merge-pull-request` for explicit merge.
 
-The complete optional publication union is exactly: `git-publication-workflow git-push-branch task-progress-tracker git-inspect-context git-preflight-check git-create-branch git-commit-workflow git-plan-commits git-stage-changes git-analyze-changes conventional-commit-writer project-validation git-update-branch git-prepare-pull-request git-merge-pull-request` (fifteen folders). The entry, activity-report coordinator, report writer, request refiner and issue drafter are optional for that flow. This documented union adds no installer schema, automatic dependency resolution or runtime catalog. All selected folders/resources must come from the chosen owned source installation. Missing conditional owners stop their selected flow rather than unrelated basic publication.
+For all publication steps, install the following 15 folders from the same revision.
+
+```text
+git-publication-workflow git-push-branch task-progress-tracker git-inspect-context git-preflight-check
+git-create-branch git-commit-workflow git-plan-commits git-stage-changes git-analyze-changes
+conventional-commit-writer project-validation git-update-branch git-prepare-pull-request git-merge-pull-request
+```
+
+Publication does not require `devcraft-router`, `git-activity-report`, `report-writer`, `request-refiner`, `message-refiner` or `issue-drafter`. A missing optional skill blocks only the steps that depend on it.
 
 ## Historical sources
 
