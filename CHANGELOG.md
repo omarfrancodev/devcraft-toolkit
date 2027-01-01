@@ -4,9 +4,15 @@ Release dates use the GitHub publication date in America/Mexico_City. Preview en
 
 ## unreleased
 
-See the draft [v1.0.0 release notes](docs/releases/v1.0.0.md).
+## 1.0.0 — 2026-12-31
+
+See the [v1.0.0 release notes](docs/releases/v1.0.0.md) for installation and upgrade instructions.
 
 ### Changed
+
+#### Distribution
+
+- Set both plugin manifests to `1.0.0` for the first stable release. The 21 skills, their names and their dependencies carry over from preview.19.
 
 #### Documentation
 

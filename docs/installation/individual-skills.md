@@ -63,7 +63,7 @@ The installer does not resolve `catalog.json` dependencies. Supply every name in
 
 ## Complete skill-set fallback
 
-When the native project suite is unavailable, the command below selects all 21 skills in preview.19. For other revisions, match the selection to the catalog at the chosen source.
+When the native project suite is unavailable, use the list below to select all 21 skills. To pin the selection to v1.0.0, set `$toolkitSource` to `https://github.com/omarfrancodev/devcraft-toolkit/tree/v1.0.0` before running the command. For other revisions, match the list to the catalog at the chosen source.
 
 ```powershell
 $toolkitSkills = @('devcraft-router', 'git-inspect-context', 'git-preflight-check', 'conventional-commit-writer', 'task-progress-tracker', 'report-writer', 'project-validation', 'git-analyze-changes', 'git-plan-commits', 'git-stage-changes', 'git-commit-workflow', 'git-activity-report', 'git-update-branch', 'git-push-branch', 'git-prepare-pull-request', 'git-merge-pull-request', 'git-create-branch', 'git-publication-workflow', 'request-refiner', 'message-refiner', 'issue-drafter')

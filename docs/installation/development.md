@@ -30,7 +30,7 @@ Choose the full dependency closure from the individual guide. Copy each selected
 
 For example, to edit messages directly, copy `skills/message-refiner/` with `SKILL.md`, `agents/openai.yaml` and `references/examples.md`. To test routing as well, add `devcraft-router` and its [required dependencies](individual-skills.md#explicit-dependency-selection) from the same revision.
 
-For a ZIP installation, download the archive and `SHA256SUMS.txt` from the same release. [Preview.19 downloads](../releases/v0.1.0-preview.19.md#downloads-and-integrity) include `message-refiner`. Verify the archive against the checksum before extracting it and copying the selected folders.
+For a ZIP installation, download the archive and `SHA256SUMS.txt` from the same release. The [v1.0.0 ZIP](../releases/v1.0.0.md#downloads-and-integrity) contains all 21 skills. Verify the archive against the checksum before extracting it and copying the selected folders.
 
 ## Developer validation
 

@@ -4,7 +4,7 @@ Devcraft Toolkit is a suite of composable skills for coding agents. Use it to in
 
 ## Install
 
-The [installation guide](docs/installation.md) covers Codex, Claude Code, Copilot CLI, Copilot in VS Code, Kiro IDE, Kiro CLI V3 and Kiro Crew. Choose a version and scope for the complete suite or install [individual skills](docs/installation/individual-skills.md). The published [preview.19](docs/releases/v0.1.0-preview.19.md) includes 21 skills.
+The [installation guide](docs/installation.md) covers Codex, Claude Code, Copilot CLI, Copilot in VS Code, Kiro IDE, Kiro CLI V3 and Kiro Crew. Choose a version and scope for the complete suite or install [individual skills](docs/installation/individual-skills.md). See the [v1.0.0 release notes](docs/releases/v1.0.0.md) for the 21 skills in the stable release, version-pinned installation and downloads.
 
 ## Start with `devcraft-router`
 
