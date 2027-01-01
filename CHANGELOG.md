@@ -1,8 +1,16 @@
 # Changelog
 
-Release dates use the GitHub publication date in America/Mexico_City. Pre-releases are experimental snapshots; interfaces and behavior may change before a stable release.
+Release dates use the GitHub publication date in America/Mexico_City. Preview entries record the interfaces and behavior of their published revisions.
 
 ## unreleased
+
+See the draft [v1.0.0 release notes](docs/releases/v1.0.0.md).
+
+### Changed
+
+#### Documentation
+
+- Bring installation, upgrade and compatibility guidance together for all 21 skills. Keep earlier names, installation examples and validation results in the historical guides.
 
 ## 0.1.0-preview.19 — 2026-12-31
 

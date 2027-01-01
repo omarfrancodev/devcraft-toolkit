@@ -29,7 +29,7 @@ Tests stay under `tests/`, grouped by skill and scope. Python test package names
 
 Behavioral scenarios also stay under the owning skill's subtree in `tests/skills/`; cross-skill scenarios belong under `tests/integration/`. Record the actual harness, version, evidence, and limitations. Structural validation alone does not prove that an assistant follows a skill or that a harness is compatible. See [the evaluation protocol](tests/scenarios/README.md) and [compatibility notes](docs/compatibility.md).
 
-Before any Git write, inspect the repository-local `user.name` and `user.email`. Do not silently change global or local identity. The foundation skills themselves only inspect Git state and do not stage or commit changes.
+Before any Git write, inspect the repository-local `user.name` and `user.email`. Do not silently change global or local identity. Repository inspection and preflight observe Git state. Staging and commit creation follow their operation-specific authorization and verification rules.
 
 For the available skill group and standalone installation choices, see [installation](docs/installation.md). Do not add empty planned skills, harness manifests, or integrations outside an approved design.
 
@@ -48,6 +48,7 @@ Match the validation claims to the evidence. For documentation-only changes, a c
 Keep the description focused on the change. Exclude local absolute paths, credentials, private logs, artifacts from unrelated projects, and internal agent details. References should help reviewers without duplicating the linked content.
 
 Use the same finalized description whether submitting through a web interface, CLI, API, or an agent. Provide the body explicitly instead of assuming the submission tool will fill it in, then verify that the published description matches. The template organizes the explanation; it does not validate claims or authorize publication, approval, or merging. Follow the authorization rules for each action.
+
 ## Design records
 
 Specifications and plans describe product behavior, contracts, decisions and acceptance criteria. They must stand on the maintained repository content and accessible official technical references. Include the necessary requirements directly instead of referring readers to a conversation, a personal file, an untracked artifact or an unavailable project.
